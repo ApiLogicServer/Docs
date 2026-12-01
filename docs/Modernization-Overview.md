@@ -299,17 +299,31 @@ Many such tools can create apps from screen shots or code of your existing apps.
 
 ## The experiments
 
-| | Example 1: [Controlled sample](Tech-Modernization-Automation.md){:target="_blank" rel="noopener"} | Example 2: [ERPNext](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} |
-|---|---|---|
-| **Source** | An order-entry system AI built for the experiment, with its documents removed | The credit control in ERPNext, an open-source business application we did not write |
-| **Policy** | Customer balance against a credit limit; shipping messages; partner orders | A customer's credit limit, enforced on four kinds of document with different bypass logic |
-| **What it tests** | The process under controlled conditions, with a reference implementation to compare against | The process on real, unfamiliar, framework-heavy code, checked against the repository's own tests |
-| **Rebuild starts from** | A sample database | An empty database: the AI designed the schema |
-| **Result** | 8 rules, 35 of 35 scenarios passing, 6 decisions for review | 32 rules, 52 scenarios passing, 12 decisions for review |
+Three experiments, each run once.  The first two have their own pages, each ending with an assessment of what that experiment does and does not show.
 
-Each page ends with an assessment of what that experiment does and does not show.
+&nbsp;
 
-**A third run tested the large-system procedure**, process by process, on an open-source ERP we did not write: Java, with most of its business logic in the database (582 tables, about 80,000 lines of triggers and procedures).  Three business processes were recovered and rebuilt, each in its own pair of sessions: order entry with credit checking, invoicing, and applying payments to invoices.  Together they cover 23 tables (about 4% of the system), 72 requirements and 129 rules, with 179 of 179 scenarios passing, every earlier process's tests re-run as each new one was added.  Each process took about half an hour of AI time; the review of its decisions took longer.  Along the way the extraction found logic in places a summary of the server code would miss (payments applied to invoices only in a browser script), and the rebuilds drove improvements to the rule engine (checks on a document's completion, allocation over two rows).  It is not written up as a sample.
+### Controlled sample
+
+[An order-entry system](Tech-Modernization-Automation.md){:target="_blank" rel="noopener"} that AI built for the experiment, with its documents removed: the Sample Reference System above.  The policy is a customer's balance against a credit limit, shipping messages, and partner orders.  It tests the process under controlled conditions, with a reference implementation to compare against.  The rebuild starts from a sample database.
+
+**Result:** 8 rules, 35 of 35 scenarios passing, 6 decisions for review.
+
+&nbsp;
+
+### ERPNext
+
+[The credit control in ERPNext](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"}, an open-source business application we did not write.  The policy is a customer's credit limit, enforced on four kinds of document with different bypass logic.  It tests the process on real, unfamiliar, framework-heavy code, checked against the repository's own tests.  The rebuild starts from an empty database: the AI designed the schema.
+
+**Result:** 32 rules, 52 scenarios passing, 12 decisions for review.
+
+&nbsp;
+
+### A large ERP, by process
+
+An open-source ERP we did not write: Java, with most of its business logic in the database (582 tables, about 80,000 lines of triggers and procedures).  It tests the large-system procedure: three business processes recovered and rebuilt one at a time, each in its own pair of sessions (order entry with credit checking, invoicing, and applying payments to invoices), with every earlier process's tests re-run as each new one was added.  The rebuild keeps the legacy schema.
+
+**Result:** 23 tables (about 4% of the system), 72 requirements, 129 rules, 179 of 179 scenarios passing.  Each process took about half an hour of AI time; the review of its decisions took longer.  The extraction found logic in places a summary of the server code would miss (payments applied to invoices only in a browser script), and the rebuilds drove improvements to the rule engine (checks on a document's completion, allocation over two rows).  It is not written up as a sample.
 
 &nbsp;
 
