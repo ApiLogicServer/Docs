@@ -11,8 +11,6 @@ Pages: Tech-Modernization-Automation.md (controlled sample, demo_eai), Tech-Mode
   }
 </style>
 
-# Modernization: Recover the Requirements, Rebuild as Rules
-
 !!! pied-piper ":bulb: A *tech port* moves the code to a new stack, with the business logic still buried in it.  <br>&emsp;&nbsp;A *modernization* recovers the requirements as rules you can read, trust, and maintain."
 
     An AI rewrite is a port too, only faster: it recovers the requirements, then buries them again in new procedural code, and the documentation drift starts over.
@@ -36,11 +34,11 @@ The process also produces documents for managing it:
 
 The rebuild covers the database, API, messaging, security, and business logic.  It does not address deployment or database migration.
 
-We have run this twice, on small systems.  The results are encouraging.  We have not shown that a rebuild behaves the same as the original: see [what we can and cannot say](#what-we-can-and-cannot-say).
+We have run this three times: twice on small systems, and once process by process on an open-source ERP with more than 500 tables.  The results are encouraging.  We have not shown that a rebuild behaves the same as the original: see [what we can and cannot say](#what-we-can-and-cannot-say).
 
 &nbsp;
 
-## The process
+## The Basic Process
 
 ![Legacy to requirements to modernized system](images/articles/Modernization/modernization_overview.svg){: style="height:500px"; align=right }
 
@@ -56,32 +54,14 @@ For more on the automated reports, see ["What did AI Build"](Tech-RTP.md){:targe
 
 &nbsp;
 
-## Large systems: one business process at a time
-
-A real ERP has hundreds of tables.  You do not recover it all at once; you modernize it one **business process** at a time (order to cash, procure to pay, payroll), each recovered, rebuilt and reviewed before the next.
-
-The work is organized the way business logic has long been organized:
-
-| Level | Example | In the rebuilt system |
-|---|---|---|
-| **Process** | Order to Cash | a folder of use cases |
-| **Use case** | Place Order | a folder of requirements |
-| **Requirement** | Check Credit | a file, traced in the report |
-| **Rule** | `balance <= credit_limit` | a line in that file |
-
-Each process is a small, complete deliverable: its requirements, rules, tests and traceability report.  A typical process covers a few percent of a large system.  Many tables need no process at all: plain maintenance tables come with the API and admin app.
-
-**Processes compose without glue code.**  A later process adds rules to tables an earlier one already uses (payments change the credit balance that order entry checks).  The rule engine orders and combines them.  With procedural code, each new process would edit the code paths of the last.
-
-**The database stays the legacy database, plus additions.**  The rebuilt system keeps the legacy tables, keys and column names.  It adds what rules need: columns for derived values (totals, balances), foreign keys the legacy code assumed but never declared, and indexes.  Any other change is a decision a person makes and records.  Each process adds its tables to the rebuilt system and its columns to the database.
-
-**Develop and test on SQLite, deploy on the server database.**  A SQLite subset of the legacy schema (the same tables, columns, names and keys) is enough to rebuild and test each process.  It is generated from the legacy schema definition where one exists.
-
-**Migration is a separate project.**  Putting a process into production on the shared database means turning off the legacy logic it replaces (triggers, procedures) and moving every program that writes its tables (screens, imports, batch jobs) to the new API, since the rules run in the new system, not in the database.  The rebuild records what that requires for each process; carrying it out is not addressed here.
-
 ### One shot, or by process?
 
-A rule of thumb: if one person could read all the legacy logic in an afternoon, do it in one shot.  Roughly:
+The three steps run one of two ways, depending on the size of the system:
+
+- **Small system: one shot.**  Recover the whole system, rebuild it, review it.  The [Sample Reference System](#sample-reference-system) below is an example.
+- **Large system: by process.**  Recover, rebuild and review one business process at a time, each added to the same rebuilt system.  See [Large systems: by process](#large-systems-by-process).
+
+**Where the line falls.**  A rule of thumb: if one person could read all the legacy logic in an afternoon, do it in one shot.  Roughly:
 
 - one business area, or a few closely tied ones
 - about 15 to 20 tables carrying logic
@@ -96,76 +76,7 @@ For a small system, the two give nearly the same result.  The rules are the same
 - **One shot has less overhead**: one recovery, one rebuild, one set of reports, no regression runs between processes.
 - **Processes keep large rebuilds complete and reviewable.**  The larger the rebuild, the more likely a requirement is missed, and the longer the list of decisions to review.  A process has fewer of both.
 
-To do a small system in one shot, take the whole system as the scope when the AI asks, and still name its processes: the rules are filed by process (`logic/logic_discovery/<process>/<use case>/`), so the system is ready to grow by process later.
-
-### How to run it
-
-Work in the Manager, with your AI assistant, from the Manager's root folder.  The commands use two names you choose:
-
-- `<project>`: a short name for the legacy system, for example `erp`.  It names the project you are building (`<project>/`) and its package of recovered requirements (`<project>_modernization/`).  Use the same name for every process.
-- `<process>`: a business process, for example `order_to_credit`.  Each process is recovered and rebuilt on its own.
-
-**Preparation.**  Put the legacy source on your machine, once.  The AI reads it as files; it needs no running legacy system and no production data.
-
-- **Get the source of the version you run in production**: clone or unzip it into a folder of its own, outside the Manager (for example `~/dev/legacy/erp`).  That folder is the `<legacy source path>` below.  The AI never changes it.
-- **Include the database logic.**  Much of a legacy system's logic is in the database: table definitions, triggers, stored procedures.  If the source tree has them (as DDL or as schema files), you are done.  If they exist only in the database, export the schema without data into that folder, for example `pg_dump --schema-only`, or your database's "generate scripts" tool.
-- **Include everything that holds logic**: application code, screen and UI scripts (allocation often lives in the browser), scheduled jobs, and configuration data such as document types.  When in doubt, include it: the AI reads only what the process needs.
-- **Optionally, add the folder to your workspace** (VS Code: File > Add Folder to Workspace), so the AI can browse it without asking for access each time.
-
-**1. Recover a process.**  Tell the AI:
-
-```
-extract requirements from <legacy source path> as <project>, process <process>
-```
-
-for example, `extract requirements from /path/to/legacy/source as erp, process order_to_credit`.  The AI first agrees the scope with you (which business process, which tables), then reads the code and writes the recovered requirements, with everything the rebuild needs, to a new folder `<project>_modernization/<process>/`.  It ends by telling you the command for step 2.
-
-**Why this command, and not just asking the AI?**  Any AI assistant will summarize legacy code if you ask it to ("what are the business rules in this code?"), and you can do the recovery that way.  We recommend the command, because it runs the extraction with the Manager's context engineering: a guide the AI follows, built from earlier extractions.  It makes four differences:
-
-- **It looks where logic hides.**  Not only triggers and procedures, but posting procedures thousands of lines long, application event handlers, scheduled jobs, configuration data, and screen scripts.  In one ERP, the rule that applies a payment to the oldest invoices ran only in the browser; a summary of the server code does not contain it.
-- **It names each rule's pattern** (a total, a check on completion, an allocation, a summary created on demand), so the rebuild uses the matching rule instead of writing procedural code.  An unnamed allocation tends to come back as a loop someone must read to recognize.
-- **It cites its sources and separates fact from decision.**  Each requirement names the file and lines it came from; surprising legacy behavior is recorded as a finding; questions only you can answer are marked as decisions, not guessed.
-- **It produces the hand-off.**  Tables, schema additions, sample data and the rebuild script, in the folder step 2 uses, so the rebuild runs in a fresh session with nothing else carried over.
-
-Don't know the process names yet?  Leave the process out:
-
-```
-extract requirements from <legacy source path> as <project>
-```
-
-The AI surveys the legacy code and proposes the candidate processes (what each does, its tables, what it depends on, and which to do first), lists them in `<project>_modernization/README.md`, and asks which to extract.  For later processes, that README is where you find the names.
-
-**2. Rebuild it.**  Start a new AI session (the folder is the complete hand-off; nothing else carries over), and tell the AI:
-
-- first process, which creates the project `<project>/`:
-
-    ```
-    run <project>_modernization/<process>/create_script.txt
-    ```
-
-- each later process, which adds to that project:
-
-    ```
-    add <project>_modernization/<process> to project <project>
-    ```
-
-Adding a process also runs the tests of every earlier process, so you see at once if the new rules changed their behavior.
-
-**3. Review.**  Read the project's `docs/requirements/<process>/ad-libs.md` and decide each marked item.
-
-For a project named `erp`, after two processes, the Manager holds:
-
-```
-erp_modernization/            recovered requirements: one folder per process (not a project)
-    README.md                     the process order, and every column or table added to the legacy schema
-    order_to_credit/              requirements.md, tables, schema additions, sample data, create_script.txt
-    invoice_to_credit/
-erp/                          the rebuilt system: one project, growing by process
-    logic/logic_discovery/order_to_credit/      the rules, by process > use case > requirement
-    logic/logic_discovery/invoice_to_credit/
-```
-
-<!-- TODO (Val): link the ERP order-to-credit experiment here when it is published (order to credit: 13 tables, 10 requirements, 20 rules). -->
+To do a small system in one shot, take the whole system as the scope when the AI asks (step 1 under [Large systems](#large-systems-by-process) has the command), and still name its processes: the rules are filed by process (`logic/logic_discovery/<process>/<use case>/`), so the system is ready to grow by process later.
 
 &nbsp;
 
@@ -264,6 +175,120 @@ The requirements to rules report (for the full report, [click here](https://gith
 
 &nbsp;
 
+## Large systems: by process
+
+A real ERP has hundreds of tables.  You do not recover it all at once; you modernize it one **business process** at a time (order to cash, procure to pay, payroll), each recovered, rebuilt and reviewed before the next.
+
+The work is organized the way business logic has long been organized:
+
+| Level | Example | In the rebuilt system |
+|---|---|---|
+| **Process** | Order to Cash | a folder of use cases |
+| **Use case** | Place Order | a folder of requirements |
+| **Requirement** | Check Credit | a file, traced in the report |
+| **Rule** | `balance <= credit_limit` | a line in that file |
+
+Each process is a small, complete deliverable: its requirements, rules, tests and traceability report.  A typical process covers a few percent of a large system.  Many tables need no process at all: plain maintenance tables come with the API and admin app.
+
+**Processes compose without glue code.**  A later process adds rules to tables an earlier one already uses (payments change the credit balance that order entry checks).  The rule engine orders and combines them.  With procedural code, each new process would edit the code paths of the last.
+
+**The database stays the legacy database, plus additions.**  The rebuilt system keeps the legacy tables, keys and column names.  It adds what rules need: columns for derived values (totals, balances), foreign keys the legacy code assumed but never declared, and indexes.  Any other change is a decision a person makes and records.  Each process adds its tables to the rebuilt system and its columns to the database.
+
+**Develop and test on SQLite, deploy on the server database.**  A SQLite subset of the legacy schema (the same tables, columns, names and keys) is enough to rebuild and test each process.  It is generated from the legacy schema definition where one exists.
+
+**Migration is a separate project.**  Putting a process into production on the shared database means turning off the legacy logic it replaces (triggers, procedures) and moving every program that writes its tables (screens, imports, batch jobs) to the new API, since the rules run in the new system, not in the database.  The rebuild records what that requires for each process; carrying it out is not addressed here.
+
+&nbsp;
+
+**How to run it.**  Work in the Manager, with your AI assistant, from the Manager's root folder.  The commands use two names you choose:
+
+- `<project>`: a short name for the legacy system, for example `erp`.  It names the project you are building (`<project>/`) and its package of recovered requirements (`<project>_modernization/`).  Use the same name for every process.
+- `<process>`: a business process, for example `order_to_credit`.  Each process is recovered and rebuilt on its own.
+
+For a project named `erp`, after three processes, the Manager holds:
+
+```
+erp_modernization/            recovered requirements: one folder per process (not a project)
+    README.md                     the process order, and every column or table added to the legacy schema
+    order_to_credit/              requirements.md, tables, schema additions, sample data, create_script.txt
+    invoice_to_credit/
+    invoice_to_cash/
+erp/                          the rebuilt system: one project, growing by process
+    logic/logic_discovery/order_to_credit/      the rules, by process > use case > requirement
+    logic/logic_discovery/invoice_to_credit/
+    logic/logic_discovery/invoice_to_cash/
+```
+
+The roadmap, as it looks in the IDE.  The legacy source (prep) stays in its own folder.  Each extraction (1) writes one process folder under `erp_modernization/`.  The first process is run (2), which creates the project `erp`; each later process is added to it (2a):
+
+![Modernizing one process at a time: the legacy source, one extracted package per process, and the project they build](images/articles/Modernization/modernize_each_process.png)
+
+&nbsp;
+
+### 0. Prepare: the legacy source
+
+Put the legacy source on your machine, once.  The AI reads it as files; it needs no running legacy system and no production data.
+
+- **Get the source of the version you run in production**: clone or unzip it into a folder of its own, outside the Manager (for example `~/dev/legacy/erp`).  That folder is the `<legacy source path>` below.  The AI never changes it.
+- **Include the database logic.**  Much of a legacy system's logic is in the database: table definitions, triggers, stored procedures.  If the source tree has them (as DDL or as schema files), you are done.  If they exist only in the database, export the schema without data into that folder, for example `pg_dump --schema-only`, or your database's "generate scripts" tool.
+- **Include everything that holds logic**: application code, screen and UI scripts (allocation often lives in the browser), scheduled jobs, and configuration data such as document types.  When in doubt, include it: the AI reads only what the process needs.
+- **Optionally, add the folder to your workspace** (VS Code: File > Add Folder to Workspace), so the AI can browse it without asking for access each time.
+
+&nbsp;
+
+### 1. Recover a process
+
+Tell the AI:
+
+```
+extract requirements from <legacy source path> as <project>, process <process>
+```
+
+for example, `extract requirements from /path/to/legacy/source as erp, process order_to_credit`.  The AI first agrees the scope with you (which business process, which tables), then reads the code and writes the recovered requirements, with everything the rebuild needs, to a new folder `<project>_modernization/<process>/`.  It ends by telling you the command for step 2.
+
+**Why this command, and not just asking the AI?**  Any AI assistant will summarize legacy code if you ask it to ("what are the business rules in this code?"), and you can do the recovery that way.  We recommend the command, because it runs the extraction with the Manager's context engineering: a guide the AI follows, built from earlier extractions.  It makes four differences:
+
+- **It looks where logic hides.**  Not only triggers and procedures, but posting procedures thousands of lines long, application event handlers, scheduled jobs, configuration data, and screen scripts.  In one ERP, the rule that applies a payment to the oldest invoices ran only in the browser; a summary of the server code does not contain it.
+- **It names each rule's pattern** (a total, a check on completion, an allocation, a summary created on demand), so the rebuild uses the matching rule instead of writing procedural code.  An unnamed allocation tends to come back as a loop someone must read to recognize.
+- **It cites its sources and separates fact from decision.**  Each requirement names the file and lines it came from; surprising legacy behavior is recorded as a finding; questions only you can answer are marked as decisions, not guessed.
+- **It produces the hand-off.**  Tables, schema additions, sample data and the rebuild script, in the folder step 2 uses, so the rebuild runs in a fresh session with nothing else carried over.
+
+Don't know the process names yet?  Leave the process out:
+
+```
+extract requirements from <legacy source path> as <project>
+```
+
+The AI surveys the legacy code and proposes the candidate processes (what each does, its tables, what it depends on, and which to do first), lists them in `<project>_modernization/README.md`, and asks which to extract.  For later processes, that README is where you find the names.
+
+&nbsp;
+
+### 2. Rebuild
+
+Start a new AI session (the folder is the complete hand-off; nothing else carries over), and tell the AI:
+
+- first process, which creates the project `<project>/`:
+
+    ```
+    run <project>_modernization/<process>/create_script.txt
+    ```
+
+- each later process, which adds to that project:
+
+    ```
+    add <project>_modernization/<process> to project <project>
+    ```
+
+Adding a process also runs the tests of every earlier process, so you see at once if the new rules changed their behavior.
+
+&nbsp;
+
+### 3. Review
+
+Read the project's `docs/requirements/<process>/ad-libs.md` and decide each marked item.
+
+&nbsp;
+
 ## Vibe User Interfaces
 
 The process above will create a server, including API and Logic, and a default "Admin UI".  Use [Vibe tools](Admin-Vibe-Sample.md){:target="_blank" rel="noopener"} to recreate user interfaces.  You can put them in the same project.  Be sure to remind API to access data via the API.
@@ -284,23 +309,25 @@ Many such tools can create apps from screen shots or code of your existing apps.
 
 Each page ends with an assessment of what that experiment does and does not show.
 
+**A third run tested the large-system procedure**, process by process, on an open-source ERP we did not write: Java, with most of its business logic in the database (582 tables, about 80,000 lines of triggers and procedures).  Three business processes were recovered and rebuilt, each in its own pair of sessions: order entry with credit checking, invoicing, and applying payments to invoices.  Together they cover 23 tables (about 4% of the system), 72 requirements and 129 rules, with 179 of 179 scenarios passing, every earlier process's tests re-run as each new one was added.  Each process took about half an hour of AI time; the review of its decisions took longer.  Along the way the extraction found logic in places a summary of the server code would miss (payments applied to invoices only in a browser script), and the rebuilds drove improvements to the rule engine (checks on a document's completion, allocation over two rows).  It is not written up as a sample.
+
 &nbsp;
 
 ## What we can and cannot say
 
-It is hard to predict how this will go on your system.  The variety of legacy systems is virtually infinite: languages, frameworks, age, size, quality, how much of the policy lives in code, in the database, or in people's heads, and how well it is tested.  Two experiments tell us what happened in those two cases.  They do not tell us what to expect in yours.
+It is hard to predict how this will go on your system.  The variety of legacy systems is virtually infinite: languages, frameworks, age, size, quality, how much of the policy lives in code, in the database, or in people's heads, and how well it is tested.  Three experiments tell us what happened in those three cases.  They do not tell us what to expect in yours.
 
 What we can say:
 
-- The process ran end to end both times, and produced a governed system: rules, tests, a traceability report, and a list of decisions for review.
+- The process ran end to end every time, and produced a governed system: rules, tests, a traceability report, and a list of decisions for review.
 - Extraction recorded behavior nobody had written down, and the review list surfaced places where the AI had guessed.
 - The more the AI infers (an empty database, a vague requirement), the more the ad-libs report matters.
 
 What we cannot say:
 
-- That the rebuilt system behaves the same as the original.  Both experiments used the same family of AI assistants end to end, and we compared against the recovered requirements and, for ERPNext, the repository's tests by reading.  We did not run the original and the rebuild side by side.
-- That it scales.  Both systems are small, and each was run once.  [One business process at a time](#large-systems-one-business-process-at-a-time) is how we expect it to scale; we have not yet run it across several processes of one system.
-- That it works on old code.  Neither source is decades old.
+- That the rebuilt system behaves the same as the original.  All three used the same family of AI assistants end to end, and we compared against the recovered requirements and, for ERPNext, the repository's tests by reading.  We did not run the original and the rebuild side by side.
+- That it scales to a whole system.  The [process-by-process](#large-systems-by-process) run covered three processes, about 4% of the ERP's tables; the whole system would be some 40 to 75 processes.  Each experiment was run once.
+- That it works on the oldest code (COBOL, fourth-generation languages).  The oldest source here is an ERP whose design dates from the 2000s.
 - That it covers deployment or database migration.  Neither is addressed here.
 
 The test we would most like to see is an older, messier codebase, recovered independently by a second model, with the results compared.  If you have one, that is the experiment worth running.
