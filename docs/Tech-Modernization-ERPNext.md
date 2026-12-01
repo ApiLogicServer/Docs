@@ -3,7 +3,7 @@ Audience: senior architects, industry analysts, dev managers.
 Headline: a second modernization example, from a real open-source codebase we did not write.
 Companion to Tech-Modernization-Automation.md (demo_eai).
 Project: erpnext_credit_modernized (not yet a sample). The script and the recovered requirements are in
-samples/requirements/erpnext_modernize.  TODO: link the project here once it is placed under samples/.
+samples/modernization/erpnext.  TODO: link the project here once it is placed under samples/.
 Run: 2026-10-29. Numbers are from the run log, the traceability report and the ad-libs report of that run.
 -->
 
@@ -52,7 +52,7 @@ create project erpnext_credit_modernized from samples/dbs/starter.sqlite
 
 add security (degrade to SQL if Keycloak is not available)
 
-implement requirements samples/requirements/erpnext_modernize/erpnext_credit
+implement requirements samples/modernization/erpnext/erpnext_credit
 
 create logic diagram for each requirement (skip if graphviz is not available)
 

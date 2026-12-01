@@ -84,7 +84,7 @@ To do a small system in one shot, take the whole system as the scope when the AI
 
 The source is `demo_eai_legacy`: an order-entry system with business logic in procedural code (SQLAlchemy session hooks), a REST API, Kafka, and Keycloak security, with its documents removed [^1].  The full experiment is [here](Tech-Modernization-Automation.md){:target="_blank" rel="noopener"}.
 
-Both systems are included in your Manager, under `samples/modernization/`, so you can open each step's result:
+Both systems are included in your Manager, under `samples/modernization/projects/`, so you can open each step's result:
 
 | Step | Open |
 |---|---|
@@ -125,7 +125,7 @@ create project demo_eai_modernized from samples/dbs/basic_demo.sqlite
 
 add security (degrade to SQL if Keycloak is not available)
 
-implement requirements samples/requirements/demo_eai_modernize/demo_eai
+implement requirements samples/modernization/demo_eai/demo_eai
 
 verify message subscriptions (all topics)
 
@@ -160,7 +160,7 @@ Rule.constraint(validate=models.Customer,
 
 Where the requirements stopped, the AI decided, and recorded each decision in the ad-libs report.  A person confirms each one.  An excerpt:
 
-<!-- TODO (Val): ad-libs excerpt image from samples/modernization/demo_eai_modernized/docs/requirements/demo_eai/ad-libs.md -->
+<!-- TODO (Val): ad-libs excerpt image from samples/modernization/projects/demo_eai_modernized/docs/requirements/demo_eai/ad-libs.md -->
 ![Ad-libs report excerpt: decisions the AI made beyond the requirements](images/articles/Modernization/ad_libs_excerpt.png)
 
 *Decisions for review, for example: the shipping message is now published before the commit, not after; the `sales` role now comes from the token, not a configured username.*
@@ -169,7 +169,7 @@ Where the requirements stopped, the AI decided, and recorded each decision in th
 
 #### Governance
 
-The requirements to rules report (for the full report, [click here](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/modernization/demo_eai_modernized/docs/requirements/Requirements%20Traceability%20Report.md){:target="_blank" rel="noopener"}) documents each requirement, a set of tests, and rules that ran for each test:
+The requirements to rules report (for the full report, [click here](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/modernization/projects/demo_eai_modernized/docs/requirements/Requirements%20Traceability%20Report.md){:target="_blank" rel="noopener"}) documents each requirement, a set of tests, and rules that ran for each test:
 
 ![Rules Rpt](images/articles/Modernization/rules-rpt.png)
 
@@ -200,26 +200,26 @@ Each process is a small, complete deliverable: its requirements, rules, tests an
 
 &nbsp;
 
-**How to run it.**  Work in the Manager, with your AI assistant, from the Manager's root folder.  The commands use two names you choose:
+**How to run it.**  Work in the Manager, with your AI assistant, from the Manager's root folder.  The names and commands below are from a real run, three processes of an open-source ERP; its scripts are in your Manager under `samples/modernization/erp/` (see its `README.md`).  The commands use two names you choose:
 
-- `<project>`: a short name for the legacy system, for example `erp`.  It names the project you are building (`<project>/`) and its package of recovered requirements (`<project>_modernization/`).  Use the same name for every process.
+- `<project>`: a short name for the system you are building, for example `erp_project`[^2].  It names the project you are building (`<project>/`) and its package of recovered requirements (`<project>_modernization/`).  Use the same name for every process.
 - `<process>`: a business process, for example `order_to_credit`.  Each process is recovered and rebuilt on its own.
 
-For a project named `erp`, after three processes, the Manager holds:
+For a project named `erp_project`, after three processes, the Manager holds:
 
 ```
-erp_modernization/            recovered requirements: one folder per process (not a project)
+erp_project_modernization/    recovered requirements: one folder per process (not a project)
     README.md                     the process order, and every column or table added to the legacy schema
     order_to_credit/              requirements.md, tables, schema additions, sample data, create_script.txt
     invoice_to_credit/
     invoice_to_cash/
-erp/                          the rebuilt system: one project, growing by process
+erp_project/                  the rebuilt system: one project, growing by process
     logic/logic_discovery/order_to_credit/      the rules, by process > use case > requirement
     logic/logic_discovery/invoice_to_credit/
     logic/logic_discovery/invoice_to_cash/
 ```
 
-The roadmap, as it looks in the IDE.  The legacy source (prep) stays in its own folder.  Each extraction (1) writes one process folder under `erp_modernization/`.  The first process is run (2), which creates the project `erp`; each later process is added to it (2a):
+The roadmap, as it looks in the IDE.  On the right, `sequence.txt`: the commands you type.  On the left, what they produce.  The numbers match the blocks in `sequence.txt`: for each process, its extract line (a) reads the legacy source and writes the process folder under `erp_project_modernization/`; its run or add line (b) builds it into the project `erp_project`.  Process 1 is run, which creates the project; each later process is added to it.
 
 ![Modernizing one process at a time: the legacy source, one extracted package per process, and the project they build](images/articles/Modernization/modernize_each_process.png)
 
@@ -244,7 +244,7 @@ Tell the AI:
 extract requirements from <legacy source path> as <project>, process <process>
 ```
 
-for example, `extract requirements from /path/to/legacy/source as erp, process order_to_credit`.  The AI first agrees the scope with you (which business process, which tables), then reads the code and writes the recovered requirements, with everything the rebuild needs, to a new folder `<project>_modernization/<process>/`.  It ends by telling you the command for step 2.
+for example, `extract requirements from /path/to/legacy/source as erp_project, process order_to_credit`.  The AI first agrees the scope with you (which business process, which tables), then reads the code and writes the recovered requirements, with everything the rebuild needs, to a new folder `<project>_modernization/<process>/`.  It ends by telling you the command for step 2.
 
 **Why this command, and not just asking the AI?**  Any AI assistant will summarize legacy code if you ask it to ("what are the business rules in this code?"), and you can do the recovery that way.  We recommend the command, because it runs the extraction with the Manager's context engineering: a guide the AI follows, built from earlier extractions.  It makes four differences:
 
@@ -280,6 +280,8 @@ Start a new AI session (the folder is the complete hand-off; nothing else carrie
     ```
 
 Adding a process also runs the tests of every earlier process, so you see at once if the new rules changed their behavior.
+
+The ERP run, in `samples/modernization/erp/`: `sequence.txt` is what was typed, the six commands in order.  The `create_script.txt` in each process folder is what the extraction generated and the run or add line executed; their comments say what each process takes over from the earlier ones.
 
 &nbsp;
 
@@ -323,7 +325,7 @@ Three experiments, each run once.  The first two have their own pages, each endi
 
 An open-source ERP we did not write: Java, with most of its business logic in the database (582 tables, about 80,000 lines of triggers and procedures).  It tests the large-system procedure: three business processes recovered and rebuilt one at a time, each in its own pair of sessions (order entry with credit checking, invoicing, and applying payments to invoices), with every earlier process's tests re-run as each new one was added.  The rebuild keeps the legacy schema.
 
-**Result:** 23 tables (about 4% of the system), 72 requirements, 129 rules, 179 of 179 scenarios passing.  Each process took about half an hour of AI time; the review of its decisions took longer.  The extraction found logic in places a summary of the server code would miss (payments applied to invoices only in a browser script), and the rebuilds drove improvements to the rule engine (checks on a document's completion, allocation over two rows).  It is not written up as a sample.
+**Result:** 23 tables (about 4% of the system), 72 requirements, 129 rules, 179 of 179 scenarios passing.  Each process took about half an hour of AI time; the review of its decisions took longer.  The extraction found logic in places a summary of the server code would miss (payments applied to invoices only in a browser script), and the rebuilds drove improvements to the rule engine (checks on a document's completion, allocation over two rows).  The process scripts and results are in your Manager under `samples/modernization/erp/`, for reading: the legacy system and its recovered requirements are not included.
 
 &nbsp;
 
@@ -346,4 +348,6 @@ What we cannot say:
 
 The test we would most like to see is an older, messier codebase, recovered independently by a second model, with the results compared.  If you have one, that is the experiment worth running.
 
-[^1]: We built the **[legacy system](https://github.com/ApiLogicServer/ApiLogicServer-src/tree/main/api_logic_server_cli/prototypes/manager/samples/modernization/demo_eai_legacy){:target="_blank" rel="noopener"}** using "native Claude" ***without GenAI-Logic***, from the same requirements as **[Basic Demo EAI](Sample-Basic-EAI.md){:target="_blank" rel="noopener"}** (so, with code not rules).  We then removed the docs.
+[^1]: We built the **[legacy system](https://github.com/ApiLogicServer/ApiLogicServer-src/tree/main/api_logic_server_cli/prototypes/manager/samples/modernization/projects/demo_eai_legacy){:target="_blank" rel="noopener"}** using "native Claude" ***without GenAI-Logic***, from the same requirements as **[Basic Demo EAI](Sample-Basic-EAI.md){:target="_blank" rel="noopener"}** (so, with code not rules).  We then removed the docs.
+
+[^2]: The `_project` suffix in our examples is only for clarity; any name works.
