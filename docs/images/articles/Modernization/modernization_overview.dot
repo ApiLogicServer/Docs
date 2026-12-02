@@ -1,14 +1,31 @@
 digraph G {
-  rankdir=TB; nodesep=0.4; ranksep=0.6; bgcolor="white";
-  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f6f8", color="#5b6b7a", fontcolor="#1d2733", margin="0.18,0.12"];
+  rankdir=TB; nodesep=0.15; ranksep=0.25; bgcolor="white";
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f4f6f8", color="#5b6b7a", fontcolor="#1d2733", margin="0.18,0.12", group=main];
   edge [fontname="Helvetica", fontsize=10, color="#5b6b7a", fontcolor="#1d2733"];
 
-  leg  [label=<<b>Legacy system</b><br/><font point-size="10">code and tests<br/>policy hidden in the code</font>>, fillcolor="#fdf1e3", color="#b9783a"];
-  req  [label=<<b>Requirements</b><br/><font point-size="10">plain language<br/>what the code does</font>>];
-  mod  [label=<<b>Modernized system</b><br/><font point-size="10">governed by rules<br/>tests<br/>traceability report</font>>, fillcolor="#e4f3ea", color="#3d8a5c"];
-  adl  [label=<<b>Judgment calls</b><br/><font point-size="10">what the AI decided<br/>beyond the requirements</font>>, fillcolor="#fff8d9", color="#b59a2a"];
+  leg  [label=<<b>Legacy system</b><br/><font point-size="10">code and tests; policy hidden in the code</font>>, fillcolor="#fdf1e3", color="#b9783a"];
+  req  [label=<<b>Requirements</b><br/><font point-size="10">plain language: what the code does</font>>];
+  mod  [label=<<b>Modernized system</b><br/><font point-size="10">governed by rules; tests;<br/>traceability report</font>>, fillcolor="#e4f3ea", color="#3d8a5c"];
+  adl  [label=<<b>Judgment calls</b><br/><font point-size="10">what the AI decided, beyond the<br/>requirements</font>>, fillcolor="#fff8d9", color="#b59a2a"];
 
-  leg -> req [label=" 1. Recover\n AI reads the code"];
-  req -> mod [label=" 2. Rebuild\n AI + GenAI-Logic"];
-  mod -> adl [label=" 3. Review\n a person decides", style=dashed];
+  // Each arrow passes through an invisible point; the step name (bold, left) and
+  // how it is done (grey italics, right) are plaintext nodes on the same rank as
+  // that point, so both labels always sit on the same line.
+  node [shape=box, fixedsize=true, width=0.014, height=0.04, style=filled, fillcolor="#5b6b7a", penwidth=0, label="", group=main];
+  p1; p2; p3;
+  node [shape=plaintext, style="", fixedsize=false, penwidth=1, width=0, height=0, margin="0.05,0", group=""];
+  s1 [label=<<b>1. Recover</b>>, fontsize=10];
+  s2 [label=<<b>2. Rebuild</b>>, fontsize=10];
+  s3 [label=<<b>3. Review</b>>, fontsize=10];
+  h1 [label=<<i>AI reads the code</i>>, fontsize=10, fontcolor="#6b7785"];
+  h2 [label=<<i>AI + GenAI-Logic</i>>, fontsize=10, fontcolor="#6b7785"];
+  h3 [label=<<i>a person decides</i>>, fontsize=10, fontcolor="#6b7785"];
+
+  { rank=same; s1 -> p1 -> h1 [style=invis]; }
+  { rank=same; s2 -> p2 -> h2 [style=invis]; }
+  { rank=same; s3 -> p3 -> h3 [style=invis]; }
+
+  leg -> p1 [arrowhead=none, headclip=false];  p1 -> req [tailclip=false];
+  req -> p2 [arrowhead=none, headclip=false];  p2 -> mod [tailclip=false];
+  mod -> p3 [arrowhead=none, headclip=false, style=dashed];  p3 -> adl [tailclip=false, style=dashed];
 }
