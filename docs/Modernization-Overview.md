@@ -11,7 +11,9 @@ Pages: Tech-Modernization-Automation.md (controlled sample, demo_eai), Tech-Mode
   }
 </style>
 
-!!! pied-piper ":bulb: A *tech port* moves the code to a new stack, with the business logic still buried in it.  <br>&emsp;&nbsp;A *modernization* recovers the requirements as rules you can read, trust, and maintain."
+# Modernization Overview
+
+!!! pied-piper ":bulb: A *tech port* moves legacy systems to a new stack, with the business logic still *buried in code.*  <br>&emsp;&nbsp;A *modernization* recovers the requirements as *rules* you can read, trust, and maintain."
 
     An AI rewrite is a port too, only faster: it recovers the requirements, then buries them again in new procedural code, and the documentation drift starts over.
 
@@ -30,11 +32,11 @@ Pages: Tech-Modernization-Automation.md (controlled sample, demo_eai), Tech-Mode
 The process also produces documents for managing it:
 
 * The ad-libs report lists every judgment call the AI made, so a person can confirm them
-* The Requirements Traceability Report lists the extracted requirements and their rules, plus the tests the system created, and confirms which rules ran
+* The Requirements Traceability Report lists the extracted requirements and their rules, plus the tests the system created, and confirms which rules ran (to see an example, [click here](Behave-Logic_Report-bd-eai.md){:target="_blank" rel="noopener"})
 
 The rebuild covers the database, API, messaging, security, and business logic.  It does not address deployment or database migration.
 
-We have run this three times: twice on small systems, and once process by process on an open-source ERP with more than 500 tables.  The results are encouraging.  We have not shown that a rebuild behaves the same as the original: see [what we can and cannot say](#what-we-can-and-cannot-say).
+We have run this three times: twice on small systems, and once process by process on an open-source ERP with more than 500 tables.  The results are encouraging.  We have not shown that a rebuild behaves the same as the original -- see [what we can and cannot say](#what-we-can-and-cannot-say).
 
 &nbsp;
 
@@ -44,11 +46,13 @@ We have run this three times: twice on small systems, and once process by proces
 
 Three steps:
 
-**1. Recover.**  AI reads the legacy code and writes down what it does, in plain language: the data, the business rules, the integrations, the security.  The result is a requirements document.  It describes what the code does, which is not always what the business meant, so a person should read it.  It often records behavior nobody had written down.
+**1. Recover.**  AI reads the legacy code and writes down what it does, in plain language: the data, the business rules, the integrations, the security.  The result is a requirements document.  It describes what the code does, which is not always what the business meant, so a person can read it.  It often records behavior nobody had written down.
+
+* Note: we recommend the GenAI-Logic extractor over a plain AI summary ([why](#appendix-why-this-command-and-not-just-asking-the-ai))
 
 **2. Rebuild.**  The requirements go to GenAI-Logic, which builds a new system from them: the database and API, messaging, declarative rules for the business logic, tests generated from the rules, logic diagrams, and a Requirements Traceability Report that shows each requirement beside the rules and tests that implement it.  The AI follows a short script, one line per task.
 
-**3. Review.**  Wherever the requirements stopped and the AI had to decide, it records the decision in an *ad-libs* report, with the ones a person must check marked.  The more the AI infers, the more this list matters.  A person decides each item.
+**3. Review.**  Wherever the requirements left a gap that AI had to decide, it records the decision in an *ad-libs* report, with the ones a person must check marked.  The more the AI infers, the more this list matters.  A person decides each item.
 
 For more on the automated reports, see ["What did AI Build"](Tech-RTP.md){:target="_blank" rel="noopener"}.
 
@@ -84,13 +88,17 @@ To do a small system in one shot, take the whole system as the scope when the AI
 
 The source is `demo_eai_legacy`: an order-entry system with business logic in procedural code (SQLAlchemy session hooks), a REST API, Kafka, and Keycloak security, with its documents removed [^1].  The full experiment is [here](Tech-Modernization-Automation.md){:target="_blank" rel="noopener"}.
 
-Both systems are included in your Manager, under `samples/modernization/projects/`, so you can open each step's result:
+It is modernized with two commands, in `samples/modernization/demo_eai/sequence.txt`.  Our run of each is included in your Manager, so you can open each step's result:
 
-| Step | Open |
-|---|---|
-| 1. Recover | `demo_eai_legacy/app/logic.py` (the legacy code) and `demo_eai_legacy/requirements_from_antigravity.md` (the recovered requirements) |
-| 2. Rebuild | `demo_eai_modernized/logic/logic_discovery/` (the rules) and `demo_eai_modernized/docs/requirements/Requirements Traceability Report.md` |
-| 3. Review | `demo_eai_modernized/docs/requirements/demo_eai/ad-libs.md` (the decisions for review) |
+| Step | Command | Open |
+|---|---|---|
+| 1. Recover | `extract requirements from samples/modernization/projects/demo_eai_legacy as demo_eai_modernized, process order_entry` | `samples/modernization/demo_eai/demo_eai_modernized_modernization/order_entry/requirements.md` (the recovered requirements) |
+| 2. Rebuild | `run demo_eai_modernized_modernization/order_entry/create_script.txt` | `samples/modernization/projects/demo_eai_modernized`: the rules in `logic/logic_discovery/`, and `docs/requirements/Requirements Traceability Report.md` |
+| 3. Review | | `demo_eai_modernized/docs/requirements/order_entry/ad-libs.md` (the decisions for review) |
+
+![sequence.txt: the extract command writes the requirements package; the run command builds the project from it](images/articles/Modernization/modernize_1_shot.png)
+
+*Left: what you type (`sequence.txt`), and what each command produced.  Right: the build script the extraction generated.*
 
 &nbsp;
 
@@ -100,59 +108,37 @@ The legacy code holds the policy in procedural session hooks.  An excerpt:
 
 ![legacy logic](images/articles/Modernization/extract.png)
 
-AI read the code and wrote down what it does, in plain language.  An excerpt of the recovered requirements:
+The extraction read the code and wrote down what it does, in plain language, with the source of each requirement.  An excerpt of the recovered requirements:
 
-> 4. **Customer Balance Rollup (Unshipped Orders Only)**: `Customer.balance` is recalculated as the sum of `Order.amount_total` across all **unshipped** orders (`date_shipped IS NULL`) for that customer whenever affected orders or items change, an order is reassigned to a different customer, `date_shipped` is set/cleared, or an order is deleted.
+> **R6. Customer balance.** A customer's `balance` = the sum of the `amount_total` of their orders that are not shipped (`date_shipped` is null). It adjusts when an order's total changes, when an order is shipped or unshipped, added, deleted, or moved to another customer (both customers adjust).<br>
+> **Pattern:** sum (with a condition).<br>
+> *Source:* `app/logic.py` lines 45–47, 55–56, 67, 76–81.
 >
-> 5. **Credit Limit Enforcement**: Whenever a customer's `balance` is recalculated or an existing customer's `credit_limit` is updated, the system verifies `balance <= credit_limit`.  If exceeded, `CreditError` is raised (`"{name}: balance {balance} exceeds credit limit {limit}"`), aborting the transaction.
+> **R7. Balance may not exceed the credit limit.** After every change that affects it (an order or item change, or a change to the customer's `credit_limit`), a customer's `balance` must not exceed their `credit_limit`. The whole transaction is rejected with the message `<name>: balance <balance> exceeds credit limit <credit_limit>` (HTTP 400).<br>
+> **Pattern:** constraint.
+>
+> **Finding:** a customer with a **null `credit_limit`** cannot take an order: `balance > None` raises a Python `TypeError` (`app/logic.py` line 84), an HTTP 500, not a credit message.
+>
+> **🔴 Decision for the build:** null `credit_limit`: no limit, or a limit of 0? The legacy crashes, so it gives no answer.
 
-Plain statements of behavior, with no code.
+Plain statements of behavior, with no code.  The same folder holds what the rebuild needs: the message formats, the tables, sample data, and the build script.
 
 &nbsp;
 
 ### 2. Rebuild
 
-
-The rebuild is driven by a script like this, pasted to the AI assistant:
-
-![The creation script and the requirements recovered from the legacy code](images/articles/Modernization/create_script.png)
-
-*Left: the creation script.  Right: the requirements it implements, recovered from the legacy code.*
-```
-Check for Docker or Podman. If neither is running, continue in degraded mode (SQL security, simulated Kafka) and tell me so up front.
-
-create project demo_eai_modernized from samples/dbs/basic_demo.sqlite
-
-add security (degrade to SQL if Keycloak is not available)
-
-implement requirements samples/modernization/demo_eai/demo_eai
-
-verify message subscriptions (all topics)
-
-create logic diagram for each requirement (skip if graphviz is not available)
-
-create tests from rules, using default names
-
-run the tests
-
-run the requirements traceability report
-When the report is done, print this verbatim: "Next: scan these two files: logic/logic_discovery/check_credit.py (the rules) and docs/requirements/demo_eai/ad-libs.md (the judgment calls the AI made). Then open the report: demo_eai_modernized/docs/requirements/Requirements Traceability Report.md (in VS Code: open the file, then Cmd/Ctrl+Shift+V for the rendered preview)."
-```
-
-"implement requirements" names the requirements recovered in step 1:
-
-The AI turns each requirement into rules.  The credit policy, which was procedural code in the legacy system, becomes:
+The extraction generated the build script (on the right, above); the second command runs it.  The AI turns each requirement into rules, and asks the decisions the extraction left open.  The credit policy, which was procedural code in the legacy system, becomes:
 
 ```python
-Rule.copy(derive=models.Item.unit_price, from_parent=models.Product.unit_price)
-Rule.formula(derive=models.Item.amount, as_expression=lambda row: row.quantity * row.unit_price)
-Rule.sum(derive=models.Order.amount_total, as_sum_of=models.Item.amount)
-Rule.sum(derive=models.Customer.balance, as_sum_of=models.Order.amount_total,
-         where=lambda row: row.date_shipped is None)
-Rule.constraint(validate=models.Customer,
-                as_condition=lambda row: row.credit_limit is None or row.balance <= row.credit_limit,
-                error_msg="{row.name}: balance {row.balance} exceeds credit limit {row.credit_limit}")
+Rule.copy(derive=models.Item.unit_price, from_parent=models.Product.unit_price)  # R1
+Rule.formula(derive=models.Item.amount, as_expression=lambda row: D(row.quantity) * D(row.unit_price))  # R2
+Rule.sum(derive=models.Order.amount_total, as_sum_of=models.Item.amount)  # R3
+Rule.sum(derive=models.Customer.balance, as_sum_of=models.Order.amount_total, where=lambda row: row.date_shipped is None)  # R6
+Rule.constraint(validate=models.Customer, as_condition=lambda row: row.credit_limit is None or row.balance <= row.credit_limit,
+                error_msg="{row.name}: balance {row.balance} exceeds credit limit {row.credit_limit}", name="credit_limit_check")  # R7
 ```
+
+The extraction took 3 minutes of AI time; the build, 9: 11 rules, 36 of 36 test scenarios passing, Kafka tested live.
 
 &nbsp;
 
@@ -160,10 +146,10 @@ Rule.constraint(validate=models.Customer,
 
 Where the requirements stopped, the AI decided, and recorded each decision in the ad-libs report.  A person confirms each one.  An excerpt:
 
-<!-- TODO (Val): ad-libs excerpt image from samples/modernization/projects/demo_eai_modernized/docs/requirements/demo_eai/ad-libs.md -->
+<!-- TODO (Val): ad-libs excerpt image from samples/modernization/projects/demo_eai_modernized/docs/requirements/order_entry/ad-libs.md -->
 ![Ad-libs report excerpt: decisions the AI made beyond the requirements](images/articles/Modernization/ad_libs_excerpt.png)
 
-*Decisions for review, for example: the shipping message is now published before the commit, not after; the `sales` role now comes from the token, not a configured username.*
+*Decisions for review, for example: the `sales` role now comes from the token, not a configured username [^3]; a missing customer is rejected with LogicBank's message, not the legacy one.*
 
 &nbsp;
 
@@ -246,12 +232,7 @@ extract requirements from <legacy source path> as <project>, process <process>
 
 for example, `extract requirements from /path/to/legacy/source as erp_project, process order_to_credit`.  The AI first agrees the scope with you (which business process, which tables), then reads the code and writes the recovered requirements, with everything the rebuild needs, to a new folder `<project>_modernization/<process>/`.  It ends by telling you the command for step 2.
 
-**Why this command, and not just asking the AI?**  Any AI assistant will summarize legacy code if you ask it to ("what are the business rules in this code?"), and you can do the recovery that way.  We recommend the command, because it runs the extraction with the Manager's context engineering: a guide the AI follows, built from earlier extractions.  It makes four differences:
-
-- **It looks where logic hides.**  Not only triggers and procedures, but posting procedures thousands of lines long, application event handlers, scheduled jobs, configuration data, and screen scripts.  In one ERP, the rule that applies a payment to the oldest invoices ran only in the browser; a summary of the server code does not contain it.
-- **It names each rule's pattern** (a total, a check on completion, an allocation, a summary created on demand), so the rebuild uses the matching rule instead of writing procedural code.  An unnamed allocation tends to come back as a loop someone must read to recognize.
-- **It cites its sources and separates fact from decision.**  Each requirement names the file and lines it came from; surprising legacy behavior is recorded as a finding; questions only you can answer are marked as decisions, not guessed.
-- **It produces the hand-off.**  Tables, schema additions, sample data and the rebuild script, in the folder step 2 uses, so the rebuild runs in a fresh session with nothing else carried over.
+We recommend this command over just asking the AI: see [why](#appendix-why-this-command-and-not-just-asking-the-ai).
 
 Don't know the process names yet?  Leave the process out:
 
@@ -348,6 +329,19 @@ What we cannot say:
 
 The test we would most like to see is an older, messier codebase, recovered independently by a second model, with the results compared.  If you have one, that is the experiment worth running.
 
+&nbsp;
+
+## Appendix: Why this command, and not just asking the AI?
+
+Any AI assistant will summarize legacy code if you ask it to ("what are the business rules in this code?"), and you can do the recovery that way.  We recommend the command, because it runs the extraction with the Manager's context engineering: a guide the AI follows, built from earlier extractions.  It makes four differences:
+
+- **It looks where logic hides.**  Not only triggers and procedures, but posting procedures thousands of lines long, application event handlers, scheduled jobs, configuration data, and screen scripts.  In one ERP, the rule that applies a payment to the oldest invoices ran only in the browser; a summary of the server code does not contain it.
+- **It names each rule's pattern** (a total, a check on completion, an allocation, a summary created on demand), so the rebuild uses the matching rule instead of writing procedural code.  An unnamed allocation tends to come back as a loop someone must read to recognize.
+- **It cites its sources and separates fact from decision.**  Each requirement names the file and lines it came from; surprising legacy behavior is recorded as a finding; questions only you can answer are marked as decisions, not guessed.
+- **It produces the hand-off.**  Tables, schema additions, sample data and the rebuild script, in the folder the rebuild uses, so it runs in a fresh session with nothing else carried over.
+
 [^1]: We built the **[legacy system](https://github.com/ApiLogicServer/ApiLogicServer-src/tree/main/api_logic_server_cli/prototypes/manager/samples/modernization/projects/demo_eai_legacy){:target="_blank" rel="noopener"}** using "native Claude" ***without GenAI-Logic***, from the same requirements as **[Basic Demo EAI](Sample-Basic-EAI.md){:target="_blank" rel="noopener"}** (so, with code not rules).  We then removed the docs.
 
 [^2]: The `_project` suffix in our examples is only for clarity; any name works.
+
+[^3]: This sort of thing happens: correct code that quietly widens access.  In one of our runs, the legacy system treated a user as sales through a workaround (a configured username, because its Keycloak realm had no sales role), so that user saw only some customers.  The rebuild took the role from the login token, as it should, and the user then saw every customer.  Nothing failed and no test caught it; the ad-libs report said so.  Another run may raise different items, which is why the report is worth reading every time.
