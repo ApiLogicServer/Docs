@@ -256,6 +256,8 @@ Given AI understanding of your project per Context Engineering, it can also prov
 
 Not sure what's possible? Ask *"what can you help me with?"* — Context Engineering answers with a concrete, numbered menu (add logic, customize the API, build custom UIs, add security, write tests) instead of a black-box guess.
 
+Ask *"how do I customize or extend this?"* to learn the difference between **customization** (adding code to a project) and **extensibility** (extending the automation itself: new rule types, your organization's project template, your own training files), and to be walked through the one you pick.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, and for a summary of where each kind of customization goes in a project, [Customization Points](IDE-Customize.md#customization-points){:target="_blank" rel="noopener"}.
+
 <br>
 
 #### Extend Context Engineering

@@ -24,6 +24,44 @@ You will find coding assistants can be helpful, playful, and even empathetic:
 
 &nbsp;
 
+### Customization Points
+
+*Customization* is adding your code to a project.  Each service has its own place; where there is a discovery folder, add a file there rather than editing generated code.  [Rebuilding](Project-Rebuild.md){:target="_blank" rel="noopener"} from the database leaves these files alone.
+
+> The lists below are a summary, and a snapshot as of this writing.  For more, and for what is current, ask your AI Assistant: it reads your actual project and the installed version.
+
+| Service | Where | What you add |
+|---|---|---|
+| [Logic](Logic.md){:target="_blank" rel="noopener"} | `logic/logic_discovery/` | Rules, plus Python events for what a rule cannot express (publish a message, call a service or an AI) |
+| [API](API-Customize.md){:target="_blank" rel="noopener"} | `api/api_discovery/`, `api/customize_api.py` | Custom endpoints next to the generated API; they share its session, so the rules run |
+| [Security](Security-Overview.md){:target="_blank" rel="noopener"} | `security/declare_security.py`, `security/authentication_provider/` | Role-based grants and row filters; SQL, Keycloak or your own authentication provider |
+| Integration | `integration/kafka/`, `integration/mcp/`, `integration/row_dict_maps/` | [Kafka](Integration-Kafka.md){:target="_blank" rel="noopener"} consumers and producers, [MCP](Integration-MCP.md){:target="_blank" rel="noopener"}, mappers between messages and rows |
+| [Models](Data-Model-Customization.md){:target="_blank" rel="noopener"} | `database/customize_models.py` | Relationships, derived attributes, key generators |
+| [Admin App](Admin-Customization.md){:target="_blank" rel="noopener"} | `ui/admin/admin.yaml` | Layout, labels, search, show when / hide when |
+| Config | `config/config.py`, `config/server_setup.py` | Settings and startup hooks |
+
+&nbsp;
+
+### Extension Points
+
+*Extensibility* is extending the automation itself, for every project, not just this one:
+
+* **New rule types** - add your own LogicBank rule, declared like the built-in rules ([Allocation](Logic-Allocation.md#extensibility){:target="_blank" rel="noopener"} is built this way)
+
+* **Your organization's project template** - `--from_git`, or once for all projects in the Manager's `system/config/default_from_git.txt`
+
+* **Your training files** - the Manager's `system/project_context_engineering/`, copied into every new project
+
+* **Extra build steps** - `--extended_builder` ([Project Builders](Project-Builders.md){:target="_blank" rel="noopener"})
+
+For more on each, see [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}.
+
+!!! pied-piper "Ask your AI Assistant"
+
+    The quickest way to find a customization point is to ask.  Ask *"how do I customize or extend this?"*: your AI Assistant explains **customization** (adding code to this project) and **extensibility** (extending the automation itself, such as new rule types or your organization's project template), and walks you through the one you pick.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}.
+
+&nbsp;
+
 ### Discoverability - Logic, Services
 
 In addition to altering the files noted above, you can use discovery.  This enables logic and services to be broken up into multiple files, which are auto-discovered.  

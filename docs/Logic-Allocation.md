@@ -136,6 +136,8 @@ parameters, etc.
 
 For more information, see [Extensibility](https://github.com/valhuber/LogicBank/wiki/Rule-Extensibility#3-extended-rules).
 
+This is *extensibility*: a new rule type, declared like the built-in rules and usable in every project.  It differs from *customization*, an event you write for one project.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I add my own rule type?"*.
+
 ### Rule Chaining
 Note how the created ```PaymentAllocation``` row triggered
 the more standard rules such as sums and formulas.  This

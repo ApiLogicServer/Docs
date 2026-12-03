@@ -134,6 +134,8 @@ That provision is standard Python, provided as standard events:  ***Logic = Rule
 
 The system provides [`logic_row`](Logic-Use.md#logicrow-old_row-verb-etc){:target="_blank" rel="noopener"} to access the `old_row`, determine the verb, etc.  For more information, see [Logic Row](Logic-Use.md#logicrow-old_row-verb-etc){:target="_blank" rel="noopener"}.
 
+Events are *customization* (code in your project).  When the same pattern recurs across projects, you can go further and add a new rule type (*extensibility*), as [Allocation](Logic-Allocation.md#extensibility){:target="_blank" rel="noopener"} does.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
+
 <details markdown>
 
   <summary>`event` example</summary>

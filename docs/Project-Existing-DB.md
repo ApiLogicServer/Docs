@@ -41,9 +41,15 @@ Discover other commands with `genai-logic --help`.
 
 Projects are created from a scaffold, then overlaid with your data model and admin app.
 
-You can extend the scaffold using `--from-git=url`.  The files at <url> will overlay the system scaffold.  This enables you to add organization-specific files, docs, etc.
+You can extend the scaffold using `--from-git=url`.  The files at <url> (a git url, or a directory) will overlay the system scaffold.  This enables you to add organization-specific files, docs, etc.
+
+To apply your template to every project with nothing to remember, put the url in the Manager's `system/config/default_from_git.txt` (see the `readme.md` in that folder).  `--from_git=none` skips it for one project.  If the template cannot be used, `create` stops rather than creating a project without it, and each project's `docs/requirements/project_creation_report.md` records which template was used.  The template is applied at creation: changing it later does not change existing projects.
 
 You can also extend Context Engineering.  For more information, [click here](Project-AI-Enabled.md#extend-context-engineering){:target="_blank" rel="noopener"}.
+
+To run your own code during creation, use `--extended_builder`: see [Project Builders](Project-Builders.md){:target="_blank" rel="noopener"}.
+
+These are *extensibility* provisions: they extend the automation for every project, unlike *customization*, which adds code to one project.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
 
 &nbsp;
 

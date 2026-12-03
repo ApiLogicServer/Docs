@@ -132,11 +132,32 @@ All project elements are files - no database or binary objects.  So, you can sto
 
 &nbsp;
 
-## Customizing ApiLogicProjects
+## Customize and Extend
 
-You will typically want to customize and extend the created project.  Edit the files noted ih the diagram at the top of this page.
+There are two ways to add to GenAI-Logic, and the terms are easy to confuse:
 
-Projects are created from a [system-supplied prototype](https://github.com/valhuber/ApiLogicServer/tree/main/api_logic_server_cli/project_prototype){:target="_blank" rel="noopener"}.  You can use your own prototype from git (or a local directory) using the ```from_git``` parameter.
+| | What it means | Examples |
+|---|---|---|
+| **Customization** | Adding your code to **a project** | Python events in `logic/logic_discovery/`, custom endpoints in `api/api_discovery/`, security grants, Kafka and MCP integration, `ui/admin/admin.yaml`, `database/customize_models.py` |
+| **Extensibility** | Extending **the automation itself**, for every project | New rule types ([Allocation](Logic-Allocation.md#extensibility){:target="_blank" rel="noopener"} is built this way), your organization's project template (`--from_git`), training-file overlays, extra build steps (`--extended_builder`) |
+
+Customization changes a system; extensibility changes how systems get built.
+
+!!! pied-piper "Ask your AI Assistant"
+
+    Ask *"how do I customize or extend this?"*, in the Manager or in any project.  Your AI Assistant explains the difference, then walks you through the one you pick: where the code goes, the working examples, the commands.
+
+**Customization** is editing the files noted in the diagram at the top of this page.  Where there is a discovery folder, add a file there rather than editing generated code; [rebuilds](Project-Rebuild.md){:target="_blank" rel="noopener"} preserve your files.  See also [Customize in your IDE](IDE-Customize.md){:target="_blank" rel="noopener"}.
+
+**Extensibility** uses these provisions:
+
+* **New rule types:** LogicBank rule types are Python classes, and you can add your own, declared like any built-in rule.  See [Rule Extensibility](https://github.com/valhuber/LogicBank/wiki/Rule-Extensibility){:target="_blank" rel="noopener"}.
+
+* **Your organization's project template:** projects are created from a [system-supplied prototype](https://github.com/ApiLogicServer/ApiLogicServer-src/tree/main/api_logic_server_cli/prototypes/base){:target="_blank" rel="noopener"}.  `genai-logic create --from_git=<git url or directory>` overlays your own files on it.  Name it once in the Manager's `system/config/default_from_git.txt`, and every project gets it.  See [Extensible Scaffold](Project-Existing-DB.md#extensible-scaffold-context-engineering){:target="_blank" rel="noopener"}.
+
+* **Your training files:** files in the Manager's `system/project_context_engineering/` are copied into every new project's `docs/training/`, extending what the AI Assistant is taught.  See [Extend Context Engineering](Project-AI-Enabled.md#extend-context-engineering){:target="_blank" rel="noopener"}.
+
+* **Extra build steps:** `--extended_builder=your_builder.py` runs your code as part of project creation.  See [Project Builders](Project-Builders.md){:target="_blank" rel="noopener"}.
 
 ## Architecture
 
