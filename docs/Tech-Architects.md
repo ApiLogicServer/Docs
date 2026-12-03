@@ -57,9 +57,19 @@ More in [Governance by Architecture](Tech-Gov-By-Arch.md#two-funnels-meeting-at-
 
 ## Business Logic - rules not code
 
-We provide extensive CE to direct AI to generate **rules, not code**.  Rules are spreadsheet-like expressions you can:
+We provide extensive CE to direct AI to generate **rules, not code**.
 
-* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI, same behavior), and free from dependency management complexity
+![Declarative rules versus procedural code - same requirement, two outputs. Five rules on the left, ~200 lines on the right.](images/articles/XGR/why-rules.png)
+
+**The A/B test:** we gave the same AI the same five requirements (check credit), once as rules and once as procedural code.  The rules came to 5 lines; the code to about 220.
+
+**The code had bugs the tests missed.**  Moving an order to another customer updated the new customer's balance, but not the old one.  Changing an item's product kept the old price.  Both are re-parenting bugs: the happy path works, so they pass review and testing, then corrupt totals in production.
+
+**The rules had neither bug**, because the engine derives every change path from the dependency graph.  The point is not that AI writes bad code; it is that every change path has to be found by hand, and the paths multiply as the system grows.  [Full comparison, with the code](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"} (an informal experiment, reported as observed).
+
+Rules are spreadsheet-like expressions you can:
+
+* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI), and free from dependency management complexity
 * **Trust:** rules are ***automatically* called** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths.  **Commit-level invariants, not call-site discipline:** no helper to remember in every handler - governance by architecture.
 * **Maintain:** change the rule, and the engine takes care of the rest: calling it, ordering it, and propagating its dependencies.
 
