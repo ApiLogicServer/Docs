@@ -124,6 +124,7 @@ nav:
       - "Allocation": "Logic-Allocation.md"
       - "Events": "Logic-Type-Events.md"
       - "Time/Date Stamping": Logic-Allocation-Time-Date.md
+      - "New Rule Types": Logic-Type-New.md
   - 5. Security:
     - "Overview": Security-Overview.md
     - "Getting Started with Security": Security-Getting-Started.md

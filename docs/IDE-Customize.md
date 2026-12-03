@@ -46,7 +46,7 @@ You will find coding assistants can be helpful, playful, and even empathetic:
 
 *Extensibility* is extending the automation itself, for every project, not just this one:
 
-* **New rule types** - add your own LogicBank rule, declared like the built-in rules ([Allocation](Logic-Allocation.md#extensibility){:target="_blank" rel="noopener"} is built this way)
+* **New rule types** - add your own LogicBank rule, declared like the built-in rules ([New Rule Types](Logic-Type-New.md){:target="_blank" rel="noopener"}; Allocation is built this way)
 
 * **Your organization's project template** - `--from_git`, or once for all projects in the Manager's `system/config/default_from_git.txt`
 

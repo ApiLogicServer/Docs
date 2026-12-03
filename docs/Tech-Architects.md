@@ -89,7 +89,7 @@ AI creates rules at design time - runtime execution is **deterministic**.  Their
 
 **The rules engine is [not RETE](FAQ-RETE.md){:target="_blank" rel="noopener"}:** it is purpose-built for transactions.  It receives the actual change events, fires only the rules they affect, and [maintains aggregates incrementally](Logic-Operation.md){:target="_blank" rel="noopener"} instead of recomputing them.
 
-**When a rule can't express it, [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"} are the extension point** - they run in the same transaction, integrated with the rules.  Events can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.
+**When a rule can't express it, you add [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"}** - they run in the same transaction, integrated with the rules.  Events can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.  **When the same event recurs across systems, make it a [new rule type](Logic-Type-New.md){:target="_blank" rel="noopener"}** - declared like the built-in rules, in every project (Allocation is built this way).
 
 While you can enter rules using IDE code completion, most use AI to specify requirements as shown above.  Since requirements can be specified in virtually any format, this makes the system **highly adoptable** - your team simply provides requirements in the formats to which they are accustomed.  You no longer need to *think* in rules to author them, only to *read* them.
 
@@ -162,10 +162,18 @@ Requirements come from your own compliance specs, or AI can read the regulations
 
 **Architecture known in advance:** AI coding tools decide the architecture each time they run, so you review it each time.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You approve the architecture once, not each system the AI builds.
 
+**Less code to own:** AI makes code cheap to write, but not to review, test, or maintain.  Every line it writes is yours to own.
+
+Here, most of it is never written.  Logic is rules, [40x more concise](#business-logic-rules-not-code) than the code.  APIs, the admin app, and security are **engine behavior, configured by declarations** - not generated code in your project.
+
+What remains is true customization.  And patterns that recur across systems become [new rule types](Logic-Type-New.md){:target="_blank" rel="noopener"}, one line each.
+
 Other CE elements automate systems with **rule-enabled access:**
 
 * **[Enterprise-class APIs](API.md){:target="_blank" rel="noopener"}:** pagination, [optimistic locking](API-Opt-Lock.md){:target="_blank" rel="noopener"}, filtering, sorting etc.  APIs are **automatically [MCP enabled](Integration-MCP.md){:target="_blank" rel="noopener"}**, so agents can invoke them with full deterministic logic enforcement.
 * **[Message handling](Integration-EAI.md){:target="_blank" rel="noopener"}:** subscribe and publish
+
+**Customizable *and* extensible:** teams *customize* a system by adding code to its project (events, endpoints, security).  Your architecture team can also *extend* the automation itself, for every system: new rule types, your organization's project template, your own training files for the AI, extra build steps.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
 
 **Proof points:** 
 

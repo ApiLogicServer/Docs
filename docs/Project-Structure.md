@@ -151,7 +151,7 @@ Customization changes a system; extensibility changes how systems get built.
 
 **Extensibility** uses these provisions:
 
-* **New rule types:** LogicBank rule types are Python classes, and you can add your own, declared like any built-in rule.  See [Rule Extensibility](https://github.com/valhuber/LogicBank/wiki/Rule-Extensibility){:target="_blank" rel="noopener"}.
+* **New rule types:** LogicBank rule types are Python classes, and you can add your own, declared like any built-in rule.  See [New Rule Types](Logic-Type-New.md){:target="_blank" rel="noopener"}.
 
 * **Your organization's project template:** projects are created from a [system-supplied prototype](https://github.com/ApiLogicServer/ApiLogicServer-src/tree/main/api_logic_server_cli/prototypes/base){:target="_blank" rel="noopener"}.  `genai-logic create --from_git=<git url or directory>` overlays your own files on it.  Name it once in the Manager's `system/config/default_from_git.txt`, and every project gets it.  See [Extensible Scaffold](Project-Existing-DB.md#extensible-scaffold-context-engineering){:target="_blank" rel="noopener"}.
 

@@ -10,7 +10,7 @@ Here is a general overview of creating projects using an extended builder.
 This is a Python file that creates `<project_directory>/api/your_api_extension.py`, with:
 
 ```python
-def extended_builder(db_url, project_directory):
+def extended_builder(db_url, project_directory, model_creation_services):
     """ called by ApiLogicServer CLI -- scan db_url schema, create your_api_extension.py
             for each database object:
                 class t_<db-object-name> -- the model
@@ -18,6 +18,7 @@ def extended_builder(db_url, project_directory):
         args
             db_url - use this to open the target database, e.g. for meta data
             project_directory - the created project... create / alter files here
+            model_creation_services - the system's model information for this project (you may ignore it)
 
     """
 ```
@@ -87,7 +88,7 @@ ApiLogicServer create --db_url='mssql+pyodbc://sa:Posey3861@localhost:1433/Sampl
    --project_name=TVF
 ```
 
-to designate a file that implements your builder. During the creation process, the system will invoke `extended_builder(db_url, project_directory)` so you can add / alter files as required.  In this example, the output file `<project_directory>/api/your_api_extension.py` is named `<project_directory>/api/tvf.py`
+to designate a file that implements your builder. During the creation process, the system will invoke `extended_builder(db_url, project_directory, model_creation_services)` so you can add / alter files as required.  In this example, the output file `<project_directory>/api/your_api_extension.py` is named `<project_directory>/api/tvf.py`
 
 > Full automation for specific DBMS features was considered, but could not conceivably accommodate all the DBMS features that might be desired. We therefore provide this _extensible automation_ approach.
 
@@ -102,12 +103,12 @@ docker run -it --name api_logic_server --rm -p 5656:5656 -p 5002:5002 -v ${PWD}:
 ApiLogicServer create --project_name=/localhost/sqlserver-types --extended_builder='*' --db_url=mssql+pyodbc://sa:Posey3861@localhost:1433/SampleDB?driver=ODBC+Driver+17+for+SQL+Server?trusted_connection=no
 ```
 
-This uses an example extended builder can be found [here](https://github.com/valhuber/ApiLogicServer/blob/main/api_logic_server_cli/extended_builder.py). You can copy this file to a local directory, alter it as required, and specify its location in the CLI argument above. It is loosely based on [this example](https://gist.github.com/thomaxxl/f8cff63a80979b4a4da70fd835ec2b99).
+This uses an example extended builder that can be found [here](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/extended_builder.py). You can copy this file to a local directory, alter it as required, and specify its location in the CLI argument above. It is loosely based on [this example](https://gist.github.com/thomaxxl/f8cff63a80979b4a4da70fd835ec2b99).
 
-The interface to ApiLogicServer requires that you provide an `extended_builder(db_url, project_directory)` function, like this (the rest is up to you):
+The interface to ApiLogicServer requires that you provide an `extended_builder(db_url, project_directory, model_creation_services)` function, with all three parameters even if you do not use the third, like this (the rest is up to you):
 
-```bash
-def extended_builder(db_url, project_directory):
+```python
+def extended_builder(db_url, project_directory, model_creation_services):
     """ called by ApiLogicServer CLI -- scan db_url schema for TVFs, create api/tvf.py
             for each TVF:
                 class t_<TVF_Name> -- the model
@@ -115,6 +116,7 @@ def extended_builder(db_url, project_directory):
         args
             db_url - use this to open the target database, e.g. for meta data
             project_directory - the created project... create / alter files here
+            model_creation_services - the system's model information for this project (you may ignore it)
 
     """
     print(f'extended_builder.extended_builder("{db_url}", "{project_directory}"')
