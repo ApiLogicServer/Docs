@@ -28,7 +28,7 @@ Description: Instantly Create and Run Database Projects - GenAI, Flask, APIs, SQ
 
     For a walk-through of the concepts, [click here to see the Introduction][1]{:target="_blank" rel="noopener"}.
 
-![dgm](images/architecture/logic-architecture-exec.png)
+![dgm](images/architecture/logic-architecture-arch.png)
 
 
 
