@@ -3,6 +3,21 @@
     --md-primary-fg-color: #004225;
     --md-primary-fg-color--light: #2d5a3d;
     --md-primary-fg-color--dark: #001a0f;
+    --md-typeset-a-color: #1a7f45;   /* content links: brighter than the dark header green, which read as body text */
+  }
+  /* content links: underlined, so they are visible without relying on color (nav and TOC unchanged) */
+  .md-typeset a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+    text-decoration-color: rgba(26, 127, 69, 0.45);
+  }
+  .md-typeset a:hover {
+    text-decoration-color: currentColor;
+  }
+  .md-typeset a.headerlink,
+  .md-typeset .md-button {
+    text-decoration: none;            /* the heading anchor and buttons keep their own look */
   }
   .md-typeset .admonition.pied-piper,
   .md-typeset details.pied-piper {
