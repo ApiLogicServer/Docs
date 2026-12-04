@@ -20,7 +20,7 @@ You will find coding assistants can be helpful, playful, and even empathetic:
 
 1. You can find **customization points** by searching your project for `Your Code Goes Here`.
 
-2. You can find **customization examples** by creating the [Tutorial](Tutorial.md){:target="_blank" rel="noopener"}, and searching for `#als`.
+2. You can find **customization examples** in the Manager's `samples/nw_sample` project. Each key example is marked with an `#als:` comment: search the project for `#als` to list them.
 
 &nbsp;
 

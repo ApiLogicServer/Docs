@@ -1022,7 +1022,7 @@ Advanced examples and specialized patterns:
 |------|---------|-------------------|
 | **Executable Requirements** | See [samples/requirements/readme_reqmts.md](samples/requirements/readme_reqmts.md) | Create from Gherkin requirements <br>implement reqs <path> |
 | **New system from prompt** | › genai-logic genai --using=samples/prompts/genai_demo.prompt | Create systems from prompt<br>Like WebGenAI, but from IDE |
-| **Coding Samples** | › code samples/nw_sample | Useful code examples<br>Search: `#als` |
+| **Coding Samples** | › code samples/nw_sample | Customization examples: events, Kafka, custom APIs, security<br>Each key example is marked with an `#als:` comment: search the project for `#als` |
 | **MCP Discovery** <br> demo_copilot_mcp_discovery | › genai-logic create --project_name=demo_copilot_mcp_discovery --db_url=sqlite:///samples/dbs/basic_demo.sqlite | test rules via Copilot access to MCP Server | 
 
 
@@ -1138,7 +1138,7 @@ To explore our new logic for green products:
 
 * [nw_sample](https://apilogicserver.github.io/Docs/Sample-Database/) - same database, but with ***with [customizations](https://apilogicserver.github.io/Docs/IDE-Customize/) added***.  It's a great resource for exploring how to customize your projects.
 
-    * Hint: use your IDE to search for `#als`
+    * Each key customization example (events, Kafka, custom APIs, security, model extensions) is marked with an `#als:` comment. Search the project for `#als` (Cmd/Ctrl+Shift+F) to list them.
 
 * [tutorial](https://apilogicserver.github.io/Docs/Tutorial/) - short (~30 min) walk-through of using API Logic Server using the northwind (customers, orders...) database
 
