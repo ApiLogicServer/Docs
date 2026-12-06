@@ -20,21 +20,23 @@ Description: Briefing
     * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
-    <br>**The answer:** Context Engineering (CE) directs AI to **translate requirements into rules, not code**. So you can adopt AI **prudently**:
+    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.) become **rules (not code)**, inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
 
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
-    * **See the guesses** - AI flags every assumption it made for review, and leaves a `FIXME` where there is no safe default.<br>
-    * **Read and trust the rules** - 40x more concise than code, and enforced by the rules engine at commit, on every transaction from every source - no bypass.<br>
-    * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can confirm each rule says what its requirement means.
+    * **See the guesses** - AI flags the assumptions it made for review.<br>
+    * **Read and trust the rules** - 40x more concise than code, enforced by the rules engine at commit - no bypass.<br>
+    * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can check them against the requirements.<br>
+    * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the CE, so you approve the architecture **once**, not each system the AI builds.
+
+    **Three pieces deliver this:**
+
+    * **A rules engine** - **think of a DBMS:** the rules are the DDL, and the engine derives every change path from the dependency graph - production proven over decades ([Wang PACE, Versata](Tech-Proven.md){:target="_blank" rel="noopener"}).
+    * **Context Engineering (CE)** - directs AI to translate requirements into **rules (not code)**, onto the **known enterprise architecture**.
+    * **Generated proof** - tests and the traceability report.
     
 
-    For a related article, [Click Here - What Did AI Build?](Tech-RTP.md){:target="_blank" rel="noopener"}
-
-    **See every claim in one system:** an enterprise-class system, created from requirements and governed by rules you can read, trust and maintain. The [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} was built by AI from six requirements: rules, a B2B API, Kafka in and out, security, and a dashboard showing the business is flowing.  Its judgment calls, rules and traceability report are the evidence for each claim above.
-
-    **Explore it, or rebuild it:** [Install Express](Install-Express.md){:target="_blank" rel="noopener"} - two steps: install, then create and start the Manager - or use it in your browser with [Codespaces](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"}, with nothing to install. The systems above come pre-built in it, with their rules, tests and traceability report, so you can open the code, run one, and watch a rule reject a bad save. Or paste the one-prompt requirements and have AI rebuild it.
-
+    **See every claim in one system:** the [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} was built by AI from six requirements - rules, a B2B API, Kafka in and out, security, and a dashboard.  Its judgment calls, rules and traceability report are the evidence.  [Install Express](Install-Express.md){:target="_blank" rel="noopener"} (or [Codespaces](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"}, no install) has it pre-built: open the code, run it, and watch a rule reject a bad save.
 
 <br>
 
@@ -43,7 +45,7 @@ Description: Briefing
 **Two funnels, meeting at the rules:** 
 
 1. Virtually any form of intent becomes rules ([Executable Requirements](#executable-requirements)),
-2. Every transaction source ([Enterprise-class Architecture](#enterprise-class-architecture)) is governed by them,
+2. Every transaction source ([Known Enterprise Architecture](#known-enterprise-architecture)) is governed by them,
 3. Rules run at the commit funnel - automatically ordered, reused over all paths ([Business Logic](#business-logic-rules-not-code)),
 4. The same rules drive the governance reports ([Governance](#governance-review-and-proof)).
 
@@ -168,9 +170,9 @@ Requirements come from your own compliance specs, or AI can read the regulations
 
 ---
 
-## Enterprise-class architecture
+## Known enterprise architecture
 
-**Architecture known in advance:** AI coding tools decide the architecture each time they run, so you review it each time.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You approve the architecture once, not each system the AI builds.
+**Approved once:** AI coding tools decide the architecture each time they run, so you review it each time.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You approve the architecture once, not each system the AI builds.
 
 **Less code to own:** AI makes code cheap to write, but not to review, test, or maintain.  Every line it writes is yours to own.
 
