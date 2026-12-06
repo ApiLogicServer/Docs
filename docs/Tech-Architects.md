@@ -20,14 +20,14 @@ Description: Briefing
     * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
-    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.) become **rules (not code)**, inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
+    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)**, inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
 
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
     * **See the guesses** - AI flags the assumptions it made for review.<br>
     * **Read and trust the rules** - 40x more concise than code, enforced by the rules engine at commit - no bypass.<br>
     * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can check them against the requirements.<br>
-    * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the CE, so you approve the architecture **once**, not each system the AI builds.
+    * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the CE: you evaluate it **once**, and know what you're getting - not a surprise with each system the AI builds.
 
     **Three pieces deliver this:**
 
@@ -172,7 +172,7 @@ Requirements come from your own compliance specs, or AI can read the regulations
 
 ## Known enterprise architecture
 
-**Approved once:** AI coding tools decide the architecture each time they run, so you review it each time.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You approve the architecture once, not each system the AI builds.
+**Known in advance:** AI coding tools decide the architecture each time they run, so each system is a new surprise to review.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You evaluate the architecture once, and know what you're getting.
 
 **Less code to own:** AI makes code cheap to write, but not to review, test, or maintain.  Every line it writes is yours to own.
 
