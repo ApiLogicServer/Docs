@@ -69,5 +69,5 @@
 *[IDE]: Integrated Development Environment, e.g., VSCode, Pycharm - code editor, debugger, AI Assistant etc.
 *[Context Engineering]: AI training injected into projects, so that (for example) logic is translated into rules not code, background system operation information, etc.
 *[context engineering]: AI training injected into projects, so that (for example) logic is translated into rules not code, background system operation information, etc.
-*[CE]: AI training injected into projects, so that (for example) logic is translated into rules not code, background system operation information, etc.
+*[CE]: Context Engineering -- AI training injected into projects, so that (for example) logic is translated into rules not code, message / API handling, etc.
 *[API Logic Server]: The underlying technology and prior name for GenAI-Logic, which adds optional logic definition via NL.

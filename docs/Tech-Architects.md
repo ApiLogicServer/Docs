@@ -20,7 +20,7 @@ Description: Briefing
     * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
-    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** addressing multi-table derivations and constraints, and actions like send messages/email, <br>inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
+    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.), become<br> **spreadsheet-like rules (not code)** addressing multi-table derivations and constraints, and actions like send messages/email, <br>inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
 
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
@@ -31,7 +31,7 @@ Description: Briefing
 
     **Core technology:**
 
-    * **A rules engine** - **think of a DBMS:** the rules are the DDL, and the engine derives every change path from the dependency graph - production proven over decades ([Wang PACE, Versata](Tech-Proven.md){:target="_blank" rel="noopener"}).
+    * **A rules engine** - **think of a DBMS:** the rules are the DDL, and the engine applies them to every incoming request, from any app, API, agent or message - production proven over decades ([Wang PACE, Versata](Tech-Proven.md){:target="_blank" rel="noopener"}).
     * **Context Engineering (CE)** - directs AI to translate requirements into **rules (not code)**, onto the **known enterprise architecture**.
     * **Generated proof** - tests and the traceability report.
     
