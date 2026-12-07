@@ -20,7 +20,7 @@ Description: Briefing
     * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
-    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)**, inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
+    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** addressing multi-table derivations and constraints, and actions like send messages/email, <br>inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
 
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
@@ -29,14 +29,14 @@ Description: Briefing
     * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can check them against the requirements.<br>
     * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the CE: you evaluate it **once**, and know what you're getting - not a surprise with each system the AI builds.
 
-    **Three pieces deliver this:**
+    **Core technology:**
 
     * **A rules engine** - **think of a DBMS:** the rules are the DDL, and the engine derives every change path from the dependency graph - production proven over decades ([Wang PACE, Versata](Tech-Proven.md){:target="_blank" rel="noopener"}).
     * **Context Engineering (CE)** - directs AI to translate requirements into **rules (not code)**, onto the **known enterprise architecture**.
     * **Generated proof** - tests and the traceability report.
     
 
-    **See every claim in one system:** the [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} was built by AI from six requirements - rules, a B2B API, Kafka in and out, security, and a dashboard.  Its judgment calls, rules and traceability report are the evidence.  [Install Express](Install-Express.md){:target="_blank" rel="noopener"} (or [Codespaces](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"}, no install) has it pre-built: open the code, run it, and watch a rule reject a bad save.
+    **See every claim in one system:** the [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} was built by AI from six requirements - rules, a B2B API, Kafka publish and subscribe, security, and a dashboard - and every API is MCP-discoverable, with no extra work.  Its judgment calls, rules and traceability report are the evidence.  [Install Express](Install-Express.md){:target="_blank" rel="noopener"} (or [Codespaces](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"}, no install) has it pre-built: open the code, run it, and watch a rule reject a bad save.
 
 <br>
 
