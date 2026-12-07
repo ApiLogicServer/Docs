@@ -20,14 +20,14 @@ Description: Briefing
     * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
-    <br>**The answer: [Executable Requirements](#executable-requirements)** (from interviews, regulations, legacy code, etc.), become<br> **spreadsheet-like rules (not code)** addressing multi-table derivations and constraints, and actions like send messages/email, <br>inside a **known enterprise architecture**.  So you can adopt AI **prudently**:
+    <br>**The answer: [Executable Requirements](#executable-requirements)** - requirements (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** for multi-table derivations and constraints, and actions like sending messages or email,<br>inside a **known enterprise architecture** (logic, security, API, messaging).  So you can adopt AI **prudently**:
 
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
     * **See the guesses** - AI flags the assumptions it made for review.<br>
     * **Read and trust the rules** - 40x more concise than code, enforced by the rules engine at commit - no bypass.<br>
     * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can check them against the requirements.<br>
-    * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the CE: you evaluate it **once**, and know what you're getting - not a surprise with each system the AI builds.
+    * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the Context Engineering (below): you evaluate it **once**, and know what you're getting - not a surprise with each system the AI builds.
 
     **Core technology:**
 
@@ -44,9 +44,9 @@ Description: Briefing
 
 **Two funnels, meeting at the rules:** 
 
-1. Virtually any form of intent becomes rules ([Executable Requirements](#executable-requirements)),
-2. Every transaction source ([Known Enterprise Architecture](#known-enterprise-architecture)) is governed by them,
-3. Rules run at the commit funnel - automatically ordered, reused over all paths ([Business Logic](#business-logic-rules-not-code)),
+1. Requirements from any **source** (new initiatives, legacy code, regulations) and in any **format** become rules ([Executable Requirements](#executable-requirements)).  The CE writes the rules, so consistency doesn't depend on each developer learning to think in rules, or on someone checking that they did.
+2. Every transaction source ([Known Enterprise Architecture](#known-enterprise-architecture)) is governed by them.
+3. Rules run at the commit funnel - automatically ordered, reused over all paths ([Business Logic](#business-logic-rules-not-code)).
 4. The same rules drive the governance reports ([Governance](#governance-review-and-proof)).
 
 
@@ -61,13 +61,15 @@ More in [Governance by Architecture](Tech-Gov-By-Arch.md#two-funnels-meeting-at-
 
 We provide extensive CE to direct AI to generate **rules, not code**.
 
-![Declarative rules versus procedural code - same requirement, two outputs. Five rules on the left, ~200 lines on the right.](images/articles/XGR/why-rules.png)
+![Declarative rules versus procedural code - same requirement, two outputs. Five rules on the left, ~200 lines on the right.](images/articles/XGR/why-rules.png){: style="width:500px"; align=right }
 
 **The A/B test:** we gave the same AI the same five requirements (check credit), once as rules and once as procedural code.  The rules came to 5 lines; the code to about 220.
 
 **The code had bugs the tests missed.**  Moving an order to another customer updated the new customer's balance, but not the old one.  Changing an item's product kept the old price.  Both are re-parenting bugs: the happy path works, so they pass review and testing, then corrupt totals in production.
 
 **The rules had neither bug**, because the engine derives every change path from the dependency graph.  The point is not that AI writes bad code; it is that every change path has to be found by hand, and the paths multiply as the system grows.  [Full comparison, with the code](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"} (an informal experiment, reported as observed).
+
+<div style="clear:both"></div>
 
 Rules are spreadsheet-like expressions you can:
 
@@ -96,10 +98,6 @@ AI creates rules at design time - runtime execution is **deterministic**.  Their
 **Better models don't remove the need:** even if AI becomes good enough that the prompt is the system of record, and code is compiler output nobody reads, governance still needs something you can read and check.  Rules are that artifact, whichever model wrote them.
 
 **Probabilistic rules are an *"opt-in"*** (e.g. choose the [optimal supplier](Sample-ai-rules.md){:target="_blank" rel="noopener"}, subject to world conditions).  These rules operate at runtime.  The values are always subjected to the deterministic constraints.
-
-**Think of a DBMS:** the rules are the DDL, and the rules engine is the database server - it runs inside your service and enforces them at commit.
-
-**The rules engine is [not RETE](FAQ-RETE.md){:target="_blank" rel="noopener"}:** it is purpose-built for transactions.  It receives the actual change events, fires only the rules they affect, and [maintains aggregates incrementally](Logic-Operation.md){:target="_blank" rel="noopener"} instead of recomputing them.
 
 **When a rule can't express it, you add [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"}** - they run in the same transaction, integrated with the rules.  Events can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.  **When the same event recurs across systems, make it a [new rule type](Logic-Type-New.md){:target="_blank" rel="noopener"}** - declared like the built-in rules, in every project (Allocation is built this way).
 
@@ -225,13 +223,27 @@ Also generated from the rules: **logic flow diagrams**, a **health check** (rule
 
 ---
 
+## How it runs
+
+The rules engine ([LogicBank](https://github.com/valhuber/LogicBank){:target="_blank" rel="noopener"}, open source) is a library inside your service, not a separate rules server:
+
+* **In process, on your database:** the engine is hooked into the SQLAlchemy session, so the rules run inside each request's own database transaction, reading and writing your tables.  Nothing to deploy beside the service.
+* **Checked and ordered at startup:** the engine reads the rules and computes their dependency order once.  A circular dependency, or a rule that names a missing column, stops the server before it serves a request.
+* **Cost per change, not per table:** the engine fires only the rules a change affects, and [adjusts aggregates by the change](Logic-Operation.md){:target="_blank" rel="noopener"} instead of recomputing them, so a request costs the same as the tables grow.  It is [not RETE](FAQ-RETE.md){:target="_blank" rel="noopener"}: it is purpose-built for transactions.
+* **Scales like any stateless service:** the state is in your database, so you run as many instances as you need, each with the same rules.
+* **Deploys as a standard container.**
+
+<br>
+
+---
+
 ## Works with your other tools
 
 Your IDE, your debugger, your git, all work normally. Rules are plain Python files, full logging and debugging, and committed like everything else.
 
-Deploys as a standard container.
-
 Stack: Python, Flask, SQLAlchemy, Docker. Works with MySQL, Postgres, SQL Server, Oracle, SQLite. Nothing proprietary, nothing to unlearn.[^1]
+
+**Interoperates with your other services** (Java, .NET, or mainframe COBOL behind an API or a message queue): a GenAI-Logic system is a service of its own; other services use it through its APIs and messages, like any microservice. It is Python because that is where the AI tooling is, and models write it well. What you review are the rules, not Python: only events, the customization code, are written in Python.
 
 Standard JSON:APIs enable the use of [**Vibe tools**](Admin-Vibe.md){:target="_blank" rel="noopener"} for custom UI dev.
 
