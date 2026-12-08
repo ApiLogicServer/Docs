@@ -16,8 +16,8 @@ Description: Briefing
 
     AI is remarkable at generating code, but **hard to govern**:[^0]
     
-    * the *requirements* are incomplete, and AI fills the gaps with **guesses you never see.**<br>:material-alert-outline: How can you govern what you can't see?
-    * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
+    * the *requirements* are too little - incomplete, and AI fills the gaps with **guesses you never see.**<br>:material-alert-outline: How can you govern what you can't see?
+    * the *generated code* is too much - **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
     <br>**The answer: [Executable Requirements](#executable-requirements)** - requirements (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** for multi-table derivations and constraints, and actions like sending messages or email,<br>inside a **known enterprise architecture** (logic, security, API, messaging).  So you can adopt AI **prudently**:
