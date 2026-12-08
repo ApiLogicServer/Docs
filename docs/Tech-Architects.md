@@ -253,7 +253,13 @@ For the developer's view, see the [Developers Brief](Tech-Developers.md){:target
 
 <br>
 
-[^0]: **AI governance is now a top CIO concern:** AI ranks first in the [NASCIO State CIO Top Ten Priorities for 2026](https://www.nascio.org/resource/state-cio-top-ten-policy-and-technology-priorities-for-2026/){:target="_blank" rel="noopener"} (51 state and territory CIOs), with governance at the center of it.  Gartner names **inadequate risk controls** among the four reasons it gives for [at least half of generative AI projects being abandoned after proof of concept](https://www.gartner.com/en/articles/genai-project-failure){:target="_blank" rel="noopener"}.  Their concern is broad (ethics, privacy, security); readable, reviewable logic is the part this page addresses.
+[^0]: **AI governance is now a top CIO concern** - and review is the new bottleneck:
+
+    * **CIOs:** AI ranks first in the [NASCIO State CIO Top Ten Priorities for 2026](https://www.nascio.org/resource/state-cio-top-ten-policy-and-technology-priorities-for-2026/){:target="_blank" rel="noopener"} (51 state and territory CIOs), with governance at the center of it.
+    * **Gartner** names **inadequate risk controls** among the four reasons it gives for [at least half of generative AI projects being abandoned after proof of concept](https://www.gartner.com/en/articles/genai-project-failure){:target="_blank" rel="noopener"}.
+    * **Review:** Google's [DORA 2025 report](https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/){:target="_blank" rel="noopener"} finds that AI adoption brings higher throughput, but also more delivery instability (change failures, rework).  [Faros](https://www.faros.ai/blog/ai-productivity-paradox-report-2025){:target="_blank" rel="noopener"} reports PR review time up 91% in teams with high AI adoption.
+
+    These concerns are broad (ethics, privacy, security, delivery); readable, reviewable logic is the part this page addresses.
 
 [^1]: **Boundaries** - where the guarantees stop, and where the approach does not fit:
 
