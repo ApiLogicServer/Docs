@@ -14,7 +14,7 @@ Description: Briefing
 
     ![Native AI](images/architecture/tech-brief/native-ai.png){: style="width:165px"; align=right }
 
-    AI is remarkable at generating code, but **hard to govern:**
+    AI is remarkable at generating code, but **hard to govern**:[^0]
     
     * the *requirements* are incomplete, and AI fills the gaps with **guesses you never see.**<br>:material-alert-outline: How can you govern what you can't see?
     * the *generated code* is **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
@@ -252,6 +252,8 @@ Standard JSON:APIs enable the use of [**Vibe tools**](Admin-Vibe.md){:target="_b
 For the developer's view, see the [Developers Brief](Tech-Developers.md){:target="_blank" rel="noopener"}.
 
 <br>
+
+[^0]: **AI governance is now a top CIO concern:** AI ranks first in the [NASCIO State CIO Top Ten Priorities for 2026](https://www.nascio.org/resource/state-cio-top-ten-policy-and-technology-priorities-for-2026/){:target="_blank" rel="noopener"} (51 state and territory CIOs), with governance at the center of it.  Gartner names **inadequate risk controls** among the four reasons it gives for [at least half of generative AI projects being abandoned after proof of concept](https://www.gartner.com/en/articles/genai-project-failure){:target="_blank" rel="noopener"}.  Their concern is broad (ethics, privacy, security); readable, reviewable logic is the part this page addresses.
 
 [^1]: **Boundaries** - where the guarantees stop, and where the approach does not fit:
 
