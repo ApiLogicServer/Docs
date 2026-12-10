@@ -353,7 +353,7 @@ Order Payment: an Order moves through payment states, by actions (buttons on the
 <table><tr valign="top">
 <td width="65%">
 
-![logic diagram: check_credit](images/transitions/logic_diagram_check_credit.svg)
+<img src="../images/transitions/logic_diagram_check_credit.svg" alt="logic diagram: check_credit">
 
 </td>
 <td width="35%">
@@ -396,7 +396,7 @@ Tests: none defined
 <table><tr valign="top">
 <td width="65%">
 
-![logic diagram: app_integration](images/transitions/logic_diagram_app_integration.svg)
+<img src="../images/transitions/logic_diagram_app_integration.svg" alt="logic diagram: app_integration">
 
 </td>
 <td width="35%">
@@ -431,7 +431,7 @@ Tests: none defined
 <table><tr valign="top">
 <td width="65%">
 
-![logic diagram: app_integration](images/transitions/logic_diagram_app_integration.svg)
+<img src="../images/transitions/logic_diagram_app_integration.svg" alt="logic diagram: app_integration">
 
 </td>
 <td width="35%">
@@ -511,7 +511,7 @@ stateDiagram-v2
 <table><tr valign="top">
 <td width="65%">
 
-![logic diagram: order_fulfillment](images/transitions/logic_diagram_order_fulfillment.svg)
+<img src="../images/transitions/logic_diagram_order_fulfillment.svg" alt="logic diagram: order_fulfillment">
 
 </td>
 <td width="35%">
@@ -579,7 +579,7 @@ stateDiagram-v2
 <table><tr valign="top">
 <td width="65%">
 
-![logic diagram: order_payment](images/transitions/logic_diagram_order_payment.svg)
+<img src="../images/transitions/logic_diagram_order_payment.svg" alt="logic diagram: order_payment">
 
 </td>
 <td width="35%">
