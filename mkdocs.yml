@@ -55,6 +55,7 @@ nav:
     - ".. EAI": Sample-Basic-EAI.md
     - ".. Rule Reuse": Sample-Demo-Reuse.md
     - ".. Sub-Types": Sample-Types.md
+    - ".. States": Sample-Basic-States.md
     - ".. Students & Courses": Sample-Students-Courses.md
     - Older:
       - "Sample_ai_mcp": Sample-ai-mcp.md
@@ -185,6 +186,7 @@ nav:
   - Test Creation:
     - "Agility With Behave": Behave.md
     - "Behave Logic Report": Behave-Logic_Report-bd-eai.md
+    - "Behave Logic Report - states": Behave-Logic_Report-bd-transitions.md
     - "Behave Logic Report - nw": Behave-Logic-Report.md
     - Creating Tests:
       - "Create Tests From Logic": Behave-Creation.md
