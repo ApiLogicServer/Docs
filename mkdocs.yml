@@ -40,7 +40,7 @@ nav:
         - Execute From Terminal: Execute.md
     - Express Eval: Install-Eval.md
     - Upgrade Version: Install-Upgrade.md
-  - "Training": Tech-Training.md
+  - "Training": Training.md
   - Demos, Tutorial, Samples:
     - "Customs CLVS (EAI)": Customs-clvs-readme.md
     - "Customs Surtax": Customs-readme-surtax.md

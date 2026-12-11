@@ -14,6 +14,22 @@
 
 Five steps, in order. Each builds on the one before.
 
+### 0. The Basic Idea
+
+GenAI-Logic creates servers you access via API or Messages.  It include an Admin app for testing - you will vibe most of your custom UIs using the API.
+
+The key value is rules - the declarative expression of your business logic.  Rules are multi-table derivations and constraints, plus actions like send message/email.
+
+> Do a quick scan of rules - [click here](Logic.md){:target="_blank" rel="noopener"}.
+
+To create projects using your IDE, e.g., VSCode.  This provides full access to an intelligent editor, debugger etc.
+
+The core language is Python.  If you don't know it, you will find it easy to read and learn from the generated code and from your AI Assistant.
+
+The most common development approach is to use your AI Assistant to provide requirements, both to create projects and add functionality to existing projects.  It's a good idea to scan [this page describing Executable Requirements](Exec-Reqmts.md){:target="_blank" rel="noopener"}.
+
+> You will be more effective providing requirements by having a good understanding of the key concepts of [rules](Logic.md){:target="_blank" rel="noopener"}, with particular attention to [advanced logic patterns](Logic.md#logic-patterns-name-them-in-your-requirements){:target="_blank" rel="noopener"}
+
 &nbsp;
 
 ### 1. First Time Here (10 min)
