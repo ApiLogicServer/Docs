@@ -223,29 +223,6 @@ The build wrote the rest of the requirements as ordinary rules and small functio
 the fulfillment file after that (the imports are omitted):
 
 ```python title="logic/logic_discovery/order_to_cash/order_fulfillment.py"
-def _current_user_is_manager() -> bool:
-    """True only if a request user exists and holds the manager role; no user -> False."""
-    try:
-        from security.system.authorization import Security   # import here: logic loads before security
-        return Security.current_user_has_role('manager')
-    except Exception:
-        return False        # no request / no signed-in user: not a manager, so the rule is enforced
-
-
-def _current_user_name() -> str:
-    """The signed-in user's name (security off, or no request: 'public')."""
-    try:
-        from security.system.authorization import Security
-        from config.config import Config
-        if not Config.SECURITY_ENABLED:
-            return 'public'
-        user = Security.current_user()
-        name = getattr(user, 'name', None)          # Keycloak: preferred_username; SQL provider: the User row
-        return name if isinstance(name, str) and name else str(user.id)
-    except Exception:
-        return 'public'
-
-
 def _record_submit(row: models.Order, old_row: models.Order, logic_row):
     """Order event: on Submit, records when the Order was submitted (submitted_on)."""
     row.submitted_on = datetime.datetime.now()
@@ -255,7 +232,7 @@ def _approve_discount(row: models.Order, old_row: models.Order, logic_row):
     """Order event: on Approve Discount, marks the discount approved (green Items' discount_percent re-derives)
     and records who approved it, and when."""
     row.discount_approved = True
-    row.approved_by = _current_user_name()
+    row.approved_by = Security.current_user_name()
     row.approved_on = datetime.datetime.now()
 
 
@@ -287,7 +264,7 @@ def declare_logic():
     Rule.early_row_event(on_class=models.Order, calling=_record_submit, when_condition=lambda row: row.fulfillment_action == 'submit', name="record_submit")
 
     # 3, 4: only a manager approves or rejects; approve records who and when, and green Items get the discount
-    Rule.constraint(validate=models.Order, when_condition=lambda row: row.fulfillment_action in ('approve_discount', 'reject_discount'), as_condition=lambda row: _current_user_is_manager(), error_msg="Only a manager may approve or reject a discount", name="discount_decision_by_manager")
+    Rule.constraint(validate=models.Order, when_condition=lambda row: row.fulfillment_action in ('approve_discount', 'reject_discount'), as_condition=lambda row: Security.current_user_has_role('manager'), error_msg="Only a manager may approve or reject a discount", name="discount_decision_by_manager")
     Rule.early_row_event(on_class=models.Order, calling=_approve_discount, when_condition=lambda row: row.fulfillment_action == 'approve_discount', name="approve_discount")
     Rule.formula(derive=models.Item.discount_percent, calling=_item_discount_percent)
 
@@ -309,6 +286,9 @@ Notes:
 - **`when_condition`** makes a constraint or event apply only on the change that makes it True: the checks on Submit
   and on the discount decision read the action (`row.fulfillment_action == 'submit'`), and the checks on Ship read
   the new state. None of them re-checks Orders that were already in that state.
+- **Who is asking** comes from the `Security` class that every project ships (`security/system/authorization.py`):
+  `Security.current_user_has_role('manager')` gates the discount decision, and `Security.current_user_name()` records
+  who approved. With no signed-in user the role check is False, so the rule is enforced, and the name is `public`.
 - **The discount is an input, not a patch.** Approve Discount sets `discount_approved`; the formula
   `Item.discount_percent` derives the percent, and the existing amount formula, sums, balance and credit check
   re-derive from it.
