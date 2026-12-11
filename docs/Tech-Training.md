@@ -118,25 +118,28 @@ Review the [GenAI Architecture](Architecture-What-Is-GenAI.md){:target="_blank" 
 
 ### Command Line Basics
 
-The command line (cli) is the key to use all of the features of ApiLogicServer.  Note that each command may have a set of additional arguments: use --help to see the additional features (e.g. als genai --help).
+The command line (cli) is the key to use all of the features of GenAI-Logic.  Note that each command may have a set of additional arguments: use --help to see them (e.g. `genai-logic create --help`).
 
 ```
-als --help
-Welcome to API Logic Server {version}
+genai-logic --help
 
-Usage: als [OPTIONS] COMMAND [ARGS]...
+Welcome to Genai-Logic {version}
+
+Usage: genai-logic [OPTIONS] [COMMAND] [ARGS]...
 
       Creates [and runs] logic-enabled Python database API Logic Projects.
 
           Creation is from your database (--db-url identifies a SQLAlchemy database)
 
-          Doc: https://apilogicserver.github.io/Docs
+          Synonym to genai-logic: gail | gal
+  
+          Doc: https://apilogicserver.github.io/Docs/Doc-Home/
           And: https://apilogicserver.github.io/Docs/Database-Connectivity/
-  
+  
       Suggestions:
 
-          ApiLogicServer start                                # create and manage projects
-          ApiLogicServer create --db-url= --project-name=     # defaults to Northwind sample
+          genai-logic start                                # create and manage projects
+          genai-logic create --db-url= --project-name=     # defaults to Northwind sample
       
 
 Options:
@@ -147,19 +150,14 @@ Commands:
   add-auth               Adds authorization/authentication to curr project.
   add-cust               Adds customizations to northwind, genai,...
   add-db                 Adds db (model, binds, api, app) to curr project.
-  app-build              Builds runnable app from: ui/<app>/app-model.yaml
-  app-create             Creates Ontomize app model: ui/<app>/app-model.yaml
   create                 Creates new customizable project (overwrites).
   create-and-run         Creates new project and runs it (overwrites).
   create-ui              Creates models.yaml from models.py (internal).
   curl                   Execute cURL command, providing auth headers...
   curl-test              Test curl commands (nw only; must be r)
   examples               Example commands, including SQLAlchemy URIs.
-  genai                  Creates new customizable project (overwrites).
-  genai-create           Create new project from --using prompt text.
-  genai-iterate          Iterate current project from --using prompt text.
-  genai-logic            Adds (or suggests) logic to current project.
-  genai-utils            Utilities for GenAI.
+  genai-add-mcp-client   Adds mcp-client to project: db, logic, admin app
+  genai-create           Retired - use your IDE coding assistant.
   login                  Login and save token for curl command.
   rebuild-from-database  Updates database, api, and ui from changed db.
   rebuild-from-model     Updates database, api, and ui from changed models.
@@ -169,8 +167,7 @@ Commands:
   welcome                Just print version and exit.
 ```
 
-1. Explore [cli](Project-Structure.md){:target="_blank" rel="noopener"} create, add-auth, app-build, app-create, rebuild-from-database
-2. GenAI [cli](WebGenAI-CLI.md){:target="_blank" rel="noopener"} 
+1. Explore [cli](Project-Structure.md){:target="_blank" rel="noopener"} create, add-auth, rebuild-from-database
 
 &nbsp;
 
@@ -180,7 +177,7 @@ If the project has an existing SQL DBMS (MySQL, PostgreSQL, SQL Server, Oracle) 
 In this lab - we will connect to the northwind database.
 
 ```
-als create --project-name=myproject --db-url=nw+
+genai-logic create --project-name=myproject --db-url=nw+
 cd myproject
 code .
 ```
@@ -190,7 +187,7 @@ Open database/models.py
 1. [Data-Model-Design](Data-Model-Design.md){:target="_blank" rel="noopener"} 
 2. Primary Keys on each table
 3. Relationships (foreign keys) many-to-one (parent), one-to-many (children) (or many-to-many)
-4. Accented characters (als create --db-url=... --quote) quoted identifiers
+4. Accented characters (genai-logic create --db-url=... --quote) quoted identifiers
 5. SQLAlchemy ORM model.py 
 6. Run Server (F5) with or without security
 7. Start React Application (http://localhost:5656)
@@ -208,47 +205,6 @@ In this lab - explore how to use the existing services to integration with Kafka
 3. Listen for incoming Kafka message by topic
 4. Integration with Workflow (n8n) - Using WebHooks
 5. Configuration of Kafka or n8n (config.py)
-
-### Ontimize Angular Application
-
-OntimizeWeb from Imatia is an Angular application that is automatically created from the command line.
-In this lab - review the Ontimize process [here](App-Custom-Ontimize-Overview.md){:target="_blank" rel="noopener"}
-
-Start ApiLogicServer first (note: must enable security: als add-auth --provider-type=sql)
-
-```
-als app-create --app=app
-als app-build --help
- example:
-
-      ApiLogicServer app-build —app=name=app1
-
-      ApiLogicServer app-build —app=name=app1 —api-endpoint=Orders 
-      # only build Orders          This creates app1/app-model.yml. 
-
-Options:
-  --project-name TEXT  Project containing App
-  --app TEXT           App directory name
-  --api-endpoint TEXT  API endpoint name
-  --template-dir TEXT  Directory of user defined Ontimize templates
-  --help               Show this message and exit.
-
-
-als app-build --app=app
-cd ui/app
-npm install && npm start  # http://localhost:4299
-```
-
-1. Create an Ontimize application
-2. Build (rebuild) Ontimize Application or Page
-3. Yaml File Basics
-4. Working with Templates 
-5. Application Model Editor
-6. Advanced Filters (enable)
-
-Note: This version uses the Ontimize API Bridge - work is being done to use JSON API
-
-&nbsp;
 
 ### Configure Security
 
