@@ -348,7 +348,9 @@ not used here, on purpose:
 
 ## Training
 
-There are important resources to help you get started.
+For the recommended learning path (first time, guided tour, samples, building samples yourself, asking your AI), see [Training](Tech-Training.md).
+
+The resources below are part of that path.
 
 &nbsp;
 
