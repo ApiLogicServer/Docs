@@ -125,13 +125,37 @@ Rules support *chaining:* a rule may change a value that triggers other rules, i
 | **Chain Up** | parent sums and counts mean that child row changes can ***adjust*** parents | [Derive Balance](Behave-Logic-Report.md/#scenario-good-order-custom-service){:target="_blank" rel="noopener"} |
 | **Constrain a Derived Result** | constraints may require derived values | [Balance < creditLimit](Behave-Logic-Report.md#scenario-bad-order-custom-service){:target="_blank" rel="noopener"} |
 | **Chain Down** | child copy and parent references mean that parent row changes can ***cascade*** to children | [Ship Order](Behave-Logic-Report.md#scenario-set-shipped-adjust-logic-reuse){:target="_blank" rel="noopener"} |
-| **State Transition Logic** | `old_row` useful comparing old/current values | [Meaningful Raise](Behave-Logic-Report.md#scenario-raise-must-be-meaningful){:target="_blank" rel="noopener"} |
+| **Old Value Checks** | `old_row` compares old and current values, to govern a change (a raise must be at least 10%) | [Meaningful Raise](Behave-Logic-Report.md#scenario-raise-must-be-meaningful){:target="_blank" rel="noopener"} |
 | **Counts as Existence Checks** | Use counts to check if any children exist | [Don't Ship Empty Orders](Behave-Logic-Report.md#scenario-bad-ship-of-empty-order){:target="_blank" rel="noopener"} |
 | **Auditing** | Note the Copy Row rule (and alternatives) | [Salary Audit](Behave-Logic-Report.md#scenario-audit-salary-change){:target="_blank" rel="noopener"} |
-| **Ready Flag** | Multi-session editing, then, when ready...<br>adjust related data / enforce constraints.<br>The same pattern with more states is a status column (started, submitted, accepted): constraints and events with a `when_condition` act on each change of status | [Make Order Ready](Behave-Logic-Report.md/#scenario-order-made-ready){:target="_blank" rel="noopener"} |
+| **Ready Flag** | Multi-session editing, then, when ready...<br>adjust related data / enforce constraints.<br>This is the simplest form of **States** (see Logic Patterns, below): two states, no buttons | [Make Order Ready](Behave-Logic-Report.md/#scenario-order-made-ready){:target="_blank" rel="noopener"} |
 | **Events for Lib Access** | Events enable Python, use of standard libs (e.g., Kafka) | [Ship Order](Behave-Logic-Report.md#scenario-good-order-custom-service){:target="_blank" rel="noopener"} |
 | **Request Pattern** | Create Row to run service, per logic, e.g. MCP request:<br> _"find overdue orders, and send an email offering a discount"_    | See [MCP Send Mail](Integration-MCP.md#3a-logic-request-pattern)     |
 | **Rule Reuse** | Rules are declared on the data, not per path, so one rule can serve several requirements.<br>A requirement that names one path (_"on moving an order to another customer, check credit"_) is often already covered: it refers to the existing rules by name (`Uses:`), adds no new rule, and gets a test for its path | [Rule Reuse](Sample-Demo-Reuse.md){:target="_blank" rel="noopener"} |
+
+&nbsp;
+
+### Logic Patterns: name them in your requirements
+
+The rules above cover most logic, and the AI gets them right from plain sentences ("the balance is the sum of the
+unpaid orders"). Some business ideas go beyond a single rule. **Name them in your requirements**, and the AI uses the
+matching abstraction. If you leave one unnamed, the AI may write procedural code for it, or guess.
+
+| Pattern | Say it like this | You get | Example |
+| :------------- | :-----| :---- | :---- |
+| **States** | _"An Order moves Started → Submitted by Submit; Ship needs Paid"_ | `Rule.state`: the transitions are rows; buttons call actions | [Basic States](Sample-Basic-States.md){:target="_blank" rel="noopener"} |
+| **Audit** | _"Every change to credit limit is recorded, with the old value, who and when"_ | an audit table, filled by Copy Row or an event | [Salary Audit](Behave-Logic-Report.md#scenario-audit-salary-change){:target="_blank" rel="noopener"} |
+| **Stamping** | _"Every row records who created and last changed it, and when"_ | one event for all tables, configured once | [All-classes event](Logic-Type-Events.md#early_row_event_all_classes){:target="_blank" rel="noopener"} |
+| **Types** | _"Employees are hourly or salaried; only salaried have a salary"_ | one table with a type column; fields and rules per type | [Types](Sample-Types.md){:target="_blank" rel="noopener"} |
+| **Disbursal** | _"A payment is applied to the open invoices, oldest first, until used up"_ | `Allocate` | [Allocation](Logic-Allocation.md){:target="_blank" rel="noopener"} |
+| **Constants** | _"Orders over 10 green units need review (10 is policy, not data)"_ | a `sys_config` column, changeable without code | [Basic States](Sample-Basic-States.md){:target="_blank" rel="noopener"} |
+| **Snapshot vs. live** | _"The Item price is the Product price **when ordered**"_ | Copy (snapshot), not a formula that follows the Product | [Copy](Logic-Type-Copy.md){:target="_blank" rel="noopener"} |
+| **Ready / lock** | _"Once Submitted, the Order and its Items cannot change"_ | a ready flag, or a lock constraint on the state | [Make Order Ready](Behave-Logic-Report.md/#scenario-order-made-ready){:target="_blank" rel="noopener"} |
+| **Integration** | _"When an Order is Shipped, publish it to Kafka"_ | an event, after the transaction's rules | [Kafka](Integration-Kafka.md){:target="_blank" rel="noopener"} |
+| **Judgment calls** | _"Choose the best supplier for each Item"_ | the Request Pattern: AI decides, rules check | [MCP Send Mail](Integration-MCP.md#3a-logic-request-pattern){:target="_blank" rel="noopener"} |
+
+When a requirement describes one of these without naming it, the AI should still recognize it, and list its reading
+in the build's ad-libs for you to review.
 
 &nbsp;
 

@@ -77,7 +77,7 @@ Process: Order to Cash
 
 On Placing Orders, Check Credit
     1. The Customer's balance is less than the credit limit
-    2. The Customer's balance is the sum of the unshipped Order amount_total
+    2. The Customer's balance is the sum of the unshipped, not Cancelled, Order amount_total
     3. The Order's amount_total is the sum of the Item amount
     4. The Item amount is the quantity * unit_price
     5. The Item unit_price is copied from the Product unit_price
@@ -111,8 +111,9 @@ formula reads.)
 
 ## The states, as data
 
-The build turns each state into two tables: the **states**, and the **transitions** between them. A transition row
-is (from, action, to, condition):
+The build turns each state into two tables: the **states**, and the **transitions** between them. The Order's
+`fulfillment_status` is a foreign key to the states table, so it can't hold a state that doesn't exist, and the Admin
+App shows it as a lookup. A transition row is (from, action, to, condition):
 
 | from | action | to | condition |
 |---|---|---|---|
@@ -218,8 +219,17 @@ Order in Discount Review offers Approve Discount, Reject Discount and Cancel.
 
 ![Order in Discount Review, with its action buttons](images/transitions/order-actions.jpg)
 
-A button calls an API operation on the Order (`POST /api/Order/17/approve_discount`), so a program or an AI agent
-can take the same actions, with the same checks. The buttons are declared in `ui/admin/admin.yaml`:
+A program or an AI agent can take the same actions, with the same checks, in either of two ways:
+
+- **Call the action:** `POST /api/Order/17/approve_discount`. This is what the button does. Each action is named in
+  Swagger, and to MCP.
+- **Set the action attribute:** `PATCH /api/Order/17` with `{"fulfillment_action": "approve_discount"}`. This is an
+  ordinary update, so it can carry other changes in the same transaction.
+
+Either way, `Rule.state` makes the move, and a rejected action returns a 400 with the reason, such as "action ship is
+not allowed in fulfillment_status Started". Both are defined in `database/customize_models.py`.
+
+The buttons are declared in `ui/admin/admin.yaml`:
 
 ```yaml title="ui/admin/admin.yaml"
 Order:
@@ -344,12 +354,11 @@ How `Rule.state` works, in brief:
 
 ### Known gaps
 
-- **A rejected action returns HTTP 500**, not 4xx (the message is right). GenAI-Logic's `@jsonapi_rpc` error handling.
-- **`Order.fulfillment_status` has no foreign key** to its state table (SQLite needs a table recreate).
-- **No Behave tests** for the states. Behavior was checked by API scripts only.
 - **Not yet verified:** a blind rebuild from the prompt with the new CE (after the next BLT); opt-locking on a bare
   `POST .../submit`; the report's id-to-name lookup on a project with numeric state ids.
-- **The sample's data includes test Orders** (6-17). Order 17 is the Docs screenshot.
-- **The prompt still counts Cancelled Orders in the balance** (a real gap the first blind build found).
+- **Fixed Dec 10**, in the build at the Manager root (`basic_demo_states`), not yet in the reference sample:
+  the state columns are foreign keys to their state tables; an action can also be sent by PATCH (the action
+  attribute is exposed to the API); a rejected action is a 400 with the reason (LogicBank 1.35.01; it was 500);
+  the balance excludes Cancelled Orders; 34 Behave scenarios pass; the test data is removed.
 - **SRA, older issues:** the stale-config trap, "Invalid Date" on empty dates, the parent total not refreshing after
   adding a child.
