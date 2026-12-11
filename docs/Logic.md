@@ -154,8 +154,10 @@ matching abstraction. If you leave one unnamed, the AI may write procedural code
 | **Integration** | _"When an Order is Shipped, publish it to Kafka"_ | an event, after the transaction's rules | [Kafka](Integration-Kafka.md){:target="_blank" rel="noopener"} |
 | **Judgment calls** | _"Choose the best supplier for each Item"_ | the Request Pattern: AI decides, rules check | [MCP Send Mail](Integration-MCP.md#3a-logic-request-pattern){:target="_blank" rel="noopener"} |
 
-When a requirement describes one of these without naming it, the AI should still recognize it, and list its reading
-in the build's ad-libs for you to review.
+When a requirement describes one of these without naming it, the AI still recognizes it, and lists its reading in the
+build's ad-libs for you to review. The AI's version of this table, with the other ways each pattern tends to be
+phrased, is each project's [`docs/training/logic_patterns.md`](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/base/docs/training/logic_patterns.md){:target="_blank" rel="noopener"}.
+Your organization can add its own patterns to it (see [Extend Context Engineering](Project-AI-Enabled.md#extend-context-engineering){:target="_blank" rel="noopener"}).
 
 &nbsp;
 

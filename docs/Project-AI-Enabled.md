@@ -270,6 +270,13 @@ Manager overlays are placed in the manager root at (`system/project_context_engi
 
 ![ext-pce](images/manager/Project-CE.png)
 
+**Example: your own logic patterns.** The AI recognizes [logic patterns](Logic.md#logic-patterns-name-them-in-your-requirements){:target="_blank" rel="noopener"} in requirements, even when a requirement doesn't name them, from the table in each project's `docs/training/logic_patterns.md`. To teach it a pattern from your domain:
+
+1. Create `system/project_context_engineering/logic_patterns_<your name>.md` in the Manager, for example `logic_patterns_acme.md`.
+2. Add a table with the same columns as [`logic_patterns.md`](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/base/docs/training/logic_patterns.md){:target="_blank" rel="noopener"}: the pattern, how a requirement says it, what else sounds like it, the construct to use, and where it is explained.
+
+Your rows are added to the standard ones, and a row with the same pattern name replaces the standard row. Because you add a file rather than replacing `logic_patterns.md`, your projects still get new standard patterns as they are added.
+
 In addition, you can cause VSCode Copilot to pre-load your own instructions by placing `*.instructions.md` files in `.github`.  See the example in the Manager: `samples/readme_samples.md`:
 
 ![tour](images/ui-vibe/assistant/extend-ce.png)

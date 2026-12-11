@@ -40,7 +40,7 @@ The user does not set a state. They press an **action** button, and the rules de
 
 | Concept | In this sample |
 |---|---|
-| **States in the model** | The states and the allowed moves become tables, so they can be read, browsed and changed like any other data |
+| **States in the model** | The states and the transitions between them become tables, so they can be read, browsed and changed like any other data |
 | **Actions** | Submit, Approve Discount, Reject Discount, Ship, Cancel, Invoice, Pay |
 | **Computed next state** | Submit goes to Discount Review when the Order has more than 10 units of green Products, otherwise to Submitted |
 | **Checks on an action** | Submit needs at least one Item; Ship needs the Order to be Paid; only a manager may approve a discount |
@@ -163,8 +163,8 @@ What the rule does, on every path (Admin App, API, message):
 
 - **An action is an update.** A button sets `fulfillment_action` (not a stored column); the rule finds the
   transition from the current state, and sets the new state.
-- **A move must be a transition.** An action with no transition from the current state is rejected, and so is setting
-  the state directly ("fulfillment_status cannot move from Submitted to Started").
+- **A state change needs a transition.** An action with no transition from the current state is rejected, and so is setting
+  the state directly ("fulfillment_status cannot change from Submitted to Started").
 - **A new Order starts in the initial state.**
 
 The rest of the requirements are ordinary rules that read the action or the state: Submit needs an Item, a manager
@@ -221,12 +221,12 @@ Order in Discount Review offers Approve Discount, Reject Discount and Cancel.
 
 A program or an AI agent can take the same actions, with the same checks, in either of two ways:
 
-- **Call the action:** `POST /api/Order/17/approve_discount`. This is what the button does. Each action is named in
+- **Call the action:** `POST /api/Order/6/approve_discount`. This is what the button does. Each action is named in
   Swagger, and to MCP.
-- **Set the action attribute:** `PATCH /api/Order/17` with `{"fulfillment_action": "approve_discount"}`. This is an
+- **Set the action attribute:** `PATCH /api/Order/6` with `{"fulfillment_action": "approve_discount"}`. This is an
   ordinary update, so it can carry other changes in the same transaction.
 
-Either way, `Rule.state` makes the move, and a rejected action returns a 400 with the reason, such as "action ship is
+Either way, `Rule.state` changes the state, and a rejected action returns a 400 with the reason, such as "action ship is
 not allowed in fulfillment_status Started". Both are defined in `database/customize_models.py`.
 
 The buttons are declared in `ui/admin/admin.yaml`:
@@ -280,7 +280,7 @@ through a full release build or a blind rebuild from the prompt.
 Many documents are edited for a while, then an **action** makes them count: submit, approve, ship.
 This work makes that a first-class pattern:
 
-- **LogicBank `Rule.state`** (1.35.0): one rule per state column. The moves are rows of a transition
+- **LogicBank `Rule.state`** (1.35.0): one rule per state column. The transitions are rows of a
   table (from, action, to, condition), so they are data, not code.
 - **Action buttons** in the Admin App (SRA 0.2.0), each calling an API operation on the row.
 - **Context engineering** that teaches the AI to recognize states in a prompt and build them this way.
@@ -303,7 +303,7 @@ How `Rule.state` works, in brief:
 - **The action is a transient attribute** (`fulfillment_action`), installed by the rule. Its setter calls
   `flag_modified` on the state column, so an action alone is an UPDATE and the rules run.
 - **Routing:** several rows for one (from, action) are tried conditioned-first. A condition is a name; the rule's
-  `conditions=` maps it to a lambda. A condition chooses a route; it never moves the state by itself.
+  `conditions=` maps it to a lambda. A condition chooses a route; it never changes the state by itself.
 - **Enforced on every path:** a new row starts in the initial state; an action needs a transition; setting the state
   directly needs a transition with no action.
 - **Cleanup:** the action is cleared after flush, and on rollback (a rejected action must not repeat on the next commit).
