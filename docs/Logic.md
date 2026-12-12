@@ -142,7 +142,7 @@ matching abstraction. If you leave one unnamed, the AI may write procedural code
 
 | Pattern | Say it like this | You get | Example |
 | :------------- | :-----| :---- | :---- |
-| **States** | _"An Order moves Started → Submitted by Submit; Ship needs Paid"_ | `Rule.state`: the transitions are rows; buttons call actions | [Basic States](Sample-Basic-States.md){:target="_blank" rel="noopener"} |
+| **States** | _"Submit changes an Order from Started to Submitted; Ship needs Paid"_ | `Rule.state`: the transitions are rows; buttons call actions | [Basic States](Sample-Basic-States.md){:target="_blank" rel="noopener"} |
 | **Audit** | _"Every change to credit limit is recorded, with the old value, who and when"_ | an audit table, filled by Copy Row or an event | [Salary Audit](Behave-Logic-Report.md#scenario-audit-salary-change){:target="_blank" rel="noopener"} |
 | **Stamping** | _"Every row records who created and last changed it, and when"_ | one event for all tables, configured once | [All-classes event](Logic-Type-Events.md#early_row_event_all_classes){:target="_blank" rel="noopener"} |
 | **Types** | _"Employees are hourly or salaried; only salaried have a salary"_ | one table with a type column; fields and rules per type | [Types](Sample-Types.md){:target="_blank" rel="noopener"} |
