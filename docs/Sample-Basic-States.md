@@ -1,7 +1,8 @@
 ---
 title: Sample_Basic_States
 do_process_code_block_titles: True
-version: 1.02 (12/10/2026) - Appendix - Work In Progress
+version: 1.03 (12/12/2026) - TL;DR defines states and transitions; state diagrams follow the prompt; prompt lines wrapped
+         1.02 (12/10/2026) - Appendix - Work In Progress
          1.01 (12/10/2026) - the prompt verbatim, the transition rows, Rule.state, state diagrams and screenshots, from the first complete build
          1.00 (12/9/2026) - first version, written before the first complete build
 source: docs/Sample-Basic-States.md
@@ -14,15 +15,32 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
   }
 </style>
 
-!!! pied-piper ":bulb: TL;DR - States: an Order Moves Through Steps, by Actions"
+!!! pied-piper ":bulb: TL;DR - States and Transitions"
 
-    **What it is:** the basic demo (Customers, Orders, Items, Products), where an Order now transitions through states (Started, Discount Review, Submitted, Shipped) by **actions**: buttons such as Submit, Approve Discount and Ship.
+    <div style="float: right; width: 330px; margin: 0 0 0.5em 1.5em;" markdown>
 
-    **How it's created:** from a short prompt that names the states and the actions, not the tables. The system recognizes the states and adds them to the schema.
+    ```mermaid
+    stateDiagram-v2
+        direction LR
+        state "Discount Review" as DR
+        Started --> Cancelled: cancel
+        Started --> DR: submit [green]
+        Started --> Submitted: submit
+    ```
 
-    **The basic value:** the user (or a program) *proposes* a new state; the system checks it against the old state and any conditions, and rejects what is not a valid change. Actions, buttons and computed next states build on that.
+    </div>
 
-    **What to learn from it:** a state change is just another update, so the same rules govern it on every path: the Admin App, the API, a message.
+    A **state** (a node) is where a document is in its life. A state has **transitions** (edges) to other states, each made by an **action** (a button), and chosen by a **condition** when an action has more than one route. For example, a *Started* Order has the actions *Cancel* and *Submit*; Submit goes to *Discount Review* if the Order has more than 10 green units, else to *Submitted*.
+
+    **Your requirements state them as text, or as a Mermaid diagram like this one.** The AI turns them into:
+
+    - **Tables** of the valid states and transitions: each arrow is a row, which you can edit in the Admin App, not code.
+    - **One rule, `Rule.state`,** that enforces them on every path: Admin App, API, message.
+    - **An API call and a button for each action** (`POST /api/Order/<id>/submit`). The action is named by a virtual attribute (`fulfillment_action`, not a column).
+
+    **At runtime,** pressing a button (or calling the API) saves the Order with its action set. In that one transaction, `Rule.state` changes the state, or rejects an action with no arrow from the current state, and the other rules react: Submit records `date_submitted`, Ship requires Paid, and Approve flows the discount into the Order total and the customer's balance.
+
+    <div style="clear: both;"></div>
 
 &nbsp;
 
@@ -67,17 +85,21 @@ Either way, the same transitions govern it.
 This is the prompt, verbatim: [`samples/prompts/basic_demo_states.prompt`](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/prompts/basic_demo_states.prompt){:target="_blank" rel="noopener"}. Lines starting with `//` are notes for the reader, not requirements.
 
 ```text title="basic_demo_states.prompt"
-// Executable Requirements - basic_demo_states: an Order transitions through states, by actions (buttons)
+// Executable Requirements - basic_demo_states:
+//   an Order transitions through states, by actions (buttons)
 
 // Paste this entire text into your Coding Assistant
 // Or, paste just this: Create basic_demo_states from samples/prompts/basic_demo_states.prompt
 
 // The requirements name the states and actions; they do not design the tables.
 // Recognizing the states, and adding them to the schema, is part of what this sample shows.
-// The process heading groups the logic: expect logic/logic_discovery/order_to_cash/, with the use cases beneath it.
-// Deliberate conflict, for testing: Check Credit 4 (Item amount) vs Approve Discount (green Items get 10% off).
+// The process heading groups the logic: expect logic/logic_discovery/order_to_cash/,
+//   with the use cases beneath it.
+// Deliberate conflict, for testing: Check Credit 4 (Item amount)
+//   vs Approve Discount (green Items get 10% off).
 //   Resolution, once we have seen what a build does with it:
-//     Check Credit 4:   The Item amount is the quantity * unit_price, less the Item's discount percent
+//     Check Credit 4:   The Item amount is the quantity * unit_price,
+//                       less the Item's discount percent
 //     Approve Discount: ... and its green Items get a discount percent of 10.
 //   The transition sets an input (discount percent); the existing formula derives the amount.
 
@@ -92,18 +114,23 @@ On Placing Orders, Check Credit
     4. The Item amount is the quantity * unit_price
     5. The Item unit_price is copied from the Product unit_price
 
-Order Fulfillment: an Order transitions through fulfillment states, by actions (buttons on the Order form)
+Order Fulfillment: an Order transitions through fulfillment states,
+by actions (buttons on the Order form)
     1. A new Order is Started.
-    2. Submit: a Started Order goes to Discount Review if it has more than 10 units of green Products, otherwise to Submitted.
+    2. Submit: a Started Order goes to Discount Review if it has more than 10 units
+       of green Products, otherwise to Submitted.
        The Order must have at least one Item. Record when it was submitted.
-    3. Approve Discount: a Discount Review Order goes to Submitted, and its green Items get a 10% discount.
+    3. Approve Discount: a Discount Review Order goes to Submitted,
+       and its green Items get a 10% discount.
        Only a manager may approve. Record who approved it (the user name) and when.
-    4. Reject Discount: a Discount Review Order goes to Submitted, at full price. Only a manager may reject.
+    4. Reject Discount: a Discount Review Order goes to Submitted, at full price.
+       Only a manager may reject.
     5. Ship: a Submitted Order goes to Shipped, and sets date_shipped. It must be Paid first.
     6. Cancel: a Started, Discount Review or Submitted Order goes to Cancelled.
     7. Once Submitted, the Order and its Items cannot be changed, except by these actions.
 
-Order Payment: an Order transitions through payment states, by actions (buttons on the Order form)
+Order Payment: an Order transitions through payment states,
+by actions (buttons on the Order form)
     1. A new Order is Unpaid.
     2. Invoice: an Unpaid Order goes to Invoiced. It must be Submitted (fulfillment) first.
     3. Pay: an Invoiced Order goes to Paid.
@@ -111,6 +138,42 @@ Order Payment: an Order transitions through payment states, by actions (buttons 
 Use case: App Integration
     1. Publish the Order to Kafka topic 'order_shipping' when it is Shipped.
 ```
+
+The build turns the two state clauses into these transitions (the Requirements Traceability Report draws them
+from the rule and its transition rows):
+
+```mermaid
+stateDiagram-v2
+    state "Started" as s0
+    state "Discount Review" as s1
+    state "Submitted" as s2
+    state "Shipped" as s3
+    state "Cancelled" as s4
+    [*] --> s0
+    s0 --> s1 : submit [green]
+    s0 --> s2 : submit
+    s1 --> s2 : approve_discount
+    s1 --> s2 : reject_discount
+    s2 --> s3 : ship
+    s0 --> s4 : cancel
+    s1 --> s4 : cancel
+    s2 --> s4 : cancel
+    s3 --> [*]
+    s4 --> [*]
+```
+
+```mermaid
+stateDiagram-v2
+    state "Unpaid" as s0
+    state "Invoiced" as s1
+    state "Paid" as s2
+    [*] --> s0
+    s0 --> s1 : invoice [fulfillment_status Submitted]
+    s1 --> s2 : pay
+    s2 --> [*]
+```
+
+`[fulfillment_status Submitted]` is a check across the two states: Invoice is offered only once the Order is Submitted.
 
 The prompt has a deliberate conflict, to show that the AI asks rather than guesses: Check Credit says the Item amount
 is quantity * unit_price, and Approve Discount changes it. Expect the build to ask how to resolve it. (The first
@@ -357,45 +420,6 @@ def declare_logic():
     Rule.constraint(validate=models.Order, when_condition=lambda row: row.payment_status == 'Invoiced',
                     as_condition=lambda row: row.fulfillment_status == 'Submitted', error_msg="Order {row.id} must be Submitted before it is Invoiced (it is {row.fulfillment_status})", name="invoice_needs_submitted")
 ```
-
-&nbsp;
-
-## The state diagrams
-
-The Requirements Traceability Report draws a diagram for each state, from the rule and its transition rows:
-
-```mermaid
-stateDiagram-v2
-    state "Started" as s0
-    state "Discount Review" as s1
-    state "Submitted" as s2
-    state "Shipped" as s3
-    state "Cancelled" as s4
-    [*] --> s0
-    s0 --> s1 : submit [green]
-    s0 --> s2 : submit
-    s1 --> s2 : approve_discount
-    s1 --> s2 : reject_discount
-    s2 --> s3 : ship
-    s0 --> s4 : cancel
-    s1 --> s4 : cancel
-    s2 --> s4 : cancel
-    s3 --> [*]
-    s4 --> [*]
-```
-
-```mermaid
-stateDiagram-v2
-    state "Unpaid" as s0
-    state "Invoiced" as s1
-    state "Paid" as s2
-    [*] --> s0
-    s0 --> s1 : invoice [fulfillment_status Submitted]
-    s1 --> s2 : pay
-    s2 --> [*]
-```
-
-`[fulfillment_status Submitted]` is a check across the two states: Invoice is offered only once the Order is Submitted.
 
 &nbsp;
 
