@@ -96,6 +96,24 @@ Also, use caution in removing resources, since these may be used in joins and lo
 
 To run the app, the url would be something like: `localhost:5656/admin/my-app-name`.
 
+&nbsp;
+
+#### Color theme
+
+The app's colors come from a theme: `forest` (the default), `violet`, `indigo`, `nano`, `radiant` or `house`. Set it with `admin_theme`, under `settings`, `style_guide`:
+
+```yaml
+settings:
+  style_guide:
+    admin_theme: violet
+```
+
+Refresh the browser to see it.
+
+To give **every new project** a theme, set `admin_theme` in the Manager's `system/style-guide.yaml`; `genai-logic create` copies it into each new project's `admin.yaml`.
+
+Users can still pick a theme in the app's settings, and their choice wins. **Project default** in that list returns to `admin_theme`.
+
 
 &nbsp;
 

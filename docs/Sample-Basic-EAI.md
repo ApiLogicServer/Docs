@@ -1,7 +1,7 @@
 ---
 title: Sample_Basic_EAI
 do_process_code_block_titles: True
-version: 1.17 from docsite, for readme 11/20/2026 - reorganized around the Architects Brief - Executable Requirements, Governed (see / read and trust / prove, business flow), Enterprise-class infrastructure; TL;DR states what it is, how it is created, what to learn; Kafka is one element of the infrastructure; Build It matches create_script.txt (Admin App, clean-up steps); B2B test curl logs in and uses the current endpoint; (1.16: 11/20/2026 - "Is the business flowing?" TL;DR; section 8 recast as rules, not a reporting stack; (1.15: 11/19/2026 - requirement 6, Operations Dashboard (order flow), and the seeded order history it charts; (1.14: for readme 10/24/2026 - one closing message (what to review, where the report is) instead of a mid-run "Built" line that runs did not print; (1.13: Build It is the adaptive clean script (sentences, no shell lines; degrades instead of stopping); (1.12: "This sample" instead of the project name (the same readme is fetched for demo_eai); (1.11: the no-container script is an opt-out of Docker/Podman, not only for machines without them; (1.10: 10/24/2026 - no-container script (Docker/Podman optional); (1.9: 10/20/2026 - no bootstrap prompt; Build It adds diagrams, tests, run tests, Behave Logic Report. (1.8: message_formats auto-included in prototype, xr))
+version: 1.18 12/13/2026 - key image inside the TL;DR, floated right (click to enlarge); (1.17: 11/20/2026 - reorganized around the Architects Brief - Executable Requirements, Governed (see / read and trust / prove, business flow), Enterprise-class infrastructure; TL;DR states what it is, how it is created, what to learn; Kafka is one element of the infrastructure; Build It matches create_script.txt (Admin App, clean-up steps); B2B test curl logs in and uses the current endpoint; (1.16: 11/20/2026 - "Is the business flowing?" TL;DR; section 8 recast as rules, not a reporting stack; (1.15: 11/19/2026 - requirement 6, Operations Dashboard (order flow), and the seeded order history it charts; (1.14: for readme 10/24/2026 - one closing message (what to review, where the report is) instead of a mid-run "Built" line that runs did not print; (1.13: Build It is the adaptive clean script (sentences, no shell lines; degrades instead of stopping); (1.12: "This sample" instead of the project name (the same readme is fetched for demo_eai); (1.11: the no-container script is an opt-out of Docker/Podman, not only for machines without them; (1.10: 10/24/2026 - no-container script (Docker/Podman optional); (1.9: 10/20/2026 - no bootstrap prompt; Build It adds diagrams, tests, run tests, Behave Logic Report. (1.8: message_formats auto-included in prototype, xr))
 source: docs/Sample-Basic-EAI.md
 Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
 ---
@@ -13,6 +13,12 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
 </style>
 
 !!! pied-piper ":bulb: TL;DR - One System, Built From Requirements"
+
+    <div style="float: right; width: 400px; margin: 0 0 0.5em 1.5em;" markdown>
+
+    ![demo-eai](images/integration/demo-eai.png)
+
+    </div>
 
     **What it is:** an order system. Partners send orders through a B2B API and a Kafka topic; rules enforce credit limits; shipping is notified by Kafka; the sales role sees only its customers; and the home page shows that orders are flowing.
 
@@ -29,9 +35,9 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
     4. **Enterprise-class infrastructure:** a B2B API, Kafka subscribe and publish, and row-level security, from the same requirements ([Section 4](#4-enterprise-class-infrastructure-from-the-same-requirements)).
     5. **Due diligence:** build it yourself ([Section 5](#5-due-diligence-build-it-yourself)).
 
-&nbsp;
+    <div style="clear: both;"></div>
 
-![demo-eai](images/integration/demo-eai.png)
+&nbsp;
 
 **This sample** is a single GenAI-Logic server providing APIs *and logic*: it both subscribes and publishes, so there's no second project to stand up.
 

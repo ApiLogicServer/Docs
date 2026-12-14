@@ -1,7 +1,8 @@
 ---
 title: Sample_Basic_States
 do_process_code_block_titles: True
-version: 1.04 (12/12/2026) - review: value section on actions; one section for the state data; appendix without history
+version: 1.05 (12/13/2026) - TL;DR follows the sample convention: What it is, How it's created, What to learn from it
+         1.04 (12/12/2026) - review: value section on actions; one section for the state data; appendix without history
          1.03 (12/12/2026) - TL;DR defines states and transitions; state diagrams follow the prompt; prompt lines wrapped
          1.02 (12/10/2026) - Appendix - Work In Progress
          1.01 (12/10/2026) - the prompt verbatim, the transition rows, Rule.state, state diagrams and screenshots, from the first complete build
@@ -31,8 +32,12 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
 
     </div>
 
-    Key Concepts:
-    
+    **What it is:** an order-to-cash system. Each Order has two states: fulfillment (Started → Discount Review → Submitted → Shipped, or Cancelled) and payment (Unpaid → Invoiced → Paid). Users press actions (Submit, Approve Discount, Ship, Pay); one rule checks each action and computes the next state, the other rules react (discount, credit check, can't ship until paid), and shipped Orders are published to Kafka.
+
+    **How it's created:** you paste one line into your AI assistant: `Create basic_demo_states from samples/prompts/basic_demo_states.prompt`. It starts from the basic demo database, adds the state and transition tables, security (a manager approves discounts) and the rules ([Creation](#creation)).
+
+    **What to learn from it** - states, transitions and actions, as rules:
+
     - A **state** (a node) is where a document is in its life. 
     - A state has **transitions** (edges) to other states.
     - Transitions are triggered by an **action** (a button), and chosen by a **condition** when an action has more than one route. 

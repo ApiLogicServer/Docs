@@ -26,6 +26,12 @@ This contains the SRA code and the many react libraries it uses.
 
 <br>
 
+## Color Theme
+
+The app's colors come from a theme, set with `admin_theme` in `admin.yaml`; see [Color theme](Admin-Customization.md#color-theme).
+
+<br>
+
 ## Customized Apps
 
 The objective of the Admin App is to create an highly functional app instantly, easily customized via the yaml (instead of more complex HTML, JS, CSS, etc).
@@ -196,6 +202,7 @@ settings:
   HomeJS: /admin-app/home.js
   max_list_columns: 8
   style_guide:
+    admin_theme: forest
     applicationLocales:
     - en
     - es
