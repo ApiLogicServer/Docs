@@ -1,7 +1,8 @@
 ---
 title: Sample_Form_Validation
 do_process_code_block_titles: True
-version: 1.00 (12/14/2026) - first version
+version: 1.01 (12/14/2026) - TL;DR screenshot: the requirements beside Submit's error message
+         1.00 (12/14/2026) - first version
 source: docs/Sample-Form-Validation.md
 Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
 ---
@@ -10,6 +11,14 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
 </style>
 
 !!! pied-piper ":bulb: TL;DR - Form Validation, as Rules"
+
+    <div style="float: right; width: 400px; margin: 0 0 0.5em 1.5em;" markdown>
+
+    [![The requirements, and the running system: Submit reports every error at once](images/form_validation/submit-every-error.jpg)](images/form_validation/submit-every-error.jpg){:target="_blank" rel="noopener"}
+
+    <small>Left, the requirements. Right, Submit on an empty Declaration: one message lists every problem (Submit 1 and 4). Click to enlarge.</small>
+
+    </div>
 
     **What it is:** a Declaration form with Lines and Parties, built the way legacy form systems work: a field left blank keeps its stored value, required fields (some only under a condition) are checked on Submit, every error is reported at once, changes are audited, and a Declaration can be copied with its Lines and Parties.
 
