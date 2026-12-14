@@ -56,6 +56,7 @@ nav:
     - ".. Rule Reuse": Sample-Demo-Reuse.md
     - ".. Sub-Types": Sample-Types.md
     - ".. States": Sample-Basic-States.md
+    - ".. Form Validation": Sample-Form-Validation.md
     - ".. Students & Courses": Sample-Students-Courses.md
     - Older:
       - "Sample_ai_mcp": Sample-ai-mcp.md
