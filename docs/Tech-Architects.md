@@ -97,6 +97,8 @@ AI creates rules at design time - runtime execution is **deterministic**.  Their
 
 **Better models don't remove the need:** even if AI becomes good enough that the prompt is the system of record, and code is compiler output nobody reads, governance still needs something you can read and check.  Rules are that artifact, whichever model wrote them.
 
+**Common patterns are rules too:** states changed by actions, and form validation, are declared as rows and one-liners, not procedures ([states](Sample-Basic-States.md){:target="_blank" rel="noopener"}, [form validation](Sample-Form-Validation.md){:target="_blank" rel="noopener"}).
+
 **Probabilistic rules are an *"opt-in"*** (e.g. choose the [optimal supplier](Sample-ai-rules.md){:target="_blank" rel="noopener"}, subject to world conditions).  These rules operate at runtime.  The values are always subjected to the deterministic constraints.
 
 **When a rule can't express it, you add [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"}** - they run in the same transaction, integrated with the rules.  Events can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.  **When the same event recurs across systems, make it a [new rule type](Logic-Type-New.md){:target="_blank" rel="noopener"}** - declared like the built-in rules, in every project (Allocation is built this way).
@@ -113,7 +115,7 @@ Rules address both transaction logic and **Role Based Access Control.**
 
 ## Executable Requirements
 
-**No matter how requirements are provided, [rules are created](Exec-Reqmts.md){:target="_blank" rel="noopener"}.**  CE even enables AI to [interview users](Exec-Reqmts.md#requirements-from-interview){:target="_blank" rel="noopener"} to capture requirements, or process requirements extracted from **legacy code** ([modernization](Modernization-Overview.md){:target="_blank" rel="noopener"}).
+**No matter how requirements are provided, [rules are created](Exec-Reqmts.md){:target="_blank" rel="noopener"}**, in your terms and cadence, iterative or plan-driven ([Adapting to Your Methodology](Exec-Reqmts.md#adapting-to-your-methodology){:target="_blank" rel="noopener"}).  CE even enables AI to [interview users](Exec-Reqmts.md#requirements-from-interview){:target="_blank" rel="noopener"} to capture requirements, or process requirements extracted from **legacy code** ([modernization](Modernization-Overview.md){:target="_blank" rel="noopener"}).
 
 **The output is rules even when the input reads procedurally:** [given the same procedural spec](Tech-Standard-Reqs.md){:target="_blank" rel="noopener"}, native AI built the insert path only, while this pipeline produced 5 rules covering every path.  [Repeated across projects](Tech-XGR.md){:target="_blank" rel="noopener"}, the result has been **rules every time**.
 
@@ -204,15 +206,13 @@ That evidence is generated, **closing the loop** to show each requirement is tes
 
 1. **[Tests are generated from the rules](Behave.md){:target="_blank" rel="noopener"}**[^2], one Feature per requirement, covering each change path every rule implies (for a sum: insert, update, delete, and moving a row to a different parent; for a constraint: accepted, at the boundary, and rejected).
 2. **The tests run**, and the rules engine logs every rule that fires.
-3. **The [Requirements Traceability Report](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/basic_demo_eai/docs/requirements/Requirements%20Traceability%20Report.md){:target="_blank" rel="noopener"}** (from the EAI sample) is built from that run: for each requirement, the rules that implement it, the tests that exercise it, and the logs of those rules firing - side by side with the requirement text, so a reviewer can confirm each rule says what its requirement means.
+3. **The [Requirements Traceability Report (RTR)](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/basic_demo_eai/docs/requirements/Requirements%20Traceability%20Report.md){:target="_blank" rel="noopener"}** (from the EAI sample) is built from that run: for each requirement, the rules that implement it, the tests that exercise it, and the logs of those rules firing - side by side with the requirement text, so a reviewer can confirm each rule says what its requirement means.
 
-**The result: an executed record you can hand an auditor** - each rule beside the requirement it implements, with evidence that it ran.  The record shows the rules ran and passed; people confirm each rule *means* what its requirement says (see the second point below, and note 2).  The report also states what it does *not* cover, so a gap is visible rather than silent.
+**The result: an executed record you can hand an auditor** - the traceability matrix (RTM) auditors expect, each rule beside the requirement it implements, with evidence that it ran.  The record shows the rules ran and passed; people confirm each rule *means* what its requirement says (see the second point below, and note 2).  The report also states what it does *not* cover, so a gap is visible rather than silent.
 
-The report opens with an Executive Summary, so a reader sees the status before the detail:
+**Unlike most requirements documents, the RTR cannot drift from what the system does:** it is generated from the running system.  It opens with an Executive Summary, so a reader sees the status before the detail:
 
 ![rtr-exec-summary](images/exec_reqmts/rtr-exec-summary.png)
-
-![exec-reqmts-verify](images/exec_reqmts/exec-reqmts-verify.png)
 
 Two things keep the record trustworthy:
 
