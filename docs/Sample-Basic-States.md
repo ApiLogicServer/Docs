@@ -1,7 +1,10 @@
 ---
 title: Sample_Basic_States
 do_process_code_block_titles: True
-version: 1.05 (12/13/2026) - TL;DR follows the sample convention: What it is, How it's created, What to learn from it
+version: 1.08 (12/14/2026) - the deliberate conflict's resolution is here only, not in the prompt (the AI must notice it)
+previous: 1.07 (12/14/2026) - prompt: requirements first, notes below them; how the prompt maps to the levels moved here
+         1.06 (12/14/2026) - prompt: 'Use case: App Integration' is now 'Notify Shipping:' (a requirement, not a use case)
+         1.05 (12/13/2026) - TL;DR follows the sample convention: What it is, How it's created, What to learn from it
          1.04 (12/12/2026) - review: value section on actions; one section for the state data; appendix without history
          1.03 (12/12/2026) - TL;DR defines states and transitions; state diagrams follow the prompt; prompt lines wrapped
          1.02 (12/10/2026) - Appendix - Work In Progress
@@ -91,26 +94,8 @@ Each change of state is made by an action, and checked by one rule (see [The val
 This is the prompt, verbatim: [`samples/prompts/basic_demo_states.prompt`](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/prompts/basic_demo_states.prompt){:target="_blank" rel="noopener"}. Lines starting with `//` are notes for the reader, not requirements.
 
 ```text title="basic_demo_states.prompt"
-// Executable Requirements - basic_demo_states:
-//   an Order transitions through states, by actions (buttons)
-
-// Paste this entire text into your Coding Assistant
-// Or, paste just this:
-//   Create basic_demo_states from samples/prompts/basic_demo_states.prompt
-
-// The requirements name the states and actions; they do not design the tables.
-// Recognizing the states, and adding them to the schema,
-//   is part of what this sample shows.
-// The process heading groups the logic:
-//   expect logic/logic_discovery/order_to_cash/, with the use cases beneath it.
-// Deliberate conflict, for testing: Check Credit 4 (Item amount)
-//   vs Approve Discount (green Items get 10% off).
-//   Resolution, once we have seen what a build does with it:
-//     Check Credit 4:   The Item amount is the quantity * unit_price,
-//                       less the Item's discount percent
-//     Approve Discount: ... and its green Items get a discount percent of 10.
-//   The transition sets an input (discount percent);
-//   the existing formula derives the amount.
+// basic_demo_states: an Order transitions through states, by actions (buttons)
+// Paste this file into your coding assistant, or just:  Create basic_demo_states from samples/prompts/basic_demo_states.prompt
 
 Create basic_demo_states from samples/dbs/basic_demo.sqlite, and add security.
 
@@ -150,9 +135,19 @@ by actions (buttons on the Order form)
        It must be Submitted (fulfillment) first.
     3. Pay: an Invoiced Order goes to Paid.
 
-Use case: App Integration
+Notify Shipping:
     1. Publish the Order to Kafka topic 'order_shipping' when it is Shipped.
+
+// Notes for the reader: see the Docs page Sample-Basic-States.
 ```
+
+How the prompt is organized (see [Adapting to Your Methodology](Exec-Reqmts.md#your-terms-process-use-case-requirement-rule){:target="_blank" rel="noopener"}):
+
+- **Process:** the heading `Process: Order to Cash` groups the logic, in `logic/logic_discovery/order_to_cash/`, and the requirements, in `docs/requirements/order_to_cash/`.
+- **Use case:** *Placing Orders*, with its own requirement, *Check Credit*.
+- **Process-level requirements:** *Order Fulfillment* and *Order Payment*. Each is one lifecycle (one `Rule.state`) that several use cases act on (Submit, Ship, Pay...), so they are not split by action.
+- **A plain requirement:** *Notify Shipping*.
+- **States, not tables:** the requirements name the states and actions; they do not design the tables. Recognizing the states, and adding them to the schema, is part of what this sample shows.
 
 The build turns the two state clauses into these transitions (the Requirements Traceability Report draws them from the rule and its transition rows):
 
@@ -189,7 +184,10 @@ stateDiagram-v2
 
 `[fulfillment_status Submitted]` is a check across the two states: Invoice is allowed only once the Order is Submitted.
 
-The prompt has a deliberate conflict, to show that the AI does not silently guess: Check Credit says the Item amount is quantity * unit_price, and Approve Discount changes it. The build asks, or resolves it and flags it in ad-libs. Either way the resolution is the one in the `//` note: a discount percent on the Item, which the amount formula reads.
+The prompt has a deliberate conflict, to show that the AI does not silently guess: Check Credit says the Item amount is quantity * unit_price, and Approve Discount changes it. The prompt does not say so (the AI has to notice it). The build asks, or resolves it and flags it in ad-libs. The intended resolution: a discount percent on the Item, which the amount formula reads. The transition sets an input; the existing formula derives the amount:
+
+- **Check Credit 4:** The Item amount is the quantity * unit_price, less the Item's discount percent.
+- **Approve Discount:** ... and its green Items get a discount percent of 10.
 
 &nbsp;
 

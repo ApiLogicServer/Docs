@@ -1,7 +1,8 @@
 ---
 title: Executable Requirements
 source: docs/Exec-Reqmts.md
-version: 2.3, 11/24/2026 - "One rule, several requirements" (Uses:, link to the Rule Reuse sample)
+version: 2.4, 12/14/2026 - "Adapting to Your Methodology": terms (process, use case, requirement, rule), cadence, notation; requirements are a folder (one file, or with resources)
+previous: 2.3, 11/24/2026 - "One rule, several requirements" (Uses:, link to the Rule Reuse sample)
 ---
 
 <style>
@@ -128,9 +129,24 @@ Customers cannot place new orders if they have unresolved past-due letters.
 
 ![past-due](images/exec_reqmts/past-due.png)
 
+It is saved as a folder with one file, `docs/requirements/<name>/requirements.md`, so it stays with the project and can be changed and re-implemented later.
+
 ### Logic, APIs and Messages
 
-Or, you can provide much larger sets of requirements consisting of multiple files and resources.  The typical requirements describe:
+Or, you can provide much larger sets of requirements: a folder, `docs/requirements/<name>/`, holding `requirements.md` and the resources it refers to (message formats, mapping tables, sample data). For example, `demo_eai`:
+
+```
+docs/
+  images/demo-eai.png                  the key diagram (the first image requirements.md shows)
+  requirements/demo_eai/
+    requirements.md                    the requirements
+    message_formats/order_b2b.json     an inbound message, by example
+    message_formats/order_shipping.json  an outbound message, by example
+```
+
+Either way, `implement reqs <name>` names the folder. With a process (see [Your Terms](#your-terms-process-use-case-requirement-rule)), the folder sits under it.
+
+The typical requirements describe:
 
 * Logic -- multi-table derivations and constraints, in Natural Language.  For more on rules, [click here](Logic-Why.md){:target="_blank" rel="noopener"}.
 * Custom APIs/Messages -- these are typically described using example formats, and exception mappings.  For more on Enterprise Application Integration, [click here](Integration-EAI.md){:target="_blank" rel="noopener"}. 
@@ -243,7 +259,54 @@ rate, an overstatement for the cap and threshold amounts specifically.
 
 &nbsp;
 
-## Requirement Format: Whatever You Already Write
+## Adapting to Your Methodology
+
+Executable Requirements does not ask you to adopt a methodology. It adapts to the terms, cadence and notation your team already uses. It does not run your ceremonies (sprints, boards, estimates); it gives each of them a working system to look at.
+
+<br>
+
+### Your Terms: Process, Use Case, Requirement, Rule
+
+The tools recognize four levels. **Every level is optional:** name it in your requirements and you get it, leave it out and you don't.
+
+| Level | What it is | Becomes | Example |
+|---|---|---|---|
+| **Process** | A business area with its own use cases; may be nested | folder `logic/logic_discovery/<process>/` | Order to Cash, New Hire |
+| **Use case** | Something a user does in one sitting; may span screens, even transactions, but feels like one thing | folder `.../<use_case>/` | Place Order |
+| **Requirement** | One business policy | file `<requirement>.py` | Check Credit |
+| **Rule** | An executable declaration the engine enforces at commit | a line in that file | `Rule.sum(...)` |
+
+The size of the system decides how many levels you need:
+
+- **Simple:** `On Placing Orders, Check Credit` gives use case > requirement.
+- **Flat:** numbered requirements with no "On ..." phrase give requirements only (as in `demo_eai`).
+- **Large:** `Process: Order to Cash` above the use cases gives all four (as in modernization, one process at a time).
+
+The levels correspond to terms you may already use:
+
+| Here | Elsewhere |
+|---|---|
+| Process | Business process (process frameworks such as APQC); sometimes an epic |
+| Use case | Cockburn's *user-goal* use case (the "one sitting" test); often a Gherkin `Feature` |
+| Requirement | A business rule (BABOK, the Business Rules Manifesto); Gherkin's `Rule:` keyword; roughly a user story's acceptance criteria |
+| Rule | No common equivalent: this is the executable layer, between the requirement and its tests |
+| *(test)* | A Gherkin `Scenario`; an acceptance test |
+
+> **One name clash:** when analysts or Gherkin say *rule*, they usually mean a business rule, which is a *requirement* here. Here, *rule* means the executable declaration that implements it.
+
+<br>
+
+### Your Cadence: Iterative or Plan-Driven
+
+**Iterative:** add or change a requirement, `implement reqs`, run the tests. Each cycle is a working system (screens, logic and tests) to review with the people who own the requirements. That is iterative development in the sense of the [Agile Manifesto](https://agilemanifesto.org){:target="_blank" rel="noopener"}: working software early and often, built with the business.
+
+**Plan-driven or regulated:** write the full specification first and implement it in one pass. The Requirements Traceability Report traces every requirement to its rules and its tests: the traceability matrix auditors expect, plus the logs that show the rules ran.
+
+Either way, the documentation does not fall behind. The Manifesto prefers working software over comprehensive documentation; here the documentation (the traceability report) is generated from the working software, so it stays current at no cost.
+
+<br>
+
+### Your Notation: Whatever You Already Write
 
 There is no required format. The spec is whatever your team already produces — prose, numbered lists, Gherkin. The key is structure: clear sections for logic, integrations, and acceptance criteria.
 
@@ -251,7 +314,7 @@ There is no required format. The spec is whatever your team already produces —
 
 <br>
 
-### Numbered prose
+#### Numbered prose
 
 The simplest form — see [samples/prompts/genai_demo.prompt](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/prompts/genai_demo.prompt){:target="_blank" rel="noopener"}):
 
@@ -271,7 +334,7 @@ Use case: App Integration
 
 <br>
 
-### Gherkin
+#### Gherkin
 
 For teams that already use BDD-style specs (see `samples/requirements/demo_eai/docs/requirements/demo_eai/requirements.md`):
 
@@ -290,7 +353,7 @@ Feature: Check Credit
 
 Both formats produce the same output: declarative rules enforced on every path, a standard JSON:API, and an Admin app — from a single `implement reqs` prompt.
 
-### Procedural
+#### Procedural
 
 Developers may be comfortable with procedural approaches (see `samples/library_rfi/docs/requirements/library_procedural.md`); these still result in clear, governed rules:
 
