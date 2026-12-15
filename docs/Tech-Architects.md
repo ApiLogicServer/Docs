@@ -208,6 +208,10 @@ That evidence is generated, **closing the loop** to show each requirement is tes
 
 **The result: an executed record you can hand an auditor** - each rule beside the requirement it implements, with evidence that it ran.  The record shows the rules ran and passed; people confirm each rule *means* what its requirement says (see the second point below, and note 2).  The report also states what it does *not* cover, so a gap is visible rather than silent.
 
+The report opens with an Executive Summary, so a reader sees the status before the detail:
+
+![rtr-exec-summary](images/exec_reqmts/rtr-exec-summary.png)
+
 ![exec-reqmts-verify](images/exec_reqmts/exec-reqmts-verify.png)
 
 Two things keep the record trustworthy:
