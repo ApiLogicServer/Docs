@@ -73,9 +73,10 @@ We provide extensive CE to direct AI to generate **rules, not code**.
 
 Rules are spreadsheet-like expressions you can:
 
-* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI), and free from dependency management complexity
-* **Trust:** rules are ***automatically* called** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths.  **Commit-level invariants, not call-site discipline:** no helper to remember in every handler - governance by architecture.
+* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI).[^40x]  And the hard part isn't the volume, it's the ordering and dependencies buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, for you and for the AI: freed from working out every change path, it can spend its effort on the design.
+* **Trust:** rules are ***automatically* called** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths: **governance by architecture, not call-site discipline.**
 * **Maintain:** change the rule, and the engine takes care of the rest: calling it, ordering it, and propagating its dependencies.
+* **Scale:** the engine adjusts a total by the change, instead of re-reading every row.  Hand-written code that skips that optimization is a demo, not an enterprise system; code that includes it gets longer still.
 
 **Iterate requirements, not code:** code generation - whether AI or classic - breaks down when you have to "edit the generated code": you're patching an artifact, not the thing you actually meant.  Here, alter the requirement and get back rules that cover every path - insert, update, delete, reassignment - not just the one you designed.  For more information, [click here](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}.
 
@@ -264,6 +265,8 @@ For the developer's view, see the [Developers Brief](Tech-Developers.md){:target
     * **Review:** Google's [DORA 2025 report](https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/){:target="_blank" rel="noopener"} finds that AI adoption brings higher throughput, but also more delivery instability (change failures, rework).  [Faros](https://www.faros.ai/blog/ai-productivity-paradox-report-2025){:target="_blank" rel="noopener"} reports PR review time up 91% in teams with high AI adoption.
 
     These concerns are broad (ethics, privacy, security, delivery); readable, reviewable logic is the part this page addresses.
+
+[^40x]: **40X is not a one-off.**  Measured across several dozen production systems built with Versata, the predecessor rules engine (1995-2010), rules automated 94-99% of the logic, typically ~97%: about 1 hand-written line for every 33 that rules replaced.  See [The automation ratio, measured across dozens of systems](Tech-Proven.md#the-automation-ratio-measured-across-dozens-of-systems){:target="_blank" rel="noopener"}.
 
 [^1]: **Boundaries** - where the guarantees stop, and where the approach does not fit:
 
