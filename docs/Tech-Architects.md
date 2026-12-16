@@ -210,7 +210,7 @@ That evidence is generated, **closing the loop** to show each requirement is tes
 
 **The result: an executed record you can hand an auditor** - the traceability matrix (RTM) auditors expect, each rule beside the requirement it implements, with evidence that it ran.  The record shows the rules ran and passed; people confirm each rule *means* what its requirement says (see the second point below, and note 2).  The report also states what it does *not* cover, so a gap is visible rather than silent.
 
-**Unlike most requirements documents, the RTR cannot drift from what the system does:** it is generated from the running system.  It opens with an Executive Summary, so a reader sees the status before the detail:
+**Unlike most requirements documents, the RTR is derived from the running system, so it cannot drift from what the system does.** That is possible because the logic is rules, not code: declarations you can read, enforced on every update. Each requirement is shown with the rules that implement it and the tests that prove it.  It opens with an Executive Summary, so a reader sees the status before the detail:
 
 ![rtr-exec-summary](images/exec_reqmts/rtr-exec-summary.png)
 
