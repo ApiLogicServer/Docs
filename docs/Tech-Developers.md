@@ -44,7 +44,7 @@ Work happens in your IDE, with your AI assistant, from the Manager workspace (wh
 
 [![Agents Window interview](images/exec_reqmts/rfi_with_int_bd_rfi.png){: style="width:200px"; align=right }](images/exec_reqmts/rfi_with_int_bd_rfi.png){:target="_blank" rel="noopener"}
 
-**Or let the AI ask.**  Where a requirement is only a general intent, say so, and the AI interviews you about it - here, what makes a product "green" for a discount - while it builds the parts that are already specified.  The simpler Agents Window (shown) lets business users take part.
+**Or let the AI ask.**  Where a requirement is only a general intent, say so, and the AI interviews you about it - here, what makes a product "green" for a discount - while it builds the parts that are already specified.  Business users can take part in the simpler Agents Window (shown), on the same project you then continue, not a spec you rewrite.
 
 <br clear="all">
 
@@ -97,7 +97,7 @@ With the CE, it generated [5 rules](https://github.com/ApiLogicServer/ApiLogicSe
 
 ![5 declarative rules for check_credit - the same 5 requirements](images/manager/readme/check_credit.png)
 
-The procedural version also missed two change paths: changing an item's product did not re-price it, and moving an order to another customer left the old customer's balance stale ([the A/B test](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}).  The rules cover those paths because the engine handles every path.
+The procedural version also missed two change paths: changing an item's product did not re-price it, and moving an order to another customer left the old customer's balance stale ([the A/B test](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}).  The rules cover those paths because the engine handles every path.  Code that passes on the happy path but misses a change path is one form of AI code that is *"almost right, but not quite"*: the top AI frustration (66%) in the [Stack Overflow 2025 survey](https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/){:target="_blank" rel="noopener"}.
 
 When a rule can't express it, write a [Python event](Logic-Type-Events.md){:target="_blank" rel="noopener"}.  Events run in the same transaction, integrated with the rules.
 
@@ -147,7 +147,7 @@ Rules are plain Python, and the [debugger works as usual](Logic-Debug.md){:targe
 * **Breakpoints:** stop in a rule's function or lambda, and inspect the row - an instance of your data model class.
 * **Logic log:** each rule that fires is logged with the row's old and new values and the reason it ran (client update, sum adjustment, ...).  Indentation shows the chain across tables.
 
-![Logic Debugger](images/logic/logic-debug.png)
+![Breakpoint in a rule, the requirement above its rules, and the logic log showing the chain](images/exec_reqmts/dev-ide-debug.png)
 
 &nbsp;
 
