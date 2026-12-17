@@ -65,7 +65,7 @@ We provide extensive CE to direct AI to generate **rules, not code**.
 
 **The A/B test:** we gave the same AI the same five requirements (check credit), once as rules and once as procedural code.  The rules came to 5 lines; the code to about 220.
 
-**The code had bugs the tests missed.**  Moving an order to another customer updated the new customer's balance, but not the old one.  Changing an item's product kept the old price.  Both are re-parenting bugs: the happy path works, so they pass review and testing, then corrupt totals in production.
+**The code had bugs the tests missed.**  Moving an order to another customer updated the new customer's balance, but not the old one.  Changing an item's product kept the old price.  Both pass on the happy path, so they get through review and testing, then corrupt totals in production.  It is the most common complaint about AI code: in the [Stack Overflow 2025 survey](https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/){:target="_blank" rel="noopener"}, 66% of developers named code that is *"almost right, but not quite"* as their top frustration.
 
 **The rules had neither bug**, because the engine derives every change path from the dependency graph.  The point is not that AI writes bad code; it is that every change path has to be found by hand, and the paths multiply as the system grows.  [Full comparison, with the code](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"} (an informal experiment, reported as observed).
 
@@ -73,8 +73,8 @@ We provide extensive CE to direct AI to generate **rules, not code**.
 
 Rules are spreadsheet-like expressions you can:
 
-* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI).[^40x]  And the hard part isn't the volume, it's the **ordering and dependencies** buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, for you *and for the AI:* freed from working out every change path, it can spend its effort on the design.
-* **Trust:** rules are ***automatically* called** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths: **governance by architecture, not call-site discipline.**
+* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI).[^40x]  And the hard part isn't the volume, it's the **ordering and dependencies** buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, which makes the logic easier for you to read, *and for the AI to write:* freed from working out every change path, it can spend its effort on the design.
+* **Trust:** rules are ***automatically* invoked** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths: **governance by architecture, not call-site discipline.**
 * **Maintain:** change the rule, and the engine takes care of the rest: **automatic invocation, ordering and dependency management.**
 * **Scale:** the engine adjusts a total by the change, instead of re-reading every row.  Hand-written code that skips that optimization is a demo, not an enterprise system; code that includes it gets longer still.
 
