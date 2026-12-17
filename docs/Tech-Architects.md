@@ -80,21 +80,13 @@ Rules are spreadsheet-like expressions you can:
 
 **Iterate requirements, not code:** code generation - whether AI or classic - breaks down when you have to "edit the generated code": you're patching an artifact, not the thing you actually meant.  Here, alter the requirement and get back rules that cover every path - insert, update, delete, reassignment - not just the one you designed.  For more information, [click here](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}.
 
-<details markdown>
+![Declare rules with AI, in an existing project](images/sample-ai/copilot/copilot-logic-vibe.png){: style="width:260px"; align=right }
 
-<summary>See - Declare Rules with AI </summary>
+You can declare rules with AI in an existing project (at right), or when creating one ([Executable Requirements](#executable-requirements)).  The Context Engineering is a (large) set of files under `docs`.
 
-<br>You can declare rules in an existing project as shown below.  You can also declare them when creating projects - see [Executable Requirements](#executable-requirements).
+AI creates rules at design time - runtime execution is **deterministic**.  Their readability facilitates *"human in the loop"* review (see the example at right) to verify proper AI rule creation.  More on [how AI is used: authoring, not runtime](Project-AI-Enabled.md#how-ai-is-used-authoring-not-runtime){:target="_blank" rel="noopener"} (including context vs. prompt engineering, and why not RAG).
 
-The Context Engineering is a (large) set of files under `docs`.
-
-![Nat Lang Logic](images/sample-ai/copilot/copilot-logic-vibe.png)
-
-</details>
-
-<br>
-
-AI creates rules at design time - runtime execution is **deterministic**.  Their readability facilitates *"human in the loop"* review (see the example above) to verify proper AI rule creation.  More on [how AI is used: authoring, not runtime](Project-AI-Enabled.md#how-ai-is-used-authoring-not-runtime){:target="_blank" rel="noopener"} (including context vs. prompt engineering, and why not RAG).
+<br clear="all">
 
 **Better models don't remove the need:** even if AI becomes good enough that the prompt is the system of record, and code is compiler output nobody reads, governance still needs something you can read and check.  Rules are that artifact, whichever model wrote them.
 
@@ -103,8 +95,6 @@ AI creates rules at design time - runtime execution is **deterministic**.  Their
 **Probabilistic rules are an *"opt-in"*** (e.g. choose the [optimal supplier](Sample-ai-rules.md){:target="_blank" rel="noopener"}, subject to world conditions).  These rules operate at runtime.  The values are always subjected to the deterministic constraints.
 
 **When a rule can't express it, you add [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"}** - they run in the same transaction, integrated with the rules.  Events can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.  **When the same event recurs across systems, make it a [new rule type](Logic-Type-New.md){:target="_blank" rel="noopener"}** - declared like the built-in rules, in every project (Allocation is built this way).
-
-While you can enter rules using IDE code completion, most use AI to specify requirements as shown above.  Since requirements can be specified in virtually any format, this makes the system **highly adoptable** - your team simply provides requirements in the formats to which they are accustomed.  You no longer need to *think* in rules to author them, only to *read* them.
 
 Rules address both transaction logic and **Role Based Access Control.**
 
@@ -120,27 +110,37 @@ Rules address both transaction logic and **Role Based Access Control.**
 
 **The output is rules even when the input reads procedurally:** [given the same procedural spec](Tech-Standard-Reqs.md){:target="_blank" rel="noopener"}, native AI built the insert path only, while this pipeline produced 5 rules covering every path.  [Repeated across projects](Tech-XGR.md){:target="_blank" rel="noopener"}, the result has been **rules every time**.
 
-This works particularly well with the VSCode Agents Window, so **Developers and Business Users can share the same tools**.
+Since requirements can be specified in virtually any format, this makes the system **highly adoptable** - your team simply provides requirements in the formats to which they are accustomed.  You no longer need to *think* in rules to author them, only to *read* them.
 
+&nbsp;
 
-<details markdown>
+### Unified tools and projects, for IT and Business Users {data-toc-label="Unified IT / BU tools & projects"}
 
-<summary>See - Executable Requirements</summary>
+Developers work in the IDE, Business Users in the simplified VSCode Agents Window: **two views of the same tool**, and both work on **the same project** - the same requirements, the same rules, the same files in git.  So the hand-off from Business User to Developer is **not a rewrite**, and not a re-keying of a spec: the developer opens the project the business user built, and continues it.
 
-<br>Developers can use AI in their standard IDE:
+&nbsp;
 
-![create_script](images/integration/demo_eai/create_script.png)
+#### Developers: requirements and a script, in the IDE {data-toc-label="Developers: scripted builds"}
 
-Business Users can use the simplified Agents Window (below).  This creates a system in minutes, including test data and screens.
+![Developers: paste a script into AI, in the IDE](images/integration/demo_eai/create_script.png){: style="width:260px"; align=right }
 
-![create_script](images/exec_reqmts/rfi_with_int_bd_rfi.png)
+Developers work in their standard IDE.  They can of course type rules with code completion, or ask AI for one.
 
-Here is the created, logic-enabled system.  Business Users can **enter real transactions**, see business logic execute, and **collaborate on iterations.**
+But the real power is Executable Requirements: requirements in a Markdown file, and a short script pasted into AI **builds the whole system** from them - creates the project, adds security, implements the requirements as rules, generates and runs the tests, and produces the traceability report.
 
-![running](images/exec_reqmts/rfi_with_int_bd.png)
+Your IDE, your debugger, your git all work normally: rules are plain Python files, with full logging and debugging, committed like everything else.
 
-</details>
+<br clear="all">
 
+&nbsp;
+
+#### Business Users: describe the system, in the Agents Window {data-toc-label="Business Users: AI interview"}
+
+![Business Users: prompt, interview question, response](images/exec_reqmts/rfi_with_int_bd_rfi.png){: style="width:260px"; align=right }
+
+Business Users use the simplified VSCode Agents Window.  They describe the system in their own words, and **leave anything they haven't worked out for an AI interview**: the AI builds what is specified, and asks about the rest, one question at a time.  The result is **working software** - logic, test data and screens - that they run, try with real transactions, and iterate (see [New Initiatives](#new-initiatives-prototype-in-minutes-and-keep-it), below).
+
+<br clear="all">
 
 &nbsp;
 
@@ -150,52 +150,28 @@ Rules apply to any transactional system, so the question is which **business pro
 
 ###  Use Cases
 
-#### New Initiatives: prototype in minutes, and keep it {data-toc-label="New Initiatives"}
+#### New Initiatives: prototype in minutes, and keep it {data-toc-label="New Initiatives: in minutes"}
 
-Requirements come from a business idea, a backlog item, or an AI interview with the user.  A running prototype takes **10-20 minutes**, and since it includes **test data and a UI**, business users can vet the idea with **real logic running on real transactions**, not wireframes.  It is not a throw-away: it is an **enterprise architecture you iterate** into the production system.
+![The created, logic-enabled system](images/exec_reqmts/rfi_with_int_bd.png){: style="width:260px"; align=right }
+
+Requirements come from a business idea, a backlog item, or an AI interview with the user.  In **10-20 minutes**, business users have **working software**, with test data and screens.  It is logic-enabled: they can **enter real transactions**, see the business logic execute, and **collaborate on iterations** - real logic, not wireframes.  It is not a throw-away: it is an **enterprise architecture you iterate** into the production system.
+
+<br clear="all">
 
 &nbsp;
 
-#### Modernization: recover the logic, don't port the code {data-toc-label="Modernization"}
+#### Modernization: recover the logic, don't port the code {data-toc-label="Modernization: recover logic"}
 
 A platform port, or an AI rewrite, leaves the business logic **still buried, in a new stack**.  Instead, AI [recovers the requirements from the legacy system](Modernization-Overview.md){:target="_blank" rel="noopener"}, GenAI-Logic rebuilds them as **rules you can read, trust, and maintain**, and a person reviews the judgment calls the AI recorded.  We have run this twice, including on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
 
 &nbsp;
 
-#### Regulated Systems: prove compliance {data-toc-label="Regulated Systems"}
+#### Regulated Systems: prove compliance {data-toc-label="Regulated: prove compliance"}
 
 Requirements come from your own compliance specs, or AI can read the regulations directly.  Either way, the result is [an executed record you can hand an auditor](#governance-review-and-proof) (see below).  For example:
 
 * [Customs CLVS](Customs-clvs-readme.md){:target="_blank" rel="noopener"} - from internally written requirements, a rule-based system closes a $20m/yr audit exposure
 * [Customs Surtax](Customs-readme-surtax.md){:target="_blank" rel="noopener"} - "reg tech" system automated from web-based regulations
-
-<br>
-
----
-
-## Known enterprise architecture
-
-**Known in advance:** AI coding tools decide the architecture each time they run, so each system is a new surprise to review.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You evaluate the architecture once, and know what you're getting.
-
-**Less code to own:** AI makes code cheap to write, but not to review, test, or maintain.  Every line it writes is yours to own.
-
-Here, most of it is never written.  Logic is rules, [40x more concise](#business-logic-rules-not-code) than the code.  APIs, the admin app, and security are **engine behavior, configured by declarations** - not generated code in your project.
-
-What remains is true customization.  And patterns that recur across systems become [new rule types](Logic-Type-New.md){:target="_blank" rel="noopener"}, one line each.
-
-Other CE elements automate systems with **rule-enabled access:**
-
-* **[Enterprise-class APIs](API.md){:target="_blank" rel="noopener"}:** pagination, [optimistic locking](API-Opt-Lock.md){:target="_blank" rel="noopener"}, filtering, sorting etc.  APIs are **automatically [MCP enabled](Integration-MCP.md){:target="_blank" rel="noopener"}**, so agents can invoke them with full deterministic logic enforcement.
-* **[Message handling](Integration-EAI.md){:target="_blank" rel="noopener"}:** subscribe and publish
-
-**Customizable *and* extensible:** teams *customize* a system by adding code to its project (events, endpoints, security).  Your architecture team can also *extend* the automation itself, for every system: new rule types, your organization's project template, your own training files for the AI, extra build steps.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
-
-**Proof points:** 
-
-* [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} - the integration patterns above (B2B API, Kafka subscribe and publish, security), from requirements, tested and traced
-* [Customs CLVS](Customs-clvs-readme.md){:target="_blank" rel="noopener"} - rule-based system closes a $20m/yr audit exposure
-* [Customs Surtax](Customs-readme-surtax.md){:target="_blank" rel="noopener"} - "reg tech" system automated from web-based regulations
-* [Budget Allocation](Sample_Allo_Dept_GL_readme.md){:target="_blank" rel="noopener"} - complex logic, delivered in 2 days, vs. 2 year failed effort
 
 <br>
 
@@ -213,7 +189,7 @@ That evidence is generated, **closing the loop** to show each requirement is tes
 
 **The result: an executed record you can hand an auditor** - the traceability matrix (RTM) auditors expect, each rule beside the requirement it implements, with evidence that it ran.  The record shows the rules ran and passed; people confirm each rule *means* what its requirement says (see the second point below, and note 2).  The report also states what it does *not* cover, so a gap is visible rather than silent.
 
-**Unlike most requirements documents, the RTR is derived from the running system, so it cannot drift from what the system does.** That is possible because the logic is rules, not code: declarations you can read, enforced on every update. Each requirement is shown with the rules that implement it and the tests that prove it.  It opens with an Executive Summary, so a reader sees the status before the detail:
+**Unlike most requirements documents, the RTR is derived from the running system, so it cannot drift from what the system does.** It opens with what the system is and how it was built; the Executive Summary (in the outline at right) gives the status before the detail:
 
 ![rtr-exec-summary](images/exec_reqmts/rtr-exec-summary.png)
 
@@ -230,7 +206,35 @@ Also generated from the rules: **logic flow diagrams**, a **health check** (rule
 
 ---
 
-## How it runs
+## Evaluate the architecture once
+
+**Known in advance:** AI coding tools decide the architecture each time they run, so each system is a new surprise to review.  Here the engines and the CE set it: APIs, messaging, AI and external calls through the Request Pattern, security.  You evaluate the architecture once, and know what you're getting.
+
+&nbsp;
+
+### Known enterprise architecture
+
+**Less code to own:** AI makes code cheap to write, but not to review, test, or maintain.  Every line it writes is yours to own.
+
+Here, most of it is never written.  Logic is rules, [40x more concise](#business-logic-rules-not-code) than the code.  APIs, the admin app, and security are **engine behavior, configured by declarations** - not generated code in your project.
+
+What remains is true customization.  And patterns that recur across systems become [new rule types](Logic-Type-New.md){:target="_blank" rel="noopener"}, one line each.
+
+Other CE elements automate systems with **rule-enabled access:**
+
+* **[Enterprise-class APIs](API.md){:target="_blank" rel="noopener"}:** pagination, [optimistic locking](API-Opt-Lock.md){:target="_blank" rel="noopener"}, filtering, sorting etc.  APIs are **automatically [MCP enabled](Integration-MCP.md){:target="_blank" rel="noopener"}**, so agents can invoke them with full deterministic logic enforcement.
+* **[Message handling](Integration-EAI.md){:target="_blank" rel="noopener"}:** subscribe and publish
+
+**Customizable *and* extensible:** teams *customize* a system by adding code to its project (events, endpoints, security).  Your architecture team can also *extend* the automation itself, for every system: new rule types, your organization's project template, your own training files for the AI, extra build steps.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
+
+**Proof points:** 
+
+* [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} - the integration patterns above (B2B API, Kafka subscribe and publish, security), from requirements, tested and traced
+* [Budget Allocation](Sample_Allo_Dept_GL_readme.md){:target="_blank" rel="noopener"} - complex logic, delivered in 2 days, vs. 2 year failed effort
+
+&nbsp;
+
+### How it runs
 
 The rules engine ([LogicBank](https://github.com/valhuber/LogicBank){:target="_blank" rel="noopener"}, open source) is a library inside your service, not a separate rules server:
 
@@ -240,13 +244,9 @@ The rules engine ([LogicBank](https://github.com/valhuber/LogicBank){:target="_b
 * **Scales like any stateless service:** the state is in your database, so you run as many instances as you need, each with the same rules.
 * **Deploys as a standard container.**
 
-<br>
+&nbsp;
 
----
-
-## Works with your other tools
-
-Your IDE, your debugger, your git, all work normally. Rules are plain Python files, full logging and debugging, and committed like everything else.
+### Stack and interoperability
 
 Stack: Python, Flask, SQLAlchemy, Docker. Works with MySQL, Postgres, SQL Server, Oracle, SQLite. Nothing proprietary, nothing to unlearn.[^1]
 
