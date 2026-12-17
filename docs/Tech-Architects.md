@@ -148,19 +148,21 @@ Rules apply to any transactional system, so the question is which **business pro
 
 &nbsp;
 
-### New Initiatives: prototype in minutes, and keep it {data-toc-label="New Initiatives"}
+###  Use Cases
+
+#### New Initiatives: prototype in minutes, and keep it {data-toc-label="New Initiatives"}
 
 Requirements come from a business idea, a backlog item, or an AI interview with the user.  A running prototype takes **10-20 minutes**, and since it includes **test data and a UI**, business users can vet the idea with **real logic running on real transactions**, not wireframes.  It is not a throw-away: it is an **enterprise architecture you iterate** into the production system.
 
 &nbsp;
 
-### Modernization: recover the logic, don't port the code {data-toc-label="Modernization"}
+#### Modernization: recover the logic, don't port the code {data-toc-label="Modernization"}
 
 A platform port, or an AI rewrite, leaves the business logic **still buried, in a new stack**.  Instead, AI [recovers the requirements from the legacy system](Modernization-Overview.md){:target="_blank" rel="noopener"}, GenAI-Logic rebuilds them as **rules you can read, trust, and maintain**, and a person reviews the judgment calls the AI recorded.  We have run this twice, including on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
 
 &nbsp;
 
-### Regulated Systems: prove compliance {data-toc-label="Regulated Systems"}
+#### Regulated Systems: prove compliance {data-toc-label="Regulated Systems"}
 
 Requirements come from your own compliance specs, or AI can read the regulations directly.  Either way, the result is [an executed record you can hand an auditor](#governance-review-and-proof) (see below).  For example:
 
