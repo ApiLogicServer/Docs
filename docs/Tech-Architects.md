@@ -108,6 +108,10 @@ Rules address both transaction logic and **Role Based Access Control.**
 
 **No matter how requirements are provided, [rules are created](Exec-Reqmts.md){:target="_blank" rel="noopener"}**, in your terms and cadence, iterative or plan-driven ([Adapting to Your Methodology](Exec-Reqmts.md#adapting-to-your-methodology){:target="_blank" rel="noopener"}).  CE even enables AI to [interview users](Exec-Reqmts.md#requirements-from-interview){:target="_blank" rel="noopener"} to capture requirements, or process requirements extracted from **legacy code** ([modernization](Modernization-Overview.md){:target="_blank" rel="noopener"}).
 
+**Here's how you do it:** requirements go in a Markdown file (right), in whatever form you have them - here, Gherkin-style scenarios.  A short script (center), pasted into your AI assistant, **builds the whole system** from them: creates the project, adds security, implements the requirements as rules, generates and runs the tests, and produces the traceability report.  This is the [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"}: about 20 minutes, nothing written by hand.
+
+![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png)
+
 **The output is rules even when the input reads procedurally:** [given the same procedural spec](Tech-Standard-Reqs.md){:target="_blank" rel="noopener"}, native AI built the insert path only, while this pipeline produced 5 rules covering every path.  [Repeated across projects](Tech-XGR.md){:target="_blank" rel="noopener"}, the result has been **rules every time**.
 
 Since requirements can be specified in virtually any format, this makes the system **highly adoptable** - your team simply provides requirements in the formats to which they are accustomed.  You no longer need to *think* in rules to author them, only to *read* them.
@@ -122,11 +126,11 @@ Developers work in the IDE, Business Users in the simplified VSCode Agents Windo
 
 #### Developers: requirements and a script, in the IDE {data-toc-label="Developers: scripted builds"}
 
-![Developers: paste a script into AI, in the IDE](images/integration/demo_eai/create_script.png){: style="width:260px"; align=right }
+![Developers: requirements, rules, debugger and logic log, in the IDE](images/exec_reqmts/dev-ide-debug.png){: style="width:260px"; align=right }
 
 Developers work in their standard IDE.  They can of course type rules with code completion, or ask AI for one.
 
-But the real power is Executable Requirements: requirements in a Markdown file, and a short script pasted into AI **builds the whole system** from them - creates the project, adds security, implements the requirements as rules, generates and runs the tests, and produces the traceability report.
+But the real power is Executable Requirements, as shown above: a short script **builds the whole system** from the requirements.
 
 Your IDE, your debugger, your git all work normally: rules are plain Python files, with full logging and debugging, committed like everything else.
 
