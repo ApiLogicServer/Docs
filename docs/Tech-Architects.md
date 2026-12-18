@@ -88,17 +88,15 @@ AI creates rules at design time - runtime execution is **deterministic**.  Their
 
 ## Executable Requirements
 
-**No matter how requirements are provided, [rules are created](Exec-Reqmts.md){:target="_blank" rel="noopener"}**, in your terms and cadence, iterative or plan-driven ([Adapting to Your Methodology](Exec-Reqmts.md#adapting-to-your-methodology){:target="_blank" rel="noopener"}).  CE even enables AI to [interview users](Exec-Reqmts.md#requirements-from-interview){:target="_blank" rel="noopener"} to capture requirements, or process requirements extracted from **legacy code** ([modernization](Modernization-Overview.md){:target="_blank" rel="noopener"}).
+The [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} shows how it works - about 20 minutes, nothing written by hand:
 
-**Here's how you do it:** requirements go in a Markdown file (right), in whatever form you have them - here, Gherkin-style scenarios.  A short script (center), pasted into your AI assistant, **builds the whole system** from them: creates the project, adds security, implements the requirements as rules, generates and runs the tests, and produces the traceability report.  This is the [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"}: about 20 minutes, nothing written by hand.
+* **Requirements** go in a Markdown file (right) - here, Gherkin-style scenarios.
+    * **No rules training needed:** however requirements are provided, [rules are created](Exec-Reqmts.md){:target="_blank" rel="noopener"}[^procedural] - you don't need to *think* in rules to author them, only to *read* them.
+    * **Your methodology:** your terms and cadence, iterative or plan-driven ([Adapting to Your Methodology](Exec-Reqmts.md#adapting-to-your-methodology){:target="_blank" rel="noopener"}).
+        * **Iterate requirements, not code:** change the requirement, not generated code - you get back rules that cover every path (insert, update, delete, reassignment), not just the one you designed ([requirements iteration](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}).
+* **A short script** (center), pasted into your AI assistant, **builds the whole system** from them: creates the project, adds security, implements the requirements as rules, generates and runs the tests, and produces the traceability report.
 
 ![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png)
-
-**The output is rules even when the input reads procedurally:** [given the same procedural spec](Tech-Standard-Reqs.md){:target="_blank" rel="noopener"}, native AI built the insert path only, while this pipeline produced 5 rules covering every path.  [Repeated across projects](Tech-XGR.md){:target="_blank" rel="noopener"}, the result has been **rules every time**.
-
-Since requirements can be specified in virtually any format, this makes the system **highly adoptable** - your team simply provides requirements in the formats to which they are accustomed.  You no longer need to *think* in rules to author them, only to *read* them.
-
-**Iterate requirements, not code:** code generation - whether AI or classic - breaks down when you have to "edit the generated code": you're patching an artifact, not the thing you actually meant.  Here, alter the requirement and get back rules that cover every path - insert, update, delete, reassignment - not just the one you designed.  For more information, [click here](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}.
 
 &nbsp;
 
@@ -112,21 +110,17 @@ Developers work in the IDE, Business Users in the simplified VSCode Agents Windo
 
 ![Developers: requirements, rules, debugger and logic log, in the IDE](images/exec_reqmts/dev-ide-debug.png){: style="width:260px"; align=right }
 
-Developers work in their standard IDE.  They can of course type rules with code completion, or ask AI for one.
-
-But the real power is Executable Requirements, as shown above: a short script **builds the whole system** from the requirements.
-
-Your IDE, your debugger, your git all work normally: rules are plain Python files, with full logging and debugging, committed like everything else.
+Developers can of course type rules with code completion, or ask AI for one, but most use Executable Requirements, as above.  Your debugger and git work normally: rules are plain Python files, with full logging and debugging, committed like everything else.
 
 <br clear="all">
 
 &nbsp;
 
-#### Business Users: describe the system, in the Agents Window {data-toc-label="Business Users: AI interview"}
+#### Business Users: describe what you know, and AI interviews you for the rest {data-toc-label="Business Users: AI interview"}
 
 ![Business Users: prompt, interview question, response](images/exec_reqmts/rfi_with_int_bd_rfi.png){: style="width:260px"; align=right }
 
-Business Users use the simplified VSCode Agents Window.  They describe the system in their own words, and **leave anything they haven't worked out for an AI interview**: the AI builds what is specified, and asks about the rest, one question at a time.  The result is **working software** - logic, test data and screens - that they run, try with real transactions, and iterate (see [New Initiatives](#new-initiatives-prototype-in-minutes-and-keep-it), below).
+Business Users describe the system in their own words, and **leave anything they haven't worked out for an AI interview**: the AI builds what is specified, and asks about the rest, one question at a time.  The result is **working software** they try and iterate (see [New Initiatives](#new-initiatives-prototype-in-minutes-and-keep-it), below).
 
 <br clear="all">
 
@@ -265,6 +259,16 @@ Standard JSON:APIs enable the use of [**Vibe tools**](Admin-Vibe.md){:target="_b
 
 <br>
 
+---
+
+## Summary: the whole cycle
+
+Requirements come from the three use cases - a business idea, regulations, or legacy code - and become rules that developers and business users can **read**, and **trust**, because the engine enforces them on every commit.  Tests generated from the rules exercise every change path, and the Requirements Traceability Report is the **proof**, for auditors and stakeholders.  Then **iterate**: change a requirement, and the cycle runs again.
+
+![Requirements become rules you can read and trust, verified by tests for every requirement in the Req Trace report](images/exec_reqmts/exec-reqmts-verify.png)
+
+<br>
+
 For the developer's view, see the [Developers Brief](Tech-Developers.md){:target="_blank" rel="noopener"}.
 
 <br>
@@ -278,6 +282,8 @@ For the developer's view, see the [Developers Brief](Tech-Developers.md){:target
     These concerns are broad (ethics, privacy, security, delivery); readable, reviewable logic is the part this page addresses.
 
 [^40x]: **40X is not a one-off.**  Measured across several dozen production systems built with Versata, the predecessor rules engine (1995-2010), rules automated 94-99% of the logic, typically ~97%: about 1 hand-written line for every 33 that rules replaced.  See [The automation ratio, measured across dozens of systems](Tech-Proven.md#the-automation-ratio-measured-across-dozens-of-systems){:target="_blank" rel="noopener"}.
+
+[^procedural]: **Rules, even when the input reads procedurally:** [given the same procedural spec](Tech-Standard-Reqs.md){:target="_blank" rel="noopener"}, native AI built the insert path only, while this pipeline produced 5 rules covering every path.  [Repeated across projects](Tech-XGR.md){:target="_blank" rel="noopener"}, the result has been **rules every time**.
 
 [^models]: **Better models don't remove the need:** even if AI becomes good enough that the prompt is the system of record, and code is compiler output nobody reads, governance still needs something you can read and check.  Rules are that artifact, whichever model wrote them.
 

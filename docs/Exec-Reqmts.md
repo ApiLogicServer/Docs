@@ -1,8 +1,8 @@
 ---
 title: Executable Requirements
 source: docs/Exec-Reqmts.md
-version: 2.4, 12/14/2026 - "Adapting to Your Methodology": terms (process, use case, requirement, rule), cadence, notation; requirements are a folder (one file, or with resources)
-previous: 2.3, 11/24/2026 - "One rule, several requirements" (Uses:, link to the Rule Reuse sample)
+version: 2.5, 12/17/2026 - "Workflow: Any Source, Same Loop" shows the lifecycle diagram (exec-reqmts-verify.png): requirements to rules, engine, tests and the Req Trace report, and iterate
+previous: 2.4, 12/14/2026 - "Adapting to Your Methodology": terms (process, use case, requirement, rule), cadence, notation; requirements are a folder (one file, or with resources)
 ---
 
 <style>
@@ -437,6 +437,8 @@ in `logic/logic_discovery/loans_and_fines.py` and `holds.py`.
 However you author it, `requirements.md` can stand alone as a single **File**, or grow into a **Folder** — `requirements.md` plus `message_formats/` (sample JSON, XML, CSV — see [EAI: By-Example Integrations](#eai-by-example-integrations) below) plus, for larger systems, several named subfolders under `docs/requirements/`, each its own incremental slice. [demo_eai](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} and [customs_demo_clvs](Customs-clvs-readme.md){:target="_blank" rel="noopener"} (above) are both Folder examples — the latter at real enterprise scale.
 
 Whichever path you took, the loop is the same:
+
+![Requirements become rules you can read and trust, verified by tests for every requirement in the Req Trace report](images/exec_reqmts/exec-reqmts-verify.png)
 
 | Step | What happens |
 |------|--------------|
