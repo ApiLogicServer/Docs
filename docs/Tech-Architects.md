@@ -63,7 +63,7 @@ We provide extensive CE to direct AI to generate **rules, not code**.
 
 ![Declarative rules versus procedural code - same requirement, two outputs. Five rules on the left, ~200 lines on the right.](images/articles/XGR/why-rules.png){: style="width:500px"; align=right }
 
-**The A/B test:** we gave the same AI the same five requirements (check credit), once as rules and once as procedural code.  The rules came to 5 lines; the code to about 220.
+**The A/B test:** we gave the same AI the same five requirements (check credit), once as rules and once as procedural code.  The rules came to 5 lines; the code to about 220.[^40x]
 
 **The code had bugs the tests missed.**  Moving an order to another customer updated the new customer's balance, but not the old one.  Changing an item's product kept the old price.  Both pass on the happy path, so they get through review and testing, then corrupt totals in production.  It is the most common complaint about AI code: in the [Stack Overflow 2025 survey](https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/){:target="_blank" rel="noopener"}, 66% of developers named code that is *"almost right, but not quite"* as their top frustration.
 
@@ -71,34 +71,16 @@ We provide extensive CE to direct AI to generate **rules, not code**.
 
 <div style="clear:both"></div>
 
-Rules are spreadsheet-like expressions you can:
+Rules are spreadsheet-like expressions - a proven approach[^proven] - you can:
 
-* **Read:** 5 rules vs ~220 lines of procedural code for the same requirements ([40X more concise](https://github.com/ApiLogicServer/basic_demo/blob/main/logic/procedural/declarative-vs-procedural-comparison.md){:target="_blank" rel="noopener"}; same AI).[^40x]  And the hard part isn't the volume, it's the **ordering and dependencies** buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, which makes the logic easier for you to read, *and for the AI to write:* freed from working out every change path, it can spend its effort on the design.
-* **Trust:** rules are ***automatically* invoked** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths: **governance by architecture, not call-site discipline.**
+* **Read:** the hard part of procedural code isn't the volume, it's the **ordering and dependencies** buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, which makes the logic easier for you to read, *and for the AI to write:* freed from working out every change path, it can spend its effort on the design.
+* **Trust:** rules are ***automatically* invoked** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths: **governance by architecture, not call-site discipline.**  Rules cover both transaction logic and **Role Based Access Control.**
 * **Maintain:** change the rule, and the engine takes care of the rest: **automatic invocation, ordering and dependency management.**
 * **Scale:** the engine adjusts a total by the change, instead of re-reading every row.  Hand-written code that skips that optimization is a demo, not an enterprise system; code that includes it gets longer still.
 
-**Iterate requirements, not code:** code generation - whether AI or classic - breaks down when you have to "edit the generated code": you're patching an artifact, not the thing you actually meant.  Here, alter the requirement and get back rules that cover every path - insert, update, delete, reassignment - not just the one you designed.  For more information, [click here](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}.
-
-![Declare rules with AI, in an existing project](images/sample-ai/copilot/copilot-logic-vibe.png){: style="width:260px"; align=right }
-
-You can declare rules with AI in an existing project (at right), or when creating one ([Executable Requirements](#executable-requirements)).  The Context Engineering is a (large) set of files under `docs`.
-
-AI creates rules at design time - runtime execution is **deterministic**.  Their readability facilitates *"human in the loop"* review (see the example at right) to verify proper AI rule creation.  More on [how AI is used: authoring, not runtime](Project-AI-Enabled.md#how-ai-is-used-authoring-not-runtime){:target="_blank" rel="noopener"} (including context vs. prompt engineering, and why not RAG).
-
-<br clear="all">
-
-**Better models don't remove the need:** even if AI becomes good enough that the prompt is the system of record, and code is compiler output nobody reads, governance still needs something you can read and check.  Rules are that artifact, whichever model wrote them.
-
-**Common patterns are rules too:** states changed by actions, and form validation, are declared as rows and one-liners, not procedures ([states](Sample-Basic-States.md){:target="_blank" rel="noopener"}, [form validation](Sample-Form-Validation.md){:target="_blank" rel="noopener"}).
+AI creates rules at design time - runtime execution is **deterministic**.  Their readability facilitates *"human in the loop"* review to verify proper AI rule creation.[^models]  More on [how AI is used: authoring, not runtime](Project-AI-Enabled.md#how-ai-is-used-authoring-not-runtime){:target="_blank" rel="noopener"} (including context vs. prompt engineering, and why not RAG).
 
 **Probabilistic rules are an *"opt-in"*** (e.g. choose the [optimal supplier](Sample-ai-rules.md){:target="_blank" rel="noopener"}, subject to world conditions).  These rules operate at runtime.  The values are always subjected to the deterministic constraints.
-
-**When a rule can't express it, you add [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"}** - they run in the same transaction, integrated with the rules.  Events can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.  **When the same event recurs across systems, make it a [new rule type](Logic-Type-New.md){:target="_blank" rel="noopener"}** - declared like the built-in rules, in every project (Allocation is built this way).
-
-Rules address both transaction logic and **Role Based Access Control.**
-
-**The approach is [proven](Tech-Proven.md){:target="_blank" rel="noopener"}:** the same technology ran in production for decades at Wang PACE and [Versata](FAQ-Versata.md){:target="_blank" rel="noopener"}.
 
 <br>
 
@@ -116,6 +98,8 @@ Rules address both transaction logic and **Role Based Access Control.**
 
 Since requirements can be specified in virtually any format, this makes the system **highly adoptable** - your team simply provides requirements in the formats to which they are accustomed.  You no longer need to *think* in rules to author them, only to *read* them.
 
+**Iterate requirements, not code:** code generation - whether AI or classic - breaks down when you have to "edit the generated code": you're patching an artifact, not the thing you actually meant.  Here, alter the requirement and get back rules that cover every path - insert, update, delete, reassignment - not just the one you designed.  For more information, [click here](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}.
+
 &nbsp;
 
 ### Unified tools and projects, for IT and Business Users {data-toc-label="Unified IT / BU tools & projects"}
@@ -124,7 +108,7 @@ Developers work in the IDE, Business Users in the simplified VSCode Agents Windo
 
 &nbsp;
 
-#### Developers: requirements and a script, in the IDE {data-toc-label="Developers: scripted builds"}
+#### Developers: your IDE, debugger and git {data-toc-label="Developers: your own IDE"}
 
 ![Developers: requirements, rules, debugger and logic log, in the IDE](images/exec_reqmts/dev-ide-debug.png){: style="width:260px"; align=right }
 
@@ -158,7 +142,7 @@ Rules apply to any transactional system, so the question is which **business pro
 
 ![The created, logic-enabled system](images/exec_reqmts/rfi_with_int_bd.png){: style="width:260px"; align=right }
 
-Requirements come from a business idea, a backlog item, or an AI interview with the user.  In **10-20 minutes**, business users have **working software**, with test data and screens.  It is logic-enabled: they can **enter real transactions**, see the business logic execute, and **collaborate on iterations** - real logic, not wireframes.  It is not a throw-away: it is an **enterprise architecture you iterate** into the production system.
+Requirements come from a business idea, a backlog item, or an AI interview with the user.  In **10-20 minutes**, business users have **working software**, with test data and screens.  It is logic-enabled: they can **enter real transactions**, see the business logic execute, and **collaborate on iterations** - real logic, not wireframes.  It is not a throw-away: it is an **enterprise architecture you iterate** into the production system.  For example, [Budget Allocation](Sample_Allo_Dept_GL_readme.md){:target="_blank" rel="noopener"}: complex logic, delivered in 2 days, after a 2-year effort had failed.
 
 <br clear="all">
 
@@ -216,25 +200,45 @@ Also generated from the rules: **logic flow diagrams**, a **health check** (rule
 
 &nbsp;
 
-### Known enterprise architecture
+### Known enterprise architecture - rule-governed {#known-enterprise-architecture data-toc-label="Known enterprise architecture"}
+
+<div style="float: right; width: 400px; margin: 0 0 1em 1.5em;" markdown>
+
+```mermaid
+flowchart TB
+    UI["Apps and UIs<br/>(JSON:API)"] --> RULES
+    MCP["AI agents<br/>(MCP)"] --> RULES
+    KIN["Messages in<br/>(Kafka)"] --> RULES
+    subgraph SVC ["Your service"]
+        RULES[["Governing rules<br/>logic and security"]]
+    end
+    RULES <--> DB[("Your database")]
+    RULES --> KOUT["Messages out<br/>(Kafka)"]
+    RULES --> XOUT["APIs out<br/>(AI, external)"]
+```
+
+</div>
+
+Every way in reaches the database through the same rules - at commit, on every write, with no bypass - and the ways out are declared by them.
 
 **Less code to own:** AI makes code cheap to write, but not to review, test, or maintain.  Every line it writes is yours to own.
 
 Here, most of it is never written.  Logic is rules, [40x more concise](#business-logic-rules-not-code) than the code.  APIs, the admin app, and security are **engine behavior, configured by declarations** - not generated code in your project.
-
-What remains is true customization.  And patterns that recur across systems become [new rule types](Logic-Type-New.md){:target="_blank" rel="noopener"}, one line each.
 
 Other CE elements automate systems with **rule-enabled access:**
 
 * **[Enterprise-class APIs](API.md){:target="_blank" rel="noopener"}:** pagination, [optimistic locking](API-Opt-Lock.md){:target="_blank" rel="noopener"}, filtering, sorting etc.  APIs are **automatically [MCP enabled](Integration-MCP.md){:target="_blank" rel="noopener"}**, so agents can invoke them with full deterministic logic enforcement.
 * **[Message handling](Integration-EAI.md){:target="_blank" rel="noopener"}:** subscribe and publish
 
-**Customizable *and* extensible:** teams *customize* a system by adding code to its project (events, endpoints, security).  Your architecture team can also *extend* the automation itself, for every system: new rule types, your organization's project template, your own training files for the AI, extra build steps.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
+**Customizable:** common patterns are rules too - states changed by actions, and form validation, are declared as rows and one-liners, not procedures ([states](Sample-Basic-States.md){:target="_blank" rel="noopener"}, [form validation](Sample-Form-Validation.md){:target="_blank" rel="noopener"}).  What remains is true customization, added to the project: endpoints, security, and - when a rule can't express it - [Python events](Logic-Type-Events.md){:target="_blank" rel="noopener"}.  Events run in the same transaction, integrated with the rules, and can't silently reopen the bypass: the engine [refuses to start](Logic-Type-Events.md#events-must-not-mutate-row){:target="_blank" rel="noopener"} if an event mutates a row without an explicit override.
 
-**Proof points:** 
+**Extensible:** your architecture team can also extend the automation itself, for every system.  An event that recurs across systems becomes a [new rule type](Logic-Type-New.md){:target="_blank" rel="noopener"}, declared like the built-in rules (Allocation is built this way).  Add your organization's project template, your own training files for the AI, and extra build steps.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, or ask your AI Assistant *"how do I customize or extend this?"*.
+
+**Proof point:** 
 
 * [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} - the integration patterns above (B2B API, Kafka subscribe and publish, security), from requirements, tested and traced
-* [Budget Allocation](Sample_Allo_Dept_GL_readme.md){:target="_blank" rel="noopener"} - complex logic, delivered in 2 days, vs. 2 year failed effort
+
+<div style="clear:both"></div>
 
 &nbsp;
 
@@ -246,13 +250,14 @@ The rules engine ([LogicBank](https://github.com/valhuber/LogicBank){:target="_b
 * **Checked and ordered at startup:** the engine reads the rules and computes their dependency order once.  A circular dependency, or a rule that names a missing column, stops the server before it serves a request.
 * **Cost per change, not per table:** the engine fires only the rules a change affects, and [adjusts aggregates by the change](Logic-Operation.md){:target="_blank" rel="noopener"} instead of recomputing them, so a request costs the same as the tables grow.  It is [not RETE](FAQ-RETE.md){:target="_blank" rel="noopener"}: it is purpose-built for transactions.
 * **Scales like any stateless service:** the state is in your database, so you run as many instances as you need, each with the same rules.
-* **Deploys as a standard container.**
 
 &nbsp;
 
 ### Stack and interoperability
 
-Stack: Python, Flask, SQLAlchemy, Docker. Works with MySQL, Postgres, SQL Server, Oracle, SQLite. Nothing proprietary, nothing to unlearn.[^1]
+Stack: Python, Flask, SQLAlchemy. Works with MySQL, Postgres, SQL Server, Oracle, SQLite. Nothing proprietary, nothing to unlearn.[^1]
+
+**Containerized and scalable:** each system [deploys as a standard container](DevOps-Quick-Start-Dev-to-Prod.md){:target="_blank" rel="noopener"} (Kubernetes, Cloud Run, App Service, ECS).  It is stateless, so it scales out as a cluster: run as many instances as the load needs, each with the same rules (see [How it runs](#how-it-runs)).
 
 **Interoperates with your other services** (Java, .NET, or mainframe COBOL behind an API or a message queue): a GenAI-Logic system is a service of its own; other services use it through its APIs and messages, like any microservice. It is Python because that is where the AI tooling is, and models write it well. What you review are the rules, not Python: only events, the customization code, are written in Python.
 
@@ -273,6 +278,10 @@ For the developer's view, see the [Developers Brief](Tech-Developers.md){:target
     These concerns are broad (ethics, privacy, security, delivery); readable, reviewable logic is the part this page addresses.
 
 [^40x]: **40X is not a one-off.**  Measured across several dozen production systems built with Versata, the predecessor rules engine (1995-2010), rules automated 94-99% of the logic, typically ~97%: about 1 hand-written line for every 33 that rules replaced.  See [The automation ratio, measured across dozens of systems](Tech-Proven.md#the-automation-ratio-measured-across-dozens-of-systems){:target="_blank" rel="noopener"}.
+
+[^models]: **Better models don't remove the need:** even if AI becomes good enough that the prompt is the system of record, and code is compiler output nobody reads, governance still needs something you can read and check.  Rules are that artifact, whichever model wrote them.
+
+[^proven]: **Proven:** the same technology ran in production for decades at Wang PACE and [Versata](FAQ-Versata.md){:target="_blank" rel="noopener"}.  See [Proven technology](Tech-Proven.md){:target="_blank" rel="noopener"}.
 
 [^1]: **Boundaries** - where the guarantees stop, and where the approach does not fit:
 
