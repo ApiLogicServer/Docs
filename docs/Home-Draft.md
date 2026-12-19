@@ -68,7 +68,7 @@ This page is public: no customer names, no private notes in these comments.
 
 **The missing infrastructure layer for enterprise AI:** we teach AI to turn your requirements into **rules, not code** - rules you can read, trust and maintain.
 
-**AI writes the rules. The engine enforces them.**  At runtime the rules engine - not AI - decides, on every commit, the same way every time.
+**AI writes the rules. The engine enforces them.**  AI works at design time, with a person reviewing what it wrote; at runtime, the rules engine - not AI - decides, the same way every time.
 
 **[See how it works](#see-how-it-works)** &nbsp;·&nbsp; [Run it live - no install](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"} &nbsp;·&nbsp; [Install and start](Install-Express.md){:target="_blank" rel="noopener"}
 
@@ -182,6 +182,21 @@ Then a **Requirements Traceability Report**: each requirement beside its rules a
 
 <!-- Detail slides ($8a Gov Rpts): RTR executive summary, ad-libs (AI judgment calls), logic diagrams, ontology/lineage,
      health check. -->
+
+<br clear="all">
+
+---
+
+## Modernization: recover the logic, don't port the code
+
+![Legacy to requirements to modernized system](images/articles/Modernization/modernization_overview.svg){: style="width:400px"; align=right }
+
+Your legacy systems hold decades of business logic, buried in code no one wants to touch.  A platform port, or an AI rewrite, leaves it **still buried, in a new stack**.
+
+Instead, AI **recovers the requirements** from the legacy code, and they are rebuilt as **rules you can read, trust and maintain** - with a person reviewing every judgment call the AI made.  Proven on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
+
+<!-- Detail slides: one process at a time (extract -> requirements package -> build); legacy code read blind to its tests;
+     the modernization report (declarative share); cutover alongside the legacy system.  See Modernization-Overview.md. -->
 
 <br clear="all">
 
