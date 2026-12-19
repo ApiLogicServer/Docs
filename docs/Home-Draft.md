@@ -150,7 +150,12 @@ And no one has to train or police developers to write rules: AI turns requiremen
 * **Vibe UIs:** for customer-facing screens, use the tools you like, on a governed API.
 * **Ready to run:** security, and a standard, scalable container.
 
-**Business users and IT, on the same tools and the same project.**  Business users describe what they know, and **the AI interviews them for the rest**; developers carry on in their own IDE.  The hand-off is not a rewrite.
+**From a business idea to production, without a rewrite** - business users and IT, on the same tools and the same project:
+
+1. A business user describes a new idea in the Agents Window - what they know.  **The AI interviews them for the rest.**
+2. In about 30 minutes: **working software**.  They try it, and iterate.
+3. IT takes over **the same project**, in their own IDE - the rules, tests and traceability report already there - and adds integration, security and hardening.
+4. To production, governed from the first commit.
 
 <!-- Detail slides - must show:
      * The AI interview (RFI), step by step: the business user's prompt, the AI's question, the answer, then working software
@@ -246,8 +251,14 @@ The core is proven: decades in production, before AI.  **AI made it easy to adop
 
 ## Next step
 
+![The whole cycle: requirements from any source become rules you can read and trust, proven by tests and the traceability report, then iterated](images/exec_reqmts/exec-reqmts-verify.png){: style="width:400px"; align=right }
+
 * **Pilot one process, on your own database, in days:** [talk to us](#) <!-- TODO: contact link (form or email) -->.
 * **See it in 10 minutes:** [run it live, no install](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"}, or [install and start](Install-Express.md){:target="_blank" rel="noopener"}.
 * **Architects:** [the Architecture Brief](Tech-Architects.md){:target="_blank" rel="noopener"}.  **Developers:** [the Developers Brief](Tech-Developers.md){:target="_blank" rel="noopener"}.
+
+*The whole cycle (at right): read, trust, prove - and maintain, by changing requirements, not code.*
+
+<br clear="all">
 
 [GitHub](https://github.com/ApiLogicServer#readme){:target="_blank" rel="noopener"} · [Documentation](index.md){:target="_blank" rel="noopener"} · [Discord](https://discord.gg/HcGxbBsgRF){:target="_blank" rel="noopener"}
