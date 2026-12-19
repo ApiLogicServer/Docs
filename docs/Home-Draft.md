@@ -64,7 +64,7 @@ This page is public: no customer names, no private notes in these comments.
 
 <div class="problem" markdown>AI can now build enterprise systems.  What's missing is governance: the generated code is hard to read, trust and maintain.</div>
 
-## Governance by Architecture.  Not Discipline.
+## Governance by Architecture.  Not Discipline. {data-toc-label="Gov by Architecture"}
 
 **The missing infrastructure layer for enterprise AI:** we teach AI to turn your requirements into **rules, not code** - rules you can read, trust and maintain.
 
@@ -82,7 +82,7 @@ This page is public: no customer names, no private notes in these comments.
 
 &nbsp;
 
-## Adoption is universal.  Success is rare.
+## Adoption is universal.  Success is rare. {data-toc-label="Adoption vs. success"}
 
 ![AI-generated code: logic bypassed, missed paths, dependency errors, intent](images/home-draft/1b.png){: style="width:400px"; align=right }
 
@@ -99,7 +99,7 @@ The gap isn't the models.  It's governance: generated code scatters each require
 
 ---
 
-## Requirements are too little.  Code is too much.  Rules are just right.
+## Requirements are too little.  Code is too much.  Rules are just right. {data-toc-label="Rules: just right"}
 
 ![Declarative rules versus procedural code - same requirements, two outputs](images/articles/XGR/why-rules.png){: style="width:560px"; align=right }
 
@@ -119,7 +119,7 @@ Rules remove the review bottleneck at its source: **40x less to review, test and
 
 ---
 
-## You can't govern paths.  You can only govern commits.
+## You can't govern paths.  You can only govern commits. {data-toc-label="Govern commits: no bypass"}
 
 ![Logic architecture: design time and runtime](images/home-draft/logicarch.png){: style="width:400px"; align=right }
 
@@ -136,7 +136,7 @@ And no one has to train or police developers to write rules: AI turns requiremen
 
 ---
 
-## Executable Requirements: requirements in, governed system out {#see-how-it-works}
+## Executable Requirements: requirements in, governed system out {#see-how-it-works data-toc-label="Executable Requirements"}
 
 ![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png){: style="width:560px"; align=right }
 
@@ -168,7 +168,7 @@ And no one has to train or police developers to write rules: AI turns requiremen
 
 ---
 
-## Proof, not promises: generated governance reports
+## Proof, not promises: generated governance reports {data-toc-label="Proof: gov reports"}
 
 ![The Requirements Traceability Report](images/exec_reqmts/rtr-exec-summary.png){: style="width:560px"; align=right }
 
@@ -187,7 +187,7 @@ Then a **Requirements Traceability Report**: each requirement beside its rules a
 
 ---
 
-## Modernization: recover the logic, don't port the code
+## Modernization: recover the logic, don't port the code {data-toc-label="Modernization"}
 
 ![Legacy to requirements to modernized system](images/articles/Modernization/modernization_overview.svg){: style="width:400px"; align=right }
 
@@ -236,7 +236,6 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 
 **Transaction logic** - what must be true on every commit - on your existing database, beside the workflow and decision services you already have.
 
-* **Will AI make decisions at runtime?**  No.  AI interprets requirements once, at design time, into rules people review and tests prove.  At runtime the engine decides.  Opt in to AI for a judgment call, and AI proposes; the rules decide.
 * **Isn't this low code?**  No: standard Python and rules, in your IDE and git, with business users and IT on the same project.
 * **Will my developers have to learn rules?**  No: AI writes them from requirements in any form.  People only need to read them, like a spreadsheet.
 * **Isn't this just code generation?**  No: the rules stay the source.  Change the requirement, and the system follows - no generated code to own.
@@ -253,11 +252,15 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 
 ---
 
-## Why it lasts
+## Why it's a safe bet {data-toc-label="A safe bet"}
 
-Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  That size is in the problem, not the model.
+**Safe to use now.**  AI at runtime makes live decisions no one can predict.  Here AI works at **design time**, and what it produces - rules you can read, the guesses it made, tests that prove them - **a person reviews before anything runs**.  At runtime the engine decides, deterministically, with no bypass (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
 
-The core is proven: decades in production, before AI.  **AI made it easy to adopt.**  Open source, standard Python, standard containers.
+**Safe as AI improves.**  Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  That size is in the problem, not the model.
+
+**Built on standards.**  Standard Python, in your IDE and git; standard containers; standard APIs and messaging (JSON:API, MCP, Kafka), on your existing database - so it fits the enterprise stack you already run.  Open source: **no lock-in**.
+
+**Proven.**  Decades in production, before AI; **AI made it easy to adopt.**
 
 <!-- Detail: the changes (order added, deleted, shipped, moved to another customer, amount changed), each adjusting rather
      than re-adding; even if the prompt becomes the system of record, governance needs something you can read: rules. -->
