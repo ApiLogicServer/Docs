@@ -105,7 +105,9 @@ The gap isn't the models.  It's governance: generated code scatters each require
 
 **Think of a spreadsheet:** a total cell says what it is, and when any input changes, the total follows - nobody writes code to update it.  Rules are **declarative** the same way: they say *what* must be true, not *how*, and the engine keeps it true on every change.
 
-Same AI, same five requirements (at right): as code, it missed two paths, and the tests passed.  **The rules had neither bug.**  That removes the review bottleneck at its source: **40x less to review, test and maintain**, and nothing to check path by path.
+Same AI, same five requirements (at right): as code, it missed two paths - missed by the tests, too.  **The rules had neither bug.**  Asked why, the AI diagnosed itself: *"Business logic is not a coding problem.  It's a dependency graph problem."*
+
+Rules remove the review bottleneck at its source: **40x less to review, test and maintain**, and nothing to check path by path.
 
 <!-- Detail slides ($2 Distill Rules): the bug itself (moving an order to another customer left the old balance wrong);
      where rules live (logic/logic_discovery/, plain Python, in git); too little / just right / too much (Summary deck 29-31);
@@ -117,13 +119,36 @@ Same AI, same five requirements (at right): as code, it missed two paths, and th
 
 ---
 
-## See how it works {#see-how-it-works}
+## You can't govern paths.  You can only govern commits.
+
+![Logic architecture: design time and runtime](images/home-draft/logicarch.png){: style="width:400px"; align=right }
+
+Governance here isn't a review board or a sign-off form: it's **built into the system**, and it runs on every change.  Every change - from an app, an API, an AI agent, a message, even your own custom code - ends in a commit.  The rules run there: **no bypass**.  This is the **missing infrastructure**: the same way a database enforces its schema, the rules enforce your business logic.
+
+And no one has to train or police developers to write rules: AI turns requirements into rules **project after project**.  Governance at scale.
+
+<!-- Detail slides (3 Logic Arch): design funnel (any source and format -> context engineering -> rules) and runtime funnel
+     (all sources -> commit listener -> engine); deterministic ordering; no bird-dogging developers. -->
+
+<span class="slide-note">Slide note - deck: 3 Logic Arch (the two funnels).  [Open the deck](https://docs.google.com/presentation/d/1BKNllh3O4QmlZ5xlqkEBehAAHfil2dENqeZWwhWZ-4Y/present){:target="_blank" rel="noopener"}</span>
+
+<br clear="all">
+
+---
+
+## Executable Requirements: requirements in, governed system out {#see-how-it-works}
 
 ![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png){: style="width:560px"; align=right }
 
 **The input:** requirements, in whatever form you have them.  A short script, pasted into your AI assistant, builds the system from them in about 20 minutes - nothing written by hand.
 
-**The result is a complete, enterprise-class system:** an API, an MCP server for AI agents, messaging, security, an admin app and a standard container - every path governed by the same rules.
+**The output** is a complete, enterprise-class system - every path governed by the same rules:
+
+* **AI agents (MCP):** agents read and update your data, under the rules.
+* **Integration:** messaging (Kafka) and B2B APIs, for enterprise application integration.
+* **Admin app, instantly:** try every rule the moment the system is built, and show your stakeholders **working software**, not slides.
+* **Vibe UIs:** for customer-facing screens, use the tools you like, on a governed API.
+* **Ready to run:** security, and a standard, scalable container.
 
 **Business users and IT, on the same tools and the same project.**  Business users describe what they know, and **the AI interviews them for the rest**; developers carry on in their own IDE.  The hand-off is not a rewrite.
 
@@ -138,28 +163,15 @@ Same AI, same five requirements (at right): as code, it missed two paths, and th
 
 ---
 
-## You can't govern paths.  You can only govern commits.
-
-![Logic architecture: design time and runtime](images/home-draft/logicarch.png){: style="width:400px"; align=right }
-
-Every change - from an app, an API, an AI agent, a message - ends in a commit.  The rules run there, so **nothing bypasses them**: **infrastructure, like a database.**
-
-And no one has to train or police developers to write rules: AI turns requirements into rules **project after project**.  Governance at scale.
-
-<!-- Detail slides (3 Logic Arch): design funnel (any source and format -> context engineering -> rules) and runtime funnel
-     (all sources -> commit listener -> engine); deterministic ordering; no bird-dogging developers. -->
-
-<span class="slide-note">Slide note - deck: 3 Logic Arch (the two funnels).  [Open the deck](https://docs.google.com/presentation/d/1BKNllh3O4QmlZ5xlqkEBehAAHfil2dENqeZWwhWZ-4Y/present){:target="_blank" rel="noopener"}</span>
-
-<br clear="all">
-
----
-
-## Proof, not promises
+## Proof, not promises: generated governance reports
 
 ![The Requirements Traceability Report](images/exec_reqmts/rtr-exec-summary.png){: style="width:560px"; align=right }
 
-**The output:** tests generated from the rules, run, and a **Requirements Traceability Report** - each requirement beside its rules and the evidence they ran.  **A record you can hand an auditor.**
+Governance that is **visible, measurable and reportable** - generated from the running system, not managed by hand.
+
+**The proof: tests aimed where the bugs are.**  The rules map the dependencies, so the generated tests exercise exactly the changes that ripple - like an item quantity, all the way through to the customer's balance and credit check - which AI test generation on its own can often miss.
+
+Then a **Requirements Traceability Report**: each requirement beside its rules and the evidence they ran.  **A record you can hand an auditor.**
 
 **The guesses are visible:** the AI lists every judgment call it made, for a person to review.
 
@@ -176,6 +188,7 @@ And no one has to train or police developers to write rules: AI turns requiremen
 
 * **Customs compliance:** a months-long effort missed an **8-figure exposure**.  The governed version, built in a day, caught it.
 * **Complex allocation:** <!-- TODO: reconcile: deck says "4 devs / 2 yrs -> 1 day"; Architects Brief says "2 days, after a 2-year effort had failed" --> a 2-year effort, replaced in days.
+* **Performance:** 4-minute transactions became 2-second ones, with no code changes.
 * **Decades in production:** rules automated **~97%** of the logic in dozens of Versata systems.
 
 <!-- TODO: replace 7a slide 1 (a command table) with a results slide.
@@ -204,11 +217,12 @@ And no one has to train or police developers to write rules: AI turns requiremen
 **Transaction logic** - what must be true on every commit - on your existing database, beside the workflow and decision services you already have.
 
 * **Will AI make decisions at runtime?**  No.  AI interprets requirements once, at design time, into rules people review and tests prove.  At runtime the engine decides.  Opt in to AI for a judgment call, and AI proposes; the rules decide.
-* **Does it work with my vibe tools?**  Yes: vibe the UI against the system's API; the logic underneath stays governed.
 * **Isn't this low code?**  No: standard Python and rules, in your IDE and git, with business users and IT on the same project.
-* **Isn't this a rules engine?**  Not RETE: purpose-built for transactions.
+* **Will my developers have to learn rules?**  No: AI writes them from requirements in any form.  People only need to read them, like a spreadsheet.
 * **Isn't this just code generation?**  No: the rules stay the source.  Change the requirement, and the system follows - no generated code to own.
 * **What if a rule can't express it?**  Write a Python event: it runs in the same transaction, and the rules still govern what it changes.
+
+[More questions](#) <!-- TODO: link to the site's FAQ page (category, AI security, RETE, 4GL, Versata, LAC, strategic investment) -->
 
 <!-- Detail slides ($3 Architecture): transaction vs process vs decision logic (Summary deck slide 5); category FAQ (slide 25);
      RETE case: 4 minutes to 2 seconds, no code changes; events: the 4 phases, extensibility (new rule types); AI agents via MCP, every result audited; vibe decks (Cursor, Vision). -->

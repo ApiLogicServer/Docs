@@ -165,7 +165,7 @@ Reading the rules isn't enough, and AI output doesn't verify itself.  Before any
 
 That evidence is generated, **closing the loop** to show each requirement is tested, with verified rule execution:
 
-1. **[Tests are generated from the rules](Behave.md){:target="_blank" rel="noopener"}**[^2], one Feature per requirement, covering each change path every rule implies (for a sum: insert, update, delete, and moving a row to a different parent; for a constraint: accepted, at the boundary, and rejected).
+1. **[Tests are generated from the rules](Behave.md){:target="_blank" rel="noopener"}**[^2], one Feature per requirement, **aimed where the bugs are**.  The rules map the dependencies, so the tests follow each change through everything it affects - an item quantity, through the order total, to the customer's balance and credit check.  The context engineering adds the cases no rule names, such as moving a row to a different parent, and covers each change path (for a sum: insert, update, delete; for a constraint: accepted, at the boundary, and rejected).  AI test generation from the code alone can often miss both.
 2. **The tests run**, and the rules engine logs every rule that fires.
 3. **The [Requirements Traceability Report (RTR)](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/manager/samples/basic_demo_eai/docs/requirements/Requirements%20Traceability%20Report.md){:target="_blank" rel="noopener"}** (from the EAI sample) is built from that run: for each requirement, the rules that implement it, the tests that exercise it, and the logs of those rules firing - side by side with the requirement text, so a reviewer can confirm each rule says what its requirement means.
 
