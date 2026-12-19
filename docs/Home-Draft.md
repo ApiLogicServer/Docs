@@ -5,12 +5,10 @@ Description: Draft of the genai-logic.com home page, to evolve the structure her
 
 <!--
 Draft of the genai-logic.com home page (Google Sites), mocked in mkdocs so the structure can evolve fast.
-Positioning, audience and evidence: marketing/why-GL/Positioning-Synthesis.md (private).
-Audience: IT execs (stated); acquirers' product-strategy teams (real); messengers (John Rymer, Rick Greenwald) who must
-be able to retell it.  Readers have never seen a declarative rule: show before claiming.
-Layout mimics the site: text left; on the right a Google Slides deck (slide 1 is what readers see; they can open it full
-size and click through).  Where no deck exists yet, a Docs image stands in (marked "stand-in").
-Never name the Fortune 50 customer or its people.
+Audience: IT executives.  Readers have never seen a declarative rule: show before claiming.
+Layout mimics the site: text left; on the right, slide 1 of a Google Slides deck (readers can open it full size and click
+through).  Each section's "Detail slides" comment lists what the click-through slides must cover.
+This page is public: no customer names, no private notes in these comments.
 -->
 
 <style>
@@ -70,7 +68,7 @@ Never name the Fortune 50 customer or its people.
 
 **The missing infrastructure layer for enterprise AI:** we teach AI to turn your requirements into **rules, not code** - rules you can read, trust and maintain.
 
-**AI writes the rules. The engine enforces them.**  AI works at design time, and people review what it wrote.  At runtime the rules engine - not AI - decides, on every commit, the same way every time.
+**AI writes the rules. The engine enforces them.**  At runtime the rules engine - not AI - decides, on every commit, the same way every time.
 
 **[See how it works](#see-how-it-works)** &nbsp;·&nbsp; [Run it live - no install](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"} &nbsp;·&nbsp; [Install and start](Install-Express.md){:target="_blank" rel="noopener"}
 
@@ -88,11 +86,12 @@ Never name the Fortune 50 customer or its people.
 
 ![AI-generated code: logic bypassed, missed paths, dependency errors, intent](images/home-draft/1b.png){: style="width:400px"; align=right }
 
-**95%** of GenAI pilots deliver no measurable P&L impact (MIT NANDA, 2025).  **Half** are abandoned after proof of concept (Gartner).
+**95%** of GenAI pilots deliver no measurable P&L impact (MIT NANDA, 2025).  Developers got faster; delivery didn't.  **Review is the new bottleneck** (PR review time up 91% - [Faros, 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025){:target="_blank" rel="noopener"}).
 
-Your developers got faster.  Delivery didn't.  The time moved to review, testing and rework: **review is the new bottleneck** (PR review time up 91% in teams with high AI adoption - [Faros, 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025){:target="_blank" rel="noopener"}).
+The gap isn't the models.  It's governance: generated code scatters each requirement across every path that can change the data, so to read it you have to mentally run it - and nothing shows the paths it missed, or the guesses the AI made.
 
-The gap isn't the models - they are remarkable.  It's governance: before anyone can deploy what AI built, they need to read the business logic, trust that it runs on every path, and prove it does what was asked.  But generated code scatters each requirement across every path that can change the data: to read it, you have to mentally run it - and nothing in it shows the paths it missed, or the guesses the AI made.
+<!-- Detail slides ($1b): Gartner "half abandoned after PoC"; DORA 2025 (throughput up, delivery instability up); the 5 causes
+     of stalled pilots and which two we address (Summary deck slide 4); read / trust / prove before deploy. -->
 
 <span class="slide-note">Slide note - deck: $1b AI Creates Demo-ware.  Candidate slide 1: the statistics (Summary deck, slide 3).  [Open the deck](https://docs.google.com/presentation/d/1ZMDSMQl_w1x62GTGmQIpI2Yk2cll7IdbzK4DBZKowOM/present){:target="_blank" rel="noopener"}</span>
 
@@ -104,13 +103,13 @@ The gap isn't the models - they are remarkable.  It's governance: before anyone 
 
 ![Declarative rules versus procedural code - same requirements, two outputs](images/articles/XGR/why-rules.png){: style="width:560px"; align=right }
 
-Here they are in a real project, in the IDE: five requirements, and the five rules AI wrote for them, in one file (`logic/logic_discovery/place_order/check_credit.py`), and the procedural version of the same requirements (at right).
+**Think of a spreadsheet:** a total cell says what it is, and when any input changes, the total follows - nobody writes code to update it.  Rules are **declarative** the same way: they say *what* must be true, not *how*, and the engine keeps it true on every change.
 
-**Think of a spreadsheet.**  A total cell says what it is - the sum of the cells above - and whenever any of them changes, the total follows.  Nobody writes code to update it.  Rules work the same way.  They are **declarative**: they say *what* must be true, not *how* to make it so, and the engine keeps it true on every change, in the right order.
+Same AI, same five requirements (at right): as code, it missed two paths, and the tests passed.  **The rules had neither bug.**  That removes the review bottleneck at its source: **40x less to review, test and maintain**, and nothing to check path by path.
 
-We gave the same AI the same five requirements.  As code, it missed two paths - moving an order to another customer left the old balance wrong - and the tests passed.  **The rules had neither bug**: like the spreadsheet, the engine works out every path.
-
-**That removes the review bottleneck at its source.**  There is **40x less to review, test and maintain**, and the engine carries every change through to everything that depends on it, so reviewers check *what* the logic says, not whether each path got it right.
+<!-- Detail slides ($2 Distill Rules): the bug itself (moving an order to another customer left the old balance wrong);
+     where rules live (logic/logic_discovery/, plain Python, in git); too little / just right / too much (Summary deck 29-31);
+     dependency handling: change one quantity and amount, order total, balance follow, in order. -->
 
 <span class="slide-note">More: [Distill Rules (slides)](https://docs.google.com/presentation/d/1aavZrj2tG9PaJ9GAACWBBQi2AFwJ252LZ8Tk-oduxdE/present){:target="_blank" rel="noopener"}</span>
 
@@ -122,17 +121,18 @@ We gave the same AI the same five requirements.  As code, it missed two paths - 
 
 ![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png){: style="width:560px"; align=right }
 
-**The input:** requirements in a Markdown file, in whatever form you have them (here, the [EAI sample](Sample-Basic-EAI.md)'s scenarios).  A short script, pasted into your AI assistant, builds the whole system from them - project, security, rules, tests and the traceability report - in about 20 minutes, nothing written by hand.
+**The input:** requirements, in whatever form you have them.  A short script, pasted into your AI assistant, builds the system from them in about 20 minutes - nothing written by hand.
 
-**The result is a complete, enterprise-class system**, not just logic: an API for your apps, an MCP server for AI agents, messaging (Kafka), security, an admin app, and a standard container to deploy - every path governed by the same rules.
+**The result is a complete, enterprise-class system:** an API, an MCP server for AI agents, messaging, security, an admin app and a standard container - every path governed by the same rules.
 
-![Developers: requirement and its rules, in the IDE debugger](images/exec_reqmts/dev-ide-debug.png){: style="width:400px"; align=right }
+**Business users and IT, on the same tools and the same project.**  Business users describe what they know, and **the AI interviews them for the rest**; developers carry on in their own IDE.  The hand-off is not a rewrite.
 
-**Developers** work in their own IDE: the rules are plain Python, with breakpoints, logging and git.
-
-![Business users: prompt, interview question, response](images/exec_reqmts/rfi_with_int_bd_rfi.png){: style="width:400px"; align=right }
-
-**Business users** work in the same project, in a simpler window: they describe what they know, and **the AI interviews them for the rest**.  The hand-off to developers is not a rewrite.
+<!-- Detail slides - must show:
+     * The AI interview (RFI), step by step: the business user's prompt, the AI's question, the answer, then working software
+       (images/exec_reqmts/rfi_with_int_bd_rfi.png, rfi_with_int_bd.png).  A key differentiator: keep it prominent.
+     * Same tools, same project: the Agents Window (business users) and the IDE (developers) on the same files; the hand-off
+       is not a rewrite.  Developers: plain Python, breakpoints, logging, git (images/exec_reqmts/dev-ide-debug.png).
+     * The EAI sample (Sample-Basic-EAI.md) step by step; the complete system: JSON:API, MCP, Kafka, Admin App, container. -->
 
 <br clear="all">
 
@@ -142,9 +142,12 @@ We gave the same AI the same five requirements.  As code, it missed two paths - 
 
 ![Logic architecture: design time and runtime](images/home-draft/logicarch.png){: style="width:400px"; align=right }
 
-Every change - from an app, an API, an AI agent, a message - ends in a commit.  The rules run there, automatically, so **nothing bypasses them**.  Not a framework, not generated code: **infrastructure, like a database.**
+Every change - from an app, an API, an AI agent, a message - ends in a commit.  The rules run there, so **nothing bypasses them**: **infrastructure, like a database.**
 
-And you don't have to train or police developers to get rules: AI, directed by our context engineering, turns requirements into rules **project after project**.  Governance at scale.
+And no one has to train or police developers to write rules: AI turns requirements into rules **project after project**.  Governance at scale.
+
+<!-- Detail slides (3 Logic Arch): design funnel (any source and format -> context engineering -> rules) and runtime funnel
+     (all sources -> commit listener -> engine); deterministic ordering; no bird-dogging developers. -->
 
 <span class="slide-note">Slide note - deck: 3 Logic Arch (the two funnels).  [Open the deck](https://docs.google.com/presentation/d/1BKNllh3O4QmlZ5xlqkEBehAAHfil2dENqeZWwhWZ-4Y/present){:target="_blank" rel="noopener"}</span>
 
@@ -156,7 +159,12 @@ And you don't have to train or police developers to get rules: AI, directed by o
 
 ![The Requirements Traceability Report](images/exec_reqmts/rtr-exec-summary.png){: style="width:560px"; align=right }
 
-**The output:** tests are generated from the rules and run.  The **Requirements Traceability Report** shows each requirement beside the rules that implement it and the evidence they ran - **a record you can hand an auditor**.  The AI also lists every judgment call it made, for a person to review: **the guesses are visible**.
+**The output:** tests generated from the rules, run, and a **Requirements Traceability Report** - each requirement beside its rules and the evidence they ran.  **A record you can hand an auditor.**
+
+**The guesses are visible:** the AI lists every judgment call it made, for a person to review.
+
+<!-- Detail slides ($8a Gov Rpts): RTR executive summary, ad-libs (AI judgment calls), logic diagrams, ontology/lineage,
+     health check. -->
 
 <br clear="all">
 
@@ -167,9 +175,12 @@ And you don't have to train or police developers to get rules: AI, directed by o
 ![Strategic use cases](images/home-draft/7a.png){: style="width:400px"; align=right }
 
 * **Customs compliance:** a months-long effort missed an **8-figure exposure**.  The governed version, built in a day, caught it.
-* **Regulation in, system out:** a customs regulation, cited as written, became a running governed system.
 * **Complex allocation:** <!-- TODO: reconcile: deck says "4 devs / 2 yrs -> 1 day"; Architects Brief says "2 days, after a 2-year effort had failed" --> a 2-year effort, replaced in days.
-* **Decades in production:** in dozens of Versata systems, rules automated **~97%** of the logic.
+* **Decades in production:** rules automated **~97%** of the logic in dozens of Versata systems.
+
+<!-- TODO: replace 7a slide 1 (a command table) with a results slide.
+     Detail slides ($7a): regulation in, system out (customs surtax, cited as written); modernization (requirements recovered
+     from legacy code, ERPNext / Openbravo); 8-figure exposure = cost of ~100 staff. -->
 
 **Partners**
 
@@ -190,13 +201,17 @@ And you don't have to train or police developers to get rules: AI, directed by o
 
 ![Order system: all sources, all paths, at commit](images/home-draft/3arch.png){: style="width:400px"; align=right }
 
-**Transaction logic** - what must be true on every commit - beside the process logic (workflow) and decision services you already have.  It calls them; it doesn't replace them.  On your existing database, with your messaging and security.
+**Transaction logic** - what must be true on every commit - on your existing database, beside the workflow and decision services you already have.
 
-* **Isn't this low code?**  Low code splits business users from IT, in a proprietary tool.  Here both work in the same artifacts - standard Python and rules - under the same governance.
-* **Does it work with my vibe tools?**  Yes.  Vibe the UI in Cursor, or the tool you already use, against the system's API.  However the UI is built, the logic underneath stays governed.
-* **Isn't this a rules engine?**  Not RETE: purpose-built for transactions - a case went from 4 minutes to 2 seconds, with no code changes.
-* **Will AI make decisions at runtime?**  No.  AI interprets your requirements once, at design time, into rules that people review and tests prove.  At runtime the engine runs those rules, the same way every time.  Opt in to AI for a judgment call, and AI proposes; the rules decide.
-* **What about AI agents?**  AI proposes; the rules decide, and every result is audited.
+* **Will AI make decisions at runtime?**  No.  AI interprets requirements once, at design time, into rules people review and tests prove.  At runtime the engine decides.  Opt in to AI for a judgment call, and AI proposes; the rules decide.
+* **Does it work with my vibe tools?**  Yes: vibe the UI against the system's API; the logic underneath stays governed.
+* **Isn't this low code?**  No: standard Python and rules, in your IDE and git, with business users and IT on the same project.
+* **Isn't this a rules engine?**  Not RETE: purpose-built for transactions.
+* **Isn't this just code generation?**  No: the rules stay the source.  Change the requirement, and the system follows - no generated code to own.
+* **What if a rule can't express it?**  Write a Python event: it runs in the same transaction, and the rules still govern what it changes.
+
+<!-- Detail slides ($3 Architecture): transaction vs process vs decision logic (Summary deck slide 5); category FAQ (slide 25);
+     RETE case: 4 minutes to 2 seconds, no code changes; events: the 4 phases, extensibility (new rule types); AI agents via MCP, every result audited; vibe decks (Cursor, Vision). -->
 
 <span class="slide-note">Slide note - deck: $3 Architecture  [Open the deck](https://docs.google.com/presentation/d/1LitfXMTwmnIAeZMeHDpeJ8gwMiU7ytjquSTEf7yaDA8/present){:target="_blank" rel="noopener"}</span>
 
@@ -206,11 +221,12 @@ And you don't have to train or police developers to get rules: AI, directed by o
 
 ## Why it lasts
 
-Better models will write fewer bugs, but **not shorter code**.  *Balance is the sum of unshipped orders* is one rule.  As code, it must be handled on every change that can affect it - an order added, deleted, shipped, or moved to another customer, an amount changed - each adjusting the balance rather than re-adding it, so it stays fast.  That size is in the problem, not the model.
-
-So better models don't remove the need.  Even if the prompt becomes the system of record, governance needs something you can read and check - **rules are that artifact, whichever model wrote them.**
+Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  That size is in the problem, not the model.
 
 The core is proven: decades in production, before AI.  **AI made it easy to adopt.**  Open source, standard Python, standard containers.
+
+<!-- Detail: the changes (order added, deleted, shipped, moved to another customer, amount changed), each adjusting rather
+     than re-adding; even if the prompt becomes the system of record, governance needs something you can read: rules. -->
 
 ---
 
@@ -218,8 +234,6 @@ The core is proven: decades in production, before AI.  **AI made it easy to adop
 
 * **Pilot one process, on your own database, in days:** [talk to us](#) <!-- TODO: contact link (form or email) -->.
 * **See it in 10 minutes:** [run it live, no install](https://github.com/codespaces/new/ApiLogicServer/codespaces_mgr){:target="_blank" rel="noopener"}, or [install and start](Install-Express.md){:target="_blank" rel="noopener"}.
-* **Architects:** [the Architecture Brief](Tech-Architects.md){:target="_blank" rel="noopener"}.
-* **Developers:** [the Developers Brief](Tech-Developers.md){:target="_blank" rel="noopener"}.
-* **Business users:** [describe a system, and let AI interview you](Exec-Reqmts.md#requirements-from-interview){:target="_blank" rel="noopener"}.
+* **Architects:** [the Architecture Brief](Tech-Architects.md){:target="_blank" rel="noopener"}.  **Developers:** [the Developers Brief](Tech-Developers.md){:target="_blank" rel="noopener"}.
 
 [GitHub](https://github.com/ApiLogicServer#readme){:target="_blank" rel="noopener"} · [Documentation](index.md){:target="_blank" rel="noopener"} · [Discord](https://discord.gg/HcGxbBsgRF){:target="_blank" rel="noopener"}
