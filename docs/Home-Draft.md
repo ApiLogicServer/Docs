@@ -66,7 +66,7 @@ This page is public: no customer names, no private notes in these comments.
 
 ## Governance by Architecture.  Not Discipline. {data-toc-label="Gov by Architecture"}
 
-**The missing infrastructure layer for enterprise AI:** we teach AI to turn your requirements into **rules, not code** - rules you can read, trust and maintain.
+**The missing infrastructure layer for enterprise AI:** we teach AI to turn your requirements into **rules, not code** - spreadsheet-like rules you can read, trust and maintain.
 
 **AI writes the rules. The engine enforces them.**  AI works at design time, with a person reviewing what it wrote; at runtime, the rules engine - not AI - decides, the same way every time.
 
@@ -107,7 +107,7 @@ The gap isn't the models.  It's governance: generated code scatters each require
 
 Same AI, same five requirements (at right): as code, it missed two paths - missed by the tests, too.  **The rules had neither bug.**  Asked why, the AI diagnosed itself: *"Business logic is not a coding problem.  It's a dependency graph problem."*
 
-Rules remove the review bottleneck at its source: **40x less to review, test and maintain**, and nothing to check path by path.
+Rules remove the review bottleneck at its source: **40x less to review, test and maintain**.
 
 <!-- Detail slides ($2 Distill Rules): the bug itself (moving an order to another customer left the old balance wrong);
      where rules live (logic/logic_discovery/, plain Python, in git); too little / just right / too much (Summary deck 29-31);
@@ -123,11 +123,11 @@ Rules remove the review bottleneck at its source: **40x less to review, test and
 
 ![Logic architecture: design time and runtime](images/home-draft/logicarch.png){: style="width:400px"; align=right }
 
-Governance here isn't a review board or a sign-off form: it's **built into the system**, and it runs on every change.  Every change - from an app, an API, an AI agent, a message, even your own custom code - ends in a commit.  The rules run there: **no bypass**.  This is the **missing infrastructure**: the same way a database enforces its schema, the rules enforce your business logic.
+Governance here isn't a review board or a sign-off form: it's **built into the system**, and it runs on every change.  Every change - from an app, an API, an AI agent, a message, even your own custom code - ends in a commit.  The rules run there: **no bypass**.  This is the **missing infrastructure**: the same way a database enforces its schema, the rules enforce your business logic.  It is the **transaction-logic layer** - what must be true on every commit - beside the workflow and decision services you already run.
 
 And no one has to train or police developers to write rules: AI turns requirements into rules **project after project**.  Governance at scale.
 
-Your work is deciding *what* to build.  The governance - no bypass, rules at every commit - is automatic.  With AI on its own, it's yours to build and police.
+Your work is deciding *what* to build; the governance is automatic.  With AI on its own, it's yours to build and police.
 
 <!-- Detail slides (3 Logic Arch): design funnel (any source and format -> context engineering -> rules) and runtime funnel
      (all sources -> commit listener -> engine); deterministic ordering; no bird-dogging developers. -->
@@ -148,16 +148,10 @@ Your work is deciding *what* to build.  The governance - no bypass, rules at eve
 
 * **AI agents (MCP):** agents read and update your data, under the rules.
 * **Integration:** messaging (Kafka) and B2B APIs, for enterprise application integration.
-* **Admin app, instantly:** try every rule the moment the system is built, and show your stakeholders **working software**, not slides.
+* **Admin app, instantly:** try every rule the moment the system is built, and show your stakeholders working software, not slides.
 * **Vibe UIs:** for customer-facing screens, use the tools you like, on a governed API.
 * **Ready to run:** security, and a standard, scalable container.
 
-**From a business idea to production, without a rewrite** - business users and IT, on the same tools and the same project:
-
-1. A business user describes a new idea in the Agents Window - what they know.  **The AI interviews them for the rest.**
-2. In about 30 minutes: **working software**.  They try it, and iterate.
-3. IT takes over **the same project**, in their own IDE - the rules, tests and traceability report already there - and adds integration, security and hardening.
-4. To production, governed from the first commit.
 
 <!-- Detail slides - must show:
      * The AI interview (RFI), step by step: the business user's prompt, the AI's question, the answer, then working software
@@ -165,6 +159,21 @@ Your work is deciding *what* to build.  The governance - no bypass, rules at eve
      * Same tools, same project: the Agents Window (business users) and the IDE (developers) on the same files; the hand-off
        is not a rewrite.  Developers: plain Python, breakpoints, logging, git (images/exec_reqmts/dev-ide-debug.png).
      * The EAI sample (Sample-Basic-EAI.md) step by step; the complete system: JSON:API, MCP, Kafka, Admin App, container. -->
+
+<br clear="all">
+
+---
+
+## From a business idea to production, without a rewrite {data-toc-label="Idea to production"}
+
+![Business users: prompt, interview question, response](images/exec_reqmts/rfi_with_int_bd_rfi.png){: style="width:400px"; align=right }
+
+Business users and IT, on the same tools and the same project:
+
+1. A business user describes a new idea in the Agents Window - what they know.  **The AI interviews them for the rest.**
+2. In about 30 minutes: **working software**.  They try it, and iterate.
+3. IT takes over **the same project**, in their own IDE - the rules, tests and traceability report already there - and adds integration, security and hardening.
+4. To production, governed from the first commit.
 
 <br clear="all">
 
@@ -195,7 +204,7 @@ Then a **Requirements Traceability Report**: each requirement beside its rules a
 
 Your legacy systems hold decades of business logic, buried in code no one wants to touch.  A platform port, or an AI rewrite, leaves it **still buried, in a new stack**.
 
-Instead, AI **recovers the requirements** from the legacy code, and they are rebuilt as **rules you can read, trust and maintain** - with a person reviewing every judgment call the AI made.  Proven on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
+Instead, AI **recovers the requirements** from the legacy code, and they are rebuilt as **rules you can read** - the logic finally in plain sight.  Proven on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
 
 <!-- Detail slides: one process at a time (extract -> requirements package -> build); legacy code read blind to its tests;
      the modernization report (declarative share); cutover alongside the legacy system.  See Modernization-Overview.md. -->
@@ -232,28 +241,6 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 
 ---
 
-## Where it fits
-
-![Order system: all sources, all paths, at commit](images/home-draft/3arch.png){: style="width:400px"; align=right }
-
-**Transaction logic** - what must be true on every commit - on your existing database, beside the workflow and decision services you already have.
-
-* **Isn't this low code?**  No: standard Python and rules, in your IDE and git, with business users and IT on the same project.
-* **Will my developers have to learn rules?**  No: AI writes them from requirements in any form.  People only need to read them, like a spreadsheet.
-* **Isn't this just code generation?**  No: the rules stay the source.  Change the requirement, and the system follows - no generated code to own.
-* **What if a rule can't express it?**  Write a Python event: it runs in the same transaction, and the rules still govern what it changes.
-
-[More questions](#) <!-- TODO: link to the site's FAQ page (category, AI security, RETE, 4GL, Versata, LAC, strategic investment) -->
-
-<!-- Detail slides ($3 Architecture): transaction vs process vs decision logic (Summary deck slide 5); category FAQ (slide 25);
-     RETE case: 4 minutes to 2 seconds, no code changes; events: the 4 phases, extensibility (new rule types); AI agents via MCP, every result audited; vibe decks (Cursor, Vision). -->
-
-<span class="slide-note">Slide note - deck: $3 Architecture  [Open the deck](https://docs.google.com/presentation/d/1LitfXMTwmnIAeZMeHDpeJ8gwMiU7ytjquSTEf7yaDA8/present){:target="_blank" rel="noopener"}</span>
-
-<br clear="all">
-
----
-
 ## Why it's a safe bet {data-toc-label="A safe bet"}
 
 <div style="float: right; width: 300px; margin: 0 0 1em 1.5em;" markdown>
@@ -270,15 +257,40 @@ flowchart TB
 
 </div>
 
-**Safe to use now.**  AI at runtime makes live decisions no one can predict.  Here AI works at **design time**, and what it produces - rules you can read, the guesses it made, tests that prove them - **a person reviews before anything runs**: human in the loop - once, at design time, not on every transaction.  At runtime the engine decides, deterministically, with no bypass (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
+**Safe to use now.**  AI at runtime makes live decisions no one can predict.  Here AI works at **design time**, and its work is short enough to check: **a person reviews it before anything runs** - human in the loop once, not on every transaction.
+
+At runtime the engine decides, deterministically.  **No hallucinations at runtime:** the engine doesn't guess (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
 
 **Safe as AI improves.**  Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  With rules, those handlers are factored out of your system, into the engine.
 
-**Built on standards.**  Standard Python, in your IDE and git; standard containers; standard APIs and messaging (JSON:API, MCP, Kafka), on your existing database - so it fits the enterprise stack you already run.  Open source: **no lock-in**.
+**Fits what you have.**  On your existing database, with standard Python, containers, APIs and messaging.  Open source: **no lock-in**.
 
 **Proven.**  Decades in production, before AI; **AI made it easy to adopt.**
 
 <br clear="all">
+
+<details markdown>
+<summary><b>Common questions</b>: low code, learning rules, code generation, custom code</summary>
+
+* **Isn't this low code?**  It keeps what low code got right - a model you can read - without the proprietary platform: rules in standard Python, in your IDE and git.
+* **Will my developers have to learn rules?**  No: AI writes them.  People only need to read them, like a spreadsheet.
+* **Isn't this just code generation?**  No: the rules stay the source.  Change the requirement, and the system follows.
+* **What if a rule can't express it?**  Write a Python event: it runs in the same transaction, and the rules still govern what it changes.
+
+[More questions](#) <!-- TODO: link to the site's FAQ page (category, AI security, RETE, 4GL, Versata, LAC, strategic investment) -->
+
+</details>
+
+<!-- Detail slides ($3 Architecture, images/home-draft/3arch.png): transaction vs process vs decision logic (Summary deck slide 5);
+     category FAQ (slide 25); RETE case: 4 minutes to 2 seconds; events: the 4 phases, extensibility (new rule types);
+     AI agents via MCP, every result audited; vibe decks (Cursor, Vision). -->
+
+<!-- Detail slide (performance: brute force vs. adjustment): native AI's credit logic (samples/modernization/projects/
+     demo_eai_native/app/logic.py, the same code as demo_eai_legacy) re-adds totals with SQL SUM on every flush - an item
+     change re-reads all the customer's unshipped orders - and prunes nothing (a notes change still recomputes totals and
+     reruns the credit check).  Correct, but cost grows with the data.  The engine adjusts each sum by old/new values and
+     skips rules whose columns didn't change: the "4 minutes to 2 seconds" class of result.  Show the SUM queries beside
+     the one Rule.sum. -->
 
 <!-- Detail: the changes (order added, deleted, shipped, moved to another customer, amount changed), each adjusting rather
      than re-adding; even if the prompt becomes the system of record, governance needs something you can read: rules. -->
