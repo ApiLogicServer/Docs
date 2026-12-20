@@ -204,7 +204,10 @@ Then a **Requirements Traceability Report**: each requirement beside its rules a
 
 Your legacy systems hold decades of business logic, buried in code no one wants to touch.  A platform port, or an AI rewrite, leaves it **still buried, in a new stack**.
 
-Instead, AI **recovers the requirements** from the legacy code, and they are rebuilt as **rules you can read** - the logic finally in plain sight.  Proven on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
+Instead, AI **recovers the requirements** from the legacy code, and they are rebuilt as **rules you can read** - the logic finally in plain sight.  Proven on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write: credit policy spread across four modules, with no written requirements, came back as requirements traced to rules, **52 test scenarios passing**, and twelve judgment calls listed for review.
+
+<!-- TODO: replace the overview image with a real result (pending a field trial).  No size claim for ERPNext: its credit code is
+     well-factored, so LOC vs rules + function code is about even.  Re-run with newer rule types (Rule.state, Rule.required) may shift it. -->
 
 <!-- Detail slides: one process at a time (extract -> requirements package -> build); legacy code read blind to its tests;
      the modernization report (declarative share); cutover alongside the legacy system.  See Modernization-Overview.md. -->
@@ -226,7 +229,8 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
      Detail slides ($7a): regulation in, system out (customs surtax, cited as written); modernization (requirements recovered
      from legacy code, ERPNext / Openbravo); 8-figure exposure = cost of ~100 staff. -->
 
-**Partners**
+<details markdown>
+<summary><b>What partners say</b></summary>
 
 <!-- TODO: paste the four testimonials from the current site, word for word, with headshots. -->
 
@@ -235,6 +239,8 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 * **Thomas Peters**, Founder, Imagery Business Systems - *quote from current site*
 * **César Quinteiro Rendo**, CTO, Intergal - *quote from current site*
 
+</details>
+
 <span class="slide-note">Slide note - deck: $7a Case Studies  [Open the deck](https://docs.google.com/presentation/d/1WdTWS2U7X-0pSwuOms2qYrbEVJ9EwXPv1xhiibpwwbs/present){:target="_blank" rel="noopener"}</span>
 
 <br clear="all">
@@ -242,6 +248,9 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 ---
 
 ## Why it's a safe bet {data-toc-label="A safe bet"}
+
+<details markdown>
+<summary><b>Safe now:</b> AI works only at design time, and a person reviews it - at runtime, the engine decides.  No hallucinations.</summary>
 
 <div style="float: right; width: 300px; margin: 0 0 1em 1.5em;" markdown>
 
@@ -261,11 +270,20 @@ flowchart TB
 
 At runtime the engine decides, deterministically.  **No hallucinations at runtime:** the engine doesn't guess (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
 
+<br clear="all">
+
+</details>
+
+<details markdown>
+<summary><b>Built to last:</b> better AI won't make it obsolete · no lock-in · decades in production</summary>
+
 **Safe as AI improves.**  Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  With rules, those handlers are factored out of your system, into the engine.
 
 **Fits what you have.**  On your existing database, with standard Python, containers, APIs and messaging.  Open source: **no lock-in**.
 
 **Proven.**  Decades in production, before AI; **AI made it easy to adopt.**
+
+</details>
 
 <br clear="all">
 
