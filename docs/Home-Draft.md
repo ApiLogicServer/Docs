@@ -127,6 +127,8 @@ Governance here isn't a review board or a sign-off form: it's **built into the s
 
 And no one has to train or police developers to write rules: AI turns requirements into rules **project after project**.  Governance at scale.
 
+Your work is deciding *what* to build.  The governance - no bypass, rules at every commit - is automatic.  With AI on its own, it's yours to build and police.
+
 <!-- Detail slides (3 Logic Arch): design funnel (any source and format -> context engineering -> rules) and runtime funnel
      (all sources -> commit listener -> engine); deterministic ordering; no bird-dogging developers. -->
 
@@ -140,7 +142,7 @@ And no one has to train or police developers to write rules: AI turns requiremen
 
 ![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png){: style="width:560px"; align=right }
 
-**The input:** requirements, in whatever form you have them.  A short script, pasted into your AI assistant, builds the system from them in about 20 minutes - nothing written by hand.
+**The input:** whatever you have - a spec, a conversation, legacy code.  A short script, pasted into your AI assistant, builds the system from it in about 20 minutes - nothing written by hand.  AI writes down the requirements it implemented, for you to check; iterate until it fits.
 
 **The output** is a complete, enterprise-class system - every path governed by the same rules:
 
@@ -189,7 +191,7 @@ Then a **Requirements Traceability Report**: each requirement beside its rules a
 
 ## Modernization: recover the logic, don't port the code {data-toc-label="Modernization"}
 
-![Legacy to requirements to modernized system](images/articles/Modernization/modernization_overview.svg){: style="width:400px"; align=right }
+![Legacy to requirements to modernized system](images/articles/Modernization/modernization_overview.svg){: style="width:280px"; align=right }
 
 Your legacy systems hold decades of business logic, buried in code no one wants to touch.  A platform port, or an AI rewrite, leaves it **still buried, in a new stack**.
 
@@ -254,13 +256,30 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 
 ## Why it's a safe bet {data-toc-label="A safe bet"}
 
+<div style="float: right; width: 300px; margin: 0 0 1em 1.5em;" markdown>
+
+```mermaid
+flowchart TB
+    subgraph DT ["Design time: AI + a person"]
+        AI["AI writes rules"] --> REV["Person reviews"]
+    end
+    subgraph RT ["Runtime: no AI deciding"]
+        ENG["Engine: every commit,<br/>no bypass"]
+    end
+    REV --> ENG
+```
+
+</div>
+
 **Safe to use now.**  AI at runtime makes live decisions no one can predict.  Here AI works at **design time**, and what it produces - rules you can read, the guesses it made, tests that prove them - **a person reviews before anything runs**.  At runtime the engine decides, deterministically, with no bypass (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
 
-**Safe as AI improves.**  Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  That size is in the problem, not the model.
+**Safe as AI improves.**  Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  With rules, those handlers are factored out of your system, into the engine.
 
 **Built on standards.**  Standard Python, in your IDE and git; standard containers; standard APIs and messaging (JSON:API, MCP, Kafka), on your existing database - so it fits the enterprise stack you already run.  Open source: **no lock-in**.
 
 **Proven.**  Decades in production, before AI; **AI made it easy to adopt.**
+
+<br clear="all">
 
 <!-- Detail: the changes (order added, deleted, shipped, moved to another customer, amount changed), each adjusting rather
      than re-adding; even if the prompt becomes the system of record, governance needs something you can read: rules. -->
