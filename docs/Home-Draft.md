@@ -260,18 +260,17 @@ Instead, AI **recovers the requirements** from the legacy code, and they are reb
 
 ```mermaid
 flowchart TB
-    subgraph DT ["Design time: AI + a person"]
-        AI["AI writes rules"] --> REV["Person reviews"]
-    end
-    subgraph RT ["Runtime: no AI deciding"]
-        ENG["Engine: every commit,<br/>no bypass"]
-    end
-    REV --> ENG
+    AI["<b>Design time</b><br/>AI writes the rules"] --> REV["A person reviews them"]
+    REV --> ENG["<b>Runtime</b><br/>the engine decides:<br/>every commit, no bypass"]
+    classDef design fill:#fff8e1,stroke:#b08900
+    classDef run fill:#e0f2f1,stroke:#00695c
+    class AI,REV design
+    class ENG run
 ```
 
 </div>
 
-**Safe to use now.**  AI at runtime makes live decisions no one can predict.  Here AI works at **design time**, and what it produces - rules you can read, the guesses it made, tests that prove them - **a person reviews before anything runs**.  At runtime the engine decides, deterministically, with no bypass (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
+**Safe to use now.**  AI at runtime makes live decisions no one can predict.  Here AI works at **design time**, and what it produces - rules you can read, the guesses it made, tests that prove them - **a person reviews before anything runs**: human in the loop - once, at design time, not on every transaction.  At runtime the engine decides, deterministically, with no bypass (opt in to AI for a judgment call, and AI proposes; the rules decide).  You get AI's speed without betting the business on it.
 
 **Safe as AI improves.**  Better models will write fewer bugs, but **not shorter code**: one rule - *balance is the sum of unshipped orders* - is, as code, a handler for every change that can affect it.  With rules, those handlers are factored out of your system, into the engine.
 
