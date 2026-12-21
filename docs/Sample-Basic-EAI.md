@@ -466,7 +466,7 @@ See the module docstring in `integration/kafka/kafka_subscribe_discovery/order_b
 | File | Role |
 |------|------|
 | `logic/logic_discovery/order_b2b_consume.py` | `row_event` bridge: publishes the blob to `order_b2b_processed` (no inline parse) |
-| `integration/OrderB2bKafkaMapper.py` | JSON → Order + Items |
+| `integration/OrderB2BMessageMapper.py` | JSON → Order + Items |
 | `api/api_discovery/order_b2b_kafka_consume_debug.py` | The debug service: `/consume_debug/order_b2b` sends the sample, live or simulated; `/reset` empties the queue |
 | `docs/requirements/demo_eai/message_formats/order_b2b.json` | Message format spec / test fixture |
 | `integration/kafka/order_b2b_reset.sh` | Reset the Kafka topics between runs |

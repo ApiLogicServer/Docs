@@ -202,7 +202,7 @@ Then a **Requirements Traceability Report**: each requirement beside its rules a
 
 ![Legacy to requirements to modernized system](images/articles/Modernization/modernization_overview.svg){: style="width:280px"; align=right }
 
-Your legacy systems hold decades of business logic, buried in code no one wants to touch.  A platform port, or an AI rewrite, leaves it **still buried, in a new stack**.
+Your legacy systems hold decades of business logic, buried in code no one wants to touch.  A platform port, or an AI rewrite, leaves it **still buried, in a new stack**.  And the old code rarely met its requirements to begin with.  Port the code, and you **port its gaps**.
 
 Instead, AI **recovers the requirements** from the legacy code, and they are rebuilt as **rules you can read** - the logic finally in plain sight.  Proven on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write: credit policy spread across four modules, with no written requirements, came back as requirements traced to rules, **52 test scenarios passing**, and twelve judgment calls listed for review.
 

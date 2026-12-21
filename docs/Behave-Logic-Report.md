@@ -132,7 +132,7 @@ create logic diagram for each requirement
 or run this from the Manager root (`genai-logic`):
 
 ```
-python system/ApiLogicServer-Internal-Dev/logic_diagram_gv.py tests/ApiLogicProject --each
+python tests/ApiLogicProject/docs/generators/logic_diagram_gv.py --each
 ```
 
 Each diagram is saved under `docs/requirements/<name>/logic_diagrams/`. Then regenerate this report (`python behave_logic_report.py run`, from `test/api_logic_server_behave`).

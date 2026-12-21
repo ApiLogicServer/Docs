@@ -358,7 +358,7 @@ see `docs/training/governance.md` in any created project.
 | `docs/training/governance.md` | Human policy — thresholds, red flags, portfolio view, Versata baseline |
 | `docs/training/logic_diagrams/logic_diagram.md` | Logic flow diagram guide — how to read, how to generate |
 | `docs/training/logic_diagrams/generate_logic_diagram.py` | Per-project convenience script |
-| `system/ApiLogicServer-Internal-Dev/logic_diagram_gv.py` | Generator (Manager tool) |
+| `docs/generators/logic_diagram_gv.py` | Generator (in each project; run from the project root) |
 | `samples/portfolio_governance_report.md` | Cross-project health check for all Manager samples |
 | `samples/nw_sample/nw_sample_governance_report.md` | Single-project example (with rules) |
 | `samples/nw_sample_nocust/nw_sample_nocust_governance_report.md` | Single-project example (baseline) |
