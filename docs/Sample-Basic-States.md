@@ -244,25 +244,18 @@ The `sys_` prefix marks the state and transition tables as configuration, like `
 
 The fulfillment state table has 5 rows: Started, Discount Review, Submitted, Shipped, Cancelled. `Order.fulfillment_status` is a foreign key to it, so it can't hold a state that doesn't exist, and the Admin App shows it as a lookup.
 
-The transition table:
-
-| from | action | to | condition |
-|---|---|---|---|
-| | | Started | |
-| Started | submit | Discount Review | green |
-| Started | submit | Submitted | |
-| Discount Review | approve_discount | Submitted | |
-| Discount Review | reject_discount | Submitted | |
-| Submitted | ship | Shipped | |
-| Started | cancel | Cancelled | |
-| Discount Review | cancel | Cancelled | |
-| Submitted | cancel | Cancelled | |
-
 &nbsp;
+
+## The transitions, as data
+
+The transitions are rows in a table too, `sys_fulfillment_transition`: from-state, action, to-state, and an optional condition. Adding a state or a route is a row, not code:
+
+![The fulfillment transitions table in the database](images/transitions/transitions.png)
 
 How to read the rows:
 
 - **No "from"** marks the initial state: a new Order is Started.
+- **No action** marks a change made by setting the state directly, with no action. Here only the initial row has none, so every later change must be an action ([Action Buttons, APIs](#action-buttons-apis), way 3).
 - **Two rows for (Started, submit)** route the action: the row with a condition is tried first, then the one without.
 - **A condition is the name of a lambda.** `green` is just a label; the rule's `conditions=` maps it to a lambda (see the rule below): `green` is `lambda row: row.green_quantity > sys_config.discount_review_quantity` (10). It only chooses between routes: an Order whose green units pass 10 does not change state by itself; the condition is read when someone presses Submit. Order 6 has 11 green units, so Submit took it to Discount Review.
 
@@ -358,9 +351,9 @@ Each action is a button on the Order page. Only the actions allowed in the Order
 
 ![Order in Discount Review, with its action buttons](images/transitions/order-actions.jpg)
 
-A program or an AI agent can take the same actions, with the same checks, in either of two ways:
+A program or an AI agent can change the state in three ways. All three go through the same `Rule.state`, so they get the same checks:
 
-- **Call the action:** `POST /api/Order/6/approve_discount`. This is what the button does. Each action is named in Swagger, and to MCP.
+1. **Call the action:** `POST /api/Order/6/approve_discount`. This is what the button does.
 
     ```bash
     curl -X POST http://localhost:5656/api/Order/6/approve_discount \
@@ -369,7 +362,18 @@ A program or an AI agent can take the same actions, with the same checks, in eit
       -d '{"meta": {"method": "approve_discount", "args": {}}}'
     ```
 
-- **Set the action attribute:** `PATCH /api/Order/6` with `{"fulfillment_action": "approve_discount"}`. This is an ordinary update, so it can carry other changes in the same transaction.
+    **What it is:** an API operation on the Order, named after the action. In the request body, `method` names the operation and `args` holds its arguments (here, none). Each action is listed in Swagger, and to MCP.
+
+    **How it is implemented:** one small method per action, generated in `database/customize_models.py`. Each method sets the action attribute (way 2) and saves, so the button, this call and way 2 run the same logic:
+
+    ```python title="database/customize_models.py"
+    @jsonapi_rpc(http_methods=["POST"])
+    def order_action(self, *args, **kwargs):
+        setattr(self, attribute, method_name)      # e.g. order.fulfillment_action = "approve_discount"
+        safrs.DB.session.commit()
+    ```
+
+2. **Set the action attribute:** `PATCH /api/Order/6` with `{"fulfillment_action": "approve_discount"}`. This is an ordinary update, so it can carry other changes in the same transaction.
 
     ```bash
     curl -X PATCH http://localhost:5656/api/Order/6 \
@@ -379,9 +383,34 @@ A program or an AI agent can take the same actions, with the same checks, in eit
                     "attributes": {"fulfillment_action": "approve_discount"}}}'
     ```
 
+    **What it is:** `fulfillment_action` is a **virtual attribute**: it is in the API, but it is not a column and is never stored. It holds the action requested in this update. `Rule.state` reads it to choose the transition, other rules can read it in the same transaction, and it is cleared after the save.
+
+    **How it is implemented:** `database/customize_models.py` adds it to the Order as an API attribute (`jsonapi_attr`). Setting it also marks `fulfillment_status` as changed, so an update that sets only the action still runs the rules:
+
+    ```python title="database/customize_models.py"
+    def setter(self, value):
+        self.__dict__[private] = value or None         # held on the row object, not in a column
+        if value:
+            flag_modified(self, state_column)          # an action alone is an UPDATE, so the rules run
+
+    setattr(on_class, action, jsonapi_attr(getter).setter(setter))   # e.g. Order.fulfillment_action, in the API
+    ```
+
+3. **Set the state directly:** `PATCH /api/Order/6` with `{"fulfillment_status": "Submitted"}`. This is allowed only where a transition permits that change with no action: a transition row whose action is empty.
+
+    ```bash
+    curl -X PATCH http://localhost:5656/api/Order/6 \
+      -H "Authorization: Bearer $TOKEN" \
+      -H "Content-Type: application/vnd.api+json" \
+      -d '{"data": {"type": "Order", "id": "6",
+                    "attributes": {"fulfillment_status": "Submitted"}}}'
+    ```
+
+    In this sample, the only transition with an empty action is the initial state (row 1 in [The transitions, as data](#the-transitions-as-data): a new Order starts as Started), so a direct change is rejected, with a hint: "fulfillment_status cannot change from Discount Review to Submitted (use the action approve_discount or reject_discount)". To allow one, for example an administrator's correction, add a transition row with that from-state and to-state and no action.
+
 `$TOKEN` is a manager's token (Approve Discount is for managers only), e.g. user `sam` from the sample's Keycloak.
 
-Either way, `Rule.state` changes the state, and a rejected action returns a 400 with the reason, such as "action ship is not allowed in fulfillment_status Started". The action methods, and the exposed action attribute, are in `database/customize_models.py`.
+Whichever way, `Rule.state` changes the state, and a rejected change returns a 400 with the reason, such as "action ship is not allowed in fulfillment_status Started".
 
 The buttons are declared in `ui/admin/admin.yaml`:
 
