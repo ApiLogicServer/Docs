@@ -1,6 +1,7 @@
 ---
 title: Timers
-version: 1.00 (12/23/2026) - first version
+version: 1.01 (12/23/2026) - What's guaranteed: downtime, once only, failures, clusters, the clock
+         1.00 (12/23/2026) - first version
 ---
 
 !!! pied-piper ":bulb: TL;DR - Timers: when a deadline passes, request an action"
@@ -37,6 +38,17 @@ Every hour, it finds the tasks whose `respond_by` has passed and that meet the c
 **Store dates, never flags or ages.** `respond_by` is a date; "is late" or "days overdue" would be wrong tomorrow. The condition makes sure each row is acted on once.
 
 A plain **`Timer(name, every, calls=...)`** calls any function on a schedule, such as pulling exchange rates or a nightly export. For a deadline in a requirement, use `DeadlineTimer`.
+
+&nbsp;
+
+### What's guaranteed
+
+- **Nothing is missed when the server is down.** A timer looks for deadlines that have *passed*, not ones passing right now. After a restart, each timer runs at the first check, and handles every row whose deadline passed in the meantime.
+- **Each row is acted on once.** The condition excludes rows already handled (above: `escalated_on == None`), and each row is re-read with the condition just before its action.
+- **A failure affects one row, and is retried.** Each row is its own transaction. If the action is refused (a rule rejects it) or fails, that row is rolled back and logged, and the next run tries it again. The other rows go ahead.
+- **The rules still decide.** The timer only requests the action, so the same state rule and constraints apply as when a person presses the button.
+- **No double runs in a cluster,** when set up as in [Clusters and production](#clusters-and-production) below.
+- **One clock.** Timers, formulas and constraints all read the time from `now()` and `today()` (`timers.system.timer`): the server's local time, with no time zone. Run every server in the same time zone; containers are usually UTC.
 
 &nbsp;
 
