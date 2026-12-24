@@ -31,6 +31,8 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
     * **Show all errors:** `collect=True`, so the user sees every problem, not just the first
     * **Audit and copy:** the `LogicRow` helpers (`are_attributes_changed`, `set_same_named_attributes`, `copy_children`)
 
+    **The rule type:** [Form Validation](Logic-Type-Required.md).
+
 # Form Validation
 
 ## Overview

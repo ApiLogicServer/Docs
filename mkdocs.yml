@@ -57,6 +57,7 @@ nav:
     - ".. Sub-Types": Sample-Types.md
     - ".. States": Sample-Basic-States.md
     - ".. Form Validation": Sample-Form-Validation.md
+    - ".. Process": Sample-Basic-Process.md
     - ".. Students & Courses": Sample-Students-Courses.md
     - Older:
       - "Sample_ai_mcp": Sample-ai-mcp.md
@@ -126,6 +127,10 @@ nav:
       - "Allocation": "Logic-Allocation.md"
       - "Events": "Logic-Type-Events.md"
       - "Time/Date Stamping": Logic-Allocation-Time-Date.md
+      - "Transitions (States)": Logic-Type-State.md
+      - "Form Validation": Logic-Type-Required.md
+      - "Timers": Logic-Type-Timer.md
+      - "Process (Tasks)": Logic-Type-Process.md
       - "New Rule Types": Logic-Type-New.md
   - 5. Security:
     - "Overview": Security-Overview.md

@@ -55,6 +55,8 @@ Propagation: see api_logic_server_cli/sample_mgr/create_readme.py
     - **One rule, `Rule.state`,** that enforces them.
     - **An API call and a button for each action** (`POST /api/Order/<id>/submit`). The action is named by a virtual attribute (`fulfillment_action`, not a column).
 
+    **The rule type:** [Transitions (States)](Logic-Type-State.md). Approval tasks and timers build on it: see [Process](Sample-Basic-Process.md).
+
     **At runtime,** pressing a button (or calling the API) saves the Order with its action set. In that one transaction, `Rule.state` changes the state, or rejects an action with no arrow from the current state, and the other rules react: Submit records `date_submitted`, Ship requires Paid, and Approve flows the discount into the Order total and the customer's balance.
 
     <div style="clear: both;"></div>
@@ -236,7 +238,7 @@ When a requirement describes states changed by actions ("Submit changes an Order
 
 &nbsp;
 
-The `sys_` prefix marks the state and transition tables as configuration, like `sys_config`: policy that the business edits as data, not daily transactions. It also groups them at the end of the Admin App menu.
+The `sys_` prefix marks tables the system creates to support a larger objective, rather than business domain objects: here the state and transition tables, which are configuration like `sys_config` (policy that the business edits as data). Other `sys_` tables are integration requests (`sys_email`) and approval tasks (`sys_task_<process>`). The prefix also groups them at the end of the Admin App menu.
 
 &nbsp;
 
