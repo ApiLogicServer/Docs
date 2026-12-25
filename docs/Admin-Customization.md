@@ -35,6 +35,74 @@ create a dashboard with sales by region, and sales by category
 
 <br>
 
+### New Admin App: `gla` (beta)
+
+`gla` ([genai-logic-admin](https://github.com/ApiLogicServer/genai-logic-admin){:target="_blank" rel="noopener"}) is a new Admin App, planned to replace the current one, `sra` (safrs-react-admin).  Both run from the same `admin.yaml`, so you can switch either way without changing your application.
+
+  > **Status: beta, and not yet the default.**  Projects use `sra` unless you [choose `gla`](#choose-the-admin-app).  The exception is the Northwind sample (`samples/nw_sample`), which uses `gla` to show these features.
+
+Here is what it adds (click an image to enlarge it):
+
+| Edit in the list | Menu filters |
+|:---:|:---:|
+| ![Edit and add rows in a list](images/ui-admin/gla/updateable-list.png){: style="width:320px" } | ![A menu item that opens a filtered list](images/ui-admin/gla/pre-defined-filters.png){: style="width:320px" } |
+| Add and change rows in place. If your logic rejects a change, the row stays open with the message. | A menu item opens a filtered list, such as Orders not Shipped. See [Menu filters](#menu-filters). |
+| **Cards** | **Maps** |
+| ![Employees as cards](images/ui-admin/gla/cards.png){: style="width:320px" } | ![Customers on a map](images/ui-admin/gla/maps.png){: style="width:320px" } |
+| Offered when a resource has an attribute of type `image`. | Offered when a resource has an attribute named `Country`. Click a marker to list its rows. |
+
+Some `sra` features are not supported, mainly custom components named in `admin.yaml`.  See [the list](https://github.com/ApiLogicServer/genai-logic-admin#not-supported){:target="_blank" rel="noopener"}.
+
+&nbsp;
+
+#### Choose the Admin App
+
+`gla` is included in release 17.07.04 and later.  Set it where you need it:
+
+| To use `gla` for | Do this |
+|---|---|
+| **New projects** | In the Manager's `system/style-guide.yaml`, set `admin_app: gla`. `genai-logic create` copies it into each new project |
+| **An existing project** | In its `ui/admin/admin.yaml`, set `admin_app: gla` as shown below, and refresh the browser |
+| **Any project, with an environment variable** | Set `APILOGICPROJECT_SRA=gla`, and restart the server |
+
+To return to the current Admin App, use `sra` instead of `gla`.
+
+**Existing project:** add `admin_app` under `settings`, `style_guide`, in `ui/admin/admin.yaml`:
+
+```yaml
+settings:
+  style_guide:
+    admin_app: gla
+```
+
+The Northwind sample (`samples/nw_sample`) is already set to `gla` this way, in releases after 17.07.04.  It has its own `admin.yaml`, so the Manager setting does not reach it.
+
+**Environment variable:** set it for one run, or in your shell profile for every project you start:
+
+```bash
+APILOGICPROJECT_SRA=gla python api_logic_server_run.py
+```
+
+You can also set it in a project's `config/default.env`.  If you set more than one, the first of these wins: your shell, `config/default.env`, `admin.yaml`.
+
+**Which one is running?**  The server log names it (`Admin App: ...`).  If the one you chose is not found, the log warns, and `sra` is used.
+
+??? note "Projects created before 17.07.04"
+
+    These ignore `admin_app`, and do not recognize the name `gla`.  Upgrade GenAI-Logic, then set the environment variable to the **full path** of the `gla` folder.  To find it, run this with your virtual environment active:
+
+    ```bash
+    python -c "import api_logic_server_cli, pathlib; print(pathlib.Path(api_logic_server_cli.__file__).parent / 'create_from_model' / 'genai-logic-admin-build')"
+    ```
+
+    On some Windows computers, `gla` may show a blank page in these projects.  If so, remove the setting to return to `sra`.
+
+??? note "Use your own build"
+
+    Instead of `gla` or `sra`, you can give the full path of a folder that holds your own Admin App build.  The folder must contain `robots.txt`.
+
+&nbsp;
+
 ### Edit `admin.yaml`
 
 You can also specify such customizations by editing the `admin.yaml` file below.
@@ -88,6 +156,32 @@ Note you can hide fields depending on the state of the form, e.g. for `OrderDeta
 
 &nbsp;
 
+#### Menu filters
+
+A menu filter is **a menu item that opens a filtered list**. For example, the Northwind sample (`samples/nw_sample`) adds **Orders not Shipped** under Order:
+
+```yaml
+  Order:
+    menu_filters:
+    - label: Orders not Shipped
+      filter: {ShippedDate: null}
+```
+
+You can add several to a resource. The `filter` names the attributes to test:
+
+| Filter | Selects rows where |
+|---|---|
+| `{ShippedDate: null}` | The value is empty |
+| `{Ready: true}` | The value is equal |
+| `{ShipVia: [1, 2]}` | The value is any of these |
+| `{AmountTotal: {gt: 5000}}` | The comparison is true: `eq`, `ne`, `gt`, `ge`, `lt`, `le` or `ilike` |
+
+If you name several attributes, a row must match **all** of them.
+
+Menu filters require the `gla` Admin App (see [Choose the Admin App](#choose-the-admin-app)); `sra` ignores them.
+
+&nbsp;
+
 #### Multiple `admin.yaml` files
 
 When creating your own admin files, we recommend starting with the created one.
@@ -100,7 +194,7 @@ To run the app, the url would be something like: `localhost:5656/admin/my-app-na
 
 #### Color theme
 
-The app's colors come from a theme: `forest` (the default), `violet`, `indigo`, `nano`, `radiant` or `house`. Set it with `admin_theme`, under `settings`, `style_guide`:
+The app's colors come from a theme: `forest` (the default in `sra`), `violet` (the default in `gla`), `indigo`, `nano`, `radiant` or `house`. Set it with `admin_theme`, under `settings`, `style_guide`:
 
 ```yaml
 settings:
@@ -113,31 +207,6 @@ Refresh the browser to see it.
 To give **every new project** a theme, set `admin_theme` in the Manager's `system/style-guide.yaml`; `genai-logic create` copies it into each new project's `admin.yaml`.
 
 Users can still pick a theme in the app's settings, and their choice wins. **Project default** in that list returns to `admin_theme`.
-
-&nbsp;
-
-#### Choose the Admin App
-
-A project can serve a different Admin App, such as a build of your own. Set `admin_app`, under `settings`, `style_guide`:
-
-```yaml
-settings:
-  style_guide:
-    admin_app: sra
-```
-
-| Value | Admin App |
-|---|---|
-| `sra` | The standard one (the default) |
-| `gla` | [genai-logic-admin](https://github.com/ApiLogicServer/genai-logic-admin), a trial of a new one. Its default theme is `violet` |
-| The full path of a build folder | Your own build; the folder must contain `robots.txt` |
-
-Refresh the browser to see it. The server log names the one in use (`Admin App: ...`). If the one you chose is not found, the log warns, and the standard one is used.
-
-To set it for **every new project**, use `admin_app` in the Manager's `system/style-guide.yaml`. The environment variable `APILOGICPROJECT_SRA` takes the same values, and wins over `admin.yaml`.
-
-This applies to projects created with releases after 17.07.01. In earlier projects, only the environment variable works, with a path.
-
 
 &nbsp;
 
