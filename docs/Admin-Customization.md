@@ -35,11 +35,11 @@ create a dashboard with sales by region, and sales by category
 
 <br>
 
-### New Admin App: `gla` (beta)
+### New Admin App: `gla`
 
-`gla` ([genai-logic-admin](https://github.com/ApiLogicServer/genai-logic-admin){:target="_blank" rel="noopener"}) is a new Admin App, planned to replace the current one, `sra` (safrs-react-admin).  Both run from the same `admin.yaml`, so you can switch either way without changing your application.
+`gla` ([genai-logic-admin](https://github.com/ApiLogicServer/genai-logic-admin){:target="_blank" rel="noopener"}) is a new Admin App, which replaces the earlier one, `sra` (safrs-react-admin), as the default for new projects.  Both run from the same `admin.yaml`, so you can switch either way without changing your application.
 
-  > **Status: beta, and not yet the default.**  Projects use `sra` unless you [choose `gla`](#choose-the-admin-app).  The exception is the Northwind sample (`samples/nw_sample`), which uses `gla` to show these features.
+  > **Status: new, and the default for new projects in releases after 17.07.04.**  Existing projects stay on `sra` until you change them.  If you have a problem with `gla`, you can [go back to `sra`](#choose-the-admin-app) with one setting.
 
 Here is what it adds (click an image to enlarge it):
 
@@ -51,36 +51,36 @@ Here is what it adds (click an image to enlarge it):
 | ![Employees as cards](images/ui-admin/gla/cards.png){: style="width:320px" } | ![Customers on a map](images/ui-admin/gla/maps.png){: style="width:320px" } |
 | Offered when a resource has an attribute of type `image`. | Offered when a resource has an attribute named `Country`. Click a marker to list its rows. |
 
-Some `sra` features are not supported, mainly custom components named in `admin.yaml`.  See [the list](https://github.com/ApiLogicServer/genai-logic-admin#not-supported){:target="_blank" rel="noopener"}.
+Some `sra` features are not supported, mainly custom components named in `admin.yaml`.  See [the list](https://github.com/ApiLogicServer/genai-logic-admin#not-supported){:target="_blank" rel="noopener"}.  If you need them, use `sra`.
+
+Fields that your rules derive (sums, formulas, etc.) currently look editable in `gla`.  The rules still compute them, so a value typed there is ignored.
 
 &nbsp;
 
 #### Choose the Admin App
 
-`gla` is included in release 17.07.04 and later.  Set it where you need it:
+Use `gla` or `sra` as the value.  To change it for:
 
-| To use `gla` for | Do this |
+| Projects | Do this |
 |---|---|
-| **New projects** | In the Manager's `system/style-guide.yaml`, set `admin_app: gla`. `genai-logic create` copies it into each new project |
-| **An existing project** | In its `ui/admin/admin.yaml`, set `admin_app: gla` as shown below, and refresh the browser |
-| **Any project, with an environment variable** | Set `APILOGICPROJECT_SRA=gla`, and restart the server |
+| **New projects** | In the Manager's `system/style-guide.yaml`, set `admin_app`. `genai-logic create` copies it into each new project. If your Manager is from an earlier release, add this line to get `gla` |
+| **An existing project** | In its `ui/admin/admin.yaml`, set `admin_app` as shown below, and refresh the browser |
+| **Any project, with an environment variable** | Set `APILOGICPROJECT_SRA`, and restart the server |
 
-To return to the current Admin App, use `sra` instead of `gla`.
-
-**Existing project:** add `admin_app` under `settings`, `style_guide`, in `ui/admin/admin.yaml`:
+**Existing project:** set `admin_app`, under `settings`, `style_guide`, in `ui/admin/admin.yaml`:
 
 ```yaml
 settings:
   style_guide:
-    admin_app: gla
+    admin_app: sra    # or gla
 ```
 
-The Northwind sample (`samples/nw_sample`) is already set to `gla` this way, in releases after 17.07.04.  It has its own `admin.yaml`, so the Manager setting does not reach it.
+The Northwind sample (`samples/nw_sample`) has its own `admin.yaml`, already set to `gla` in releases after 17.07.04, so the Manager setting does not reach it.
 
 **Environment variable:** set it for one run, or in your shell profile for every project you start:
 
 ```bash
-APILOGICPROJECT_SRA=gla python api_logic_server_run.py
+APILOGICPROJECT_SRA=sra python api_logic_server_run.py
 ```
 
 You can also set it in a project's `config/default.env`.  If you set more than one, the first of these wins: your shell, `config/default.env`, `admin.yaml`.
