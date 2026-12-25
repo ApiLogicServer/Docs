@@ -44,4 +44,8 @@ Rule.commit_constraint(validate=Order, calling=check_item_count,
 
 &nbsp;
 
+**Checked after commit events.** If a [commit event](Logic-Type-Events.md) calls an outside service, the call has already been made when a commit constraint refuses the save. To check first, use a `Rule.constraint` with `collect=True` (LogicBank 1.36.05): it is re-checked as the Items are added, and raised before commit events.
+
+&nbsp;
+
 See the `min_cardinality` example in the [LogicBank repo](https://github.com/valhuber/LogicBank/tree/main/examples/min_cardinality) for a complete, runnable worked example (Order/OrderDetail, with regression tests for insert-with-items, insert-without-items, and delete-last-item).

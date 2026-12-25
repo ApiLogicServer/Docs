@@ -114,6 +114,30 @@ To give **every new project** a theme, set `admin_theme` in the Manager's `syste
 
 Users can still pick a theme in the app's settings, and their choice wins. **Project default** in that list returns to `admin_theme`.
 
+&nbsp;
+
+#### Choose the Admin App
+
+A project can serve a different Admin App, such as a build of your own. Set `admin_app`, under `settings`, `style_guide`:
+
+```yaml
+settings:
+  style_guide:
+    admin_app: sra
+```
+
+| Value | Admin App |
+|---|---|
+| `sra` | The standard one (the default) |
+| `gla` | [genai-logic-admin](https://github.com/ApiLogicServer/genai-logic-admin), a trial of a new one. Its default theme is `violet` |
+| The full path of a build folder | Your own build; the folder must contain `robots.txt` |
+
+Refresh the browser to see it. The server log names the one in use (`Admin App: ...`). If the one you chose is not found, the log warns, and the standard one is used.
+
+To set it for **every new project**, use `admin_app` in the Manager's `system/style-guide.yaml`. The environment variable `APILOGICPROJECT_SRA` takes the same values, and wins over `admin.yaml`.
+
+This applies to projects created with releases after 17.07.01. In earlier projects, only the environment variable works, with a path.
+
 
 &nbsp;
 
