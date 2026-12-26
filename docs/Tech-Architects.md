@@ -17,7 +17,7 @@ Description: Briefing
     AI is remarkable at generating code, but **hard to govern**:[^0]
     
     * the *requirements* are too little - incomplete, and AI fills the gaps with **guesses you never see.**<br>:material-alert-outline: How can you govern what you can't see?
-    * the *generated code* is too much - **hard to read and trust**.<br>:material-alert-outline: How can you govern what you can't read?
+    * the *generated code* is too much, and too tangled - what runs when, and what depends on what, is buried in it.  **Hard to read and trust.**<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
     <br>**The answer: [Executable Requirements](#executable-requirements)** - requirements (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** for multi-table derivations and constraints, and actions like sending messages or email,<br>inside a **known enterprise architecture** (logic, security, API, messaging).  So you can adopt AI **prudently**:
@@ -25,7 +25,8 @@ Description: Briefing
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
     * **See the guesses** - AI flags the assumptions it made for review.<br>
-    * **Read and trust the rules** - 40x more concise than code, enforced by the rules engine at commit - no bypass.<br>
+    * **Read the truth** - requirements say what you asked for; rules say what the system *does*.  No ordering or chaining to untangle, and 40x more concise than code.<br>
+    * **Trust the engine** - it runs the rules on every commit, from every source - no bypass.<br>
     * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can check them against the requirements.<br>
     * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the Context Engineering (below): you evaluate it **once**, and know what you're getting - not a surprise with each system the AI builds.
 
@@ -73,7 +74,7 @@ We provide extensive CE to direct AI to generate **rules, not code**.
 
 Rules are spreadsheet-like expressions - a proven approach[^proven] - you can:
 
-* **Read:** the hard part of procedural code isn't the volume, it's the **ordering and dependencies** buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, which makes the logic easier for you to read, *and for the AI to write:* freed from working out every change path, it can spend its effort on the design.
+* **Read:** rules are what the system does, not a description of it.  The hard part of reading procedural code isn't the volume, it's the **ordering and dependencies** buried in it: the procedural version got those wrong, twice.  Rules leave them to the engine, which makes the logic easier for you to read, *and for the AI to write:* freed from working out every change path, it can spend its effort on the design.
 * **Trust:** rules are ***automatically* invoked** by the SQLAlchemy session hook, so they run on **all transaction sources** (APIs, MCP, messages, app code) - **no bypass**.[^1]  Reading a rule thus tells you it runs, without tracing call paths: **governance by architecture, not call-site discipline.**  Rules cover both transaction logic and **Role Based Access Control.**
 * **Maintain:** change the rule, and the engine takes care of the rest: **automatic invocation, ordering and dependency management.**
 * **Scale:** the engine adjusts a total by the change, instead of re-reading every row.  Hand-written code that skips that optimization is a demo, not an enterprise system; code that includes it gets longer still.
@@ -93,7 +94,7 @@ The [EAI sample](Sample-Basic-EAI.md){:target="_blank" rel="noopener"} shows how
 * **Requirements** go in a Markdown file (right) - here, Gherkin-style scenarios.
     * **No rules training needed:** however requirements are provided, [rules are created](Exec-Reqmts.md){:target="_blank" rel="noopener"}[^procedural] - you don't need to *think* in rules to author them, only to *read* them.
     * **Your methodology:** your terms and cadence, iterative or plan-driven ([Adapting to Your Methodology](Exec-Reqmts.md#adapting-to-your-methodology){:target="_blank" rel="noopener"}).
-        * **Iterate requirements, not code:** change the requirement, not generated code - you get back rules that cover every path (insert, update, delete, reassignment), not just the one you designed ([requirements iteration](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}).
+        * **Iterate requirements, not code:** change the requirement, not generated code - you get back rules that cover every path (insert, update, delete, reassignment), not just the one you designed ([requirements iteration](Exec-Reqmts.md#requirements-iteration){:target="_blank" rel="noopener"}).  Requirements are where you make the change; rules are where you check what you got.
 * **A short script** (center), pasted into your AI assistant, **builds the whole system** from them: creates the project, adds security, implements the requirements as rules, generates and runs the tests, and produces the traceability report.
 
 ![Requirements and the script that builds the system from them](images/integration/demo_eai/create_script.png)
@@ -144,7 +145,7 @@ Requirements come from a business idea, a backlog item, or an AI interview with 
 
 #### Modernization: recover the logic, don't port the code {data-toc-label="Modernization: recover logic"}
 
-A platform port, or an AI rewrite, leaves the business logic **still buried, in a new stack**.  Instead, AI [recovers the requirements from the legacy system](Modernization-Overview.md){:target="_blank" rel="noopener"}, GenAI-Logic rebuilds them as **rules you can read, trust, and maintain**, and a person reviews the judgment calls the AI recorded.  We have run this twice, including on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
+In a legacy system, the documents are often out of date; the code is the truth, but it is too tangled to read.  A platform port, or an AI rewrite, leaves the business logic **still buried, in a new stack**.  Instead, AI [recovers the requirements from the legacy system](Modernization-Overview.md){:target="_blank" rel="noopener"}, GenAI-Logic rebuilds them as **rules you can read, trust, and maintain**, and a person reviews the judgment calls the AI recorded.  We have run this twice, including on [a real open-source ERP](Tech-Modernization-ERPNext.md){:target="_blank" rel="noopener"} we did not write.
 
 &nbsp;
 
@@ -171,7 +172,7 @@ That evidence is generated, **closing the loop** to show each requirement is tes
 
 **The result: an executed record you can hand an auditor** - the traceability matrix (RTM) auditors expect, each rule beside the requirement it implements, with evidence that it ran.  The record shows the rules ran and passed; people confirm each rule *means* what its requirement says (see the second point below, and note 2).  The report also states what it does *not* cover, so a gap is visible rather than silent.
 
-**Unlike most requirements documents, the RTR is derived from the running system, so it cannot drift from what the system does.** It opens with what the system is and how it was built; the Executive Summary (in the outline at right) gives the status before the detail:
+**Unlike most requirements documents, the RTR is derived from the rules and a real test run, so regenerating it brings it up to date.** It opens with what the system is and how it was built; the Executive Summary (in the outline at right) gives the status before the detail:
 
 ![rtr-exec-summary](images/exec_reqmts/rtr-exec-summary.png)
 
@@ -263,7 +264,13 @@ Standard JSON:APIs enable the use of [**Vibe tools**](Admin-Vibe.md){:target="_b
 
 ## Summary: the whole cycle
 
-Requirements come from the three use cases - a business idea, regulations, or legacy code - and become rules that developers and business users can **read**, and **trust**, because the engine enforces them on every commit.  Tests generated from the rules exercise every change path, and the Requirements Traceability Report is the **proof**, for auditors and stakeholders.  Then **iterate**: change a requirement, and the cycle runs again.
+Requirements come from a business idea, regulations, or legacy code, and become rules:
+
+* **Rules are for truth:** requirements say what you asked for; rules say what the system *does*, including how the gaps were filled.  You read the logic itself, free of ordering and chaining.
+* **The engine is for trust:** it runs the rules on every commit, from every source - no bypass, by architecture.[^1]
+* **The trace report is for proof:** tests generated from the rules exercise the change paths, and the report ties each requirement to its rules and results, for auditors and stakeholders.
+
+Then **iterate**: change a requirement, and the cycle runs again.
 
 ![Requirements become rules you can read and trust, verified by tests for every requirement in the Req Trace report](images/exec_reqmts/exec-reqmts-verify.png)
 
