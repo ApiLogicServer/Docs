@@ -32,11 +32,12 @@ The most common development approach is to use your AI Assistant to provide requ
 
 &nbsp;
 
-### 1. First Time Here (10 min)
+### 1. First Time Here (about 30 min)
 
 In the Manager readme, follow **First Time Here?**
 
-You see requirements turned into **five rules**, then run the system and change it.
+- **See it:** take the **Live Tour** of a running system. You see the prompt, the rules it became, and an Order moving from sales, to approval, to the warehouse.
+- **Build it:** your AI assistant builds the same system from the same page of requirements (about 15 minutes, mostly waiting). Short on time? Build just the credit check: five requirements, five rules.
 
 You learn **why rules rather than code**: what the AI generates, and why you can read and trust it.
 

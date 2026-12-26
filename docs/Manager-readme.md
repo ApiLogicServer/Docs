@@ -41,17 +41,13 @@ image_links: |
 
 # Welcome to GenAI-Logic
 
-For IT teams that want the speed and simplicity of AI, with enterprise-class governance:
+GenAI-Logic turns your requirements into working database systems: **transactions**, **multi-user processes** and **app integration**.
 
-GenAI-Logic creates extensible projects for database transaction systems from your requirements. The AI is guided to write **rules first** (code only where needed): **no-bypass** logic you can read, trust and maintain.
+AI writes **rules**, and a **rules engine** guarantees them. **What you read is what runs**: on every change, from every source, with ordering and dependencies handled for you. And there's 40x less to read: five rules, where AI alone wrote about 220 lines.
 
-**Rules** are **readable**: complete, concise and clear. AI codegen alone leaves you only requirements (incomplete) and code (bloated, complicated), however good the model.
+That makes it **governable**: AI flags its assumptions, you read the rules, and a **Requirements Traceability Report** shows each requirement, its rules, and the tests that ran them.
 
-Governance here is **proactive**: governing rules are the policy you read, enforced on every transaction. Elsewhere it is often *reactive*: procedures that catch problems after the fact.
-
-Whatever comes in, **governing rules come out** — project after project. It reads your requirements in whatever form they already exist — **plain English, Gherkin, actual regulation text** — or you can request an **interview** to discover them.
-
-And it **fits what you already use**: your methodology, standard tools, and shared artifacts, **fostering collaboration** between Business Users and Developers.
+It **fits what you already use**: your database, your IDE, your AI assistant. Your requirements can be plain English, Gherkin or regulation text, or the AI can **interview** you to draft them.
 
 **Evaluating this as an architect?** Start with the [Architecture Brief](https://apilogicserver.github.io/Docs/Tech-Architects/).
 
@@ -76,25 +72,58 @@ CODESPACES-ONLY-END -->
 ## 🚀 First Time Here?
 <!-- CODESPACES-INSERT-POINT: create_codespaces_mgr.py injects browser note here — do not rename this heading -->
 
+### 1. See it: the Live Tour
+
+Nothing to build. In one window: a live system, a map of the work, and a guide.
+
+1. Start the server: **Cmd/Ctrl+Shift+P**, "Debug: Select and Start Debugging", "API Logic Server Run", then choose `samples/basic_demo_process`
+2. On the page that opens, click **Take the tour**
+
+*No page? Open [localhost:5656](http://localhost:5656). In Codespaces: **Ports** tab, port 5656, click the globe.*
+
+You'll see the prompt, the rules it became, and an Order moving from sales, to approval, to the warehouse.
+
+**Then see the proof.** Open this system's [Requirements Traceability Report](samples/basic_demo_process/docs/requirements/Requirements%20Traceability%20Report.md): each requirement, the rules that implement it, and the tests that ran them.
+
+**Why not just AI?** Suppose AI alone gets it all right. **How would you know?**
+
+| What would you review? | |
+|---|---|
+| **The requirements** | Too little: AI fills the gaps with guesses you don't see |
+| **The code** | Too much: about 220 lines for five requirements |
+| **The rules** | **Just right:** five rules, and what you read is what runs |
+
+It's not just theory. In one test, we observed AI-written code miss two kinds of change: a new product on an Item, and an Order moved to another customer. No error, just wrong numbers, found only by asking about those cases. [See the A/B test](samples/basic_demo_logic_gov/logic/procedural/declarative-vs-procedural-comparison.md).
+
+&nbsp;
+
+### 2. Build it (about 15 minutes, mostly waiting)
+
+The tour is our sample. Now have your own AI assistant build **the same system, from the same prompt**:
+
+1. Stop the tour's server (your build will need the same port)
+2. Open [create_script.md](samples/requirements/basic_demo_process/create_script.md). **Read it first:** it's about a page, and it's everything the AI gets from you
+3. Paste its contents into your AI assistant
+4. Stay nearby: it may ask to run commands
+
+From that page, you get:
+
+- A running system: database, API, Admin App and security
+- Two team processes, with approvals, queues and a deadline timer
+- The logic as **rules** you can read
+- Tests, already run, and your own **Requirements Traceability Report**
+- A list of the **assumptions the AI made**, for you to review
+
+**While it runs,** read our copy of the report, linked above. Yours will cover the same requirements.
+
+**When it's done,** start the server and choose `basic_demo_process`. The tour is only in our sample, so follow the walkthrough your build wrote: `basic_demo_process/docs/requirements/order_to_cash/walkthrough.md`.
+
+**Only have a few minutes?** Build just the credit check instead: five requirements, five rules.
+
 <details markdown>
-<summary>The Ideal — executable business prompts, held to an enterprise standard</summary>
-<h3 id="the-ideal" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;white-space:nowrap;border:0">The Ideal</h3>
+<summary>Show me the short build</summary>
 
 <br>
-
-**Widespread agreement on governance.** It's a [standing CIO concern](https://www.nascio.org/resource/state-cio-top-ten-policy-and-technology-priorities-for-2026/) — AI took the #1 spot in NASCIO's 2026 survey of state CIOs, and governance is the first concern NASCIO lists under it.
-
-**How do we get the speed and simplicity of AI — with the governance enterprises require?**
-
-Everyone who's had AI build a system hits the same wall afterward: *what have I actually got?* The *requirements* are incomplete, and AI fills the gaps with **guesses you never see**. The *code* is complete, but **hard to read and trust** at scale. You can't govern what you can't see, or what you can't read.
-
-**The missing artifact is spreadsheet-like rules.** *Balance = sum of unshipped orders. Balance must not exceed credit limit.* One line per requirement, readable by anyone who's ever read a spreadsheet. And like a spreadsheet, they *react*: change anything, every dependent value recalculates — automatically, on every path, nothing to forget. That's why they're trustworthy, not just readable.
-
-That's governance by architecture, not process: logic everyone can read, and trust that the engine enforces.
-
-Many assume AI will eventually get good enough that the prompt becomes the system of record, and code is just compiler output nobody reads. We hope so — but even then, **governance still needs something you can read and check.** Spreadsheet-like rules are that thing, regardless of which model wrote them.
-
-Watch it live below: the save that fails in a moment is governance in action.
 
 Paste these **requirements** into your AI assistant (allow several minutes):
 
@@ -111,14 +140,6 @@ On Placing Orders, Check Credit:
 Use case: App Integration
     1. Publish the Order to Kafka topic 'order_shipping' when the date_shipped is not None.
 ```
-
-<!-- CODESPACES-ONLY-START
-> **In a hurry, or want zero AI/model dependency?** Skip the wait — copy the finished result instead:
-> ```bash
-> cp -r samples/basic_demo_existing_db basic_demo
-> ```
-> Same prompt, same logic, same rules — [check_credit.py](samples/basic_demo_existing_db/logic/logic_discovery/place_order/check_credit.py) is real, already there. Press F5 and you're looking at a working, governed project in seconds, no AI call required.
-CODESPACES-ONLY-END -->
 
 <details markdown>
 <summary>The AI turns those <strong>requirements</strong> into five <strong>rules</strong>, one for each — click to see them in your IDE</summary>
@@ -185,9 +206,49 @@ Key take-aways:
 
 * The save fails — note the dialog.  The **dialog is governance in action.**
 * **First thing to check: read the rules.** The API and Admin App are mechanical; open `logic/logic_discovery/place_order/check_credit.py` in your project — that's where "is it right?" is decided.
-* That's 5 rules — not ~220 lines of code — governing this transaction across four tables. **Not what you'd get if you'd asked AI alone.** Let's explore.
+* That's 5 rules — not ~220 lines of code — governing this transaction across four tables. **Not what you'd get if you'd asked AI alone.**
 
 </details>
+
+&nbsp;
+
+### 3. Make it yours
+
+Say this to your AI assistant, with your own database:
+
+```
+Create project my_project from <your database>
+```
+
+Then give it your requirements. None written yet? Ask it to interview you.
+
+&nbsp;
+
+## Why It Matters
+
+The reasons behind what you just saw. Open what interests you.
+
+<details markdown>
+<summary>The Ideal — executable business prompts, held to an enterprise standard</summary>
+<h3 id="the-ideal" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;white-space:nowrap;border:0">The Ideal</h3>
+
+<br>
+
+**Widespread agreement on governance.** It's a [standing CIO concern](https://www.nascio.org/resource/state-cio-top-ten-policy-and-technology-priorities-for-2026/) — AI took the #1 spot in NASCIO's 2026 survey of state CIOs, and governance is the first concern NASCIO lists under it.
+
+**How do we get the speed and simplicity of AI — with the governance enterprises require?**
+
+Everyone who's had AI build a system hits the same wall afterward: *what have I actually got?* The *requirements* are incomplete, and AI fills the gaps with **guesses you never see**. The *code* is complete, but **hard to read and trust** at scale. You can't govern what you can't see, or what you can't read.
+
+**The missing artifact is spreadsheet-like rules.** *Balance = sum of unshipped orders. Balance must not exceed credit limit.* One line per requirement, readable by anyone who's ever read a spreadsheet. And like a spreadsheet, they *react*: change anything, every dependent value recalculates — automatically, on every path, nothing to forget. That's why they're trustworthy, not just readable.
+
+That's governance by architecture, not process: logic everyone can read, and trust that the engine enforces.
+
+Many assume AI will eventually get good enough that the prompt becomes the system of record, and code is just compiler output nobody reads. We hope so — but even then, **governance still needs something you can read and check.** Spreadsheet-like rules are that thing, regardless of which model wrote them.
+
+
+</details>
+
 
 &nbsp;
 
@@ -197,7 +258,7 @@ Key take-aways:
 
 <br>AI is genuinely good at UI, data mapping, boilerplate, etc — we see impressive results. **Business logic is the exception.**
 
-Left unguided, any AI assistant — including the one that just built basic_demo for you — generates a running system from this requirement. On inspection, we found three problems:
+Left unguided, any AI assistant — including the one you just used — generates a running system from this requirement. On inspection, we found three problems:
 
 <details markdown>
 <summary>&emsp;&emsp;<strong>Not readable</strong> — you can't govern what you can't read (5 vs ~220 lines)</summary>
@@ -205,7 +266,7 @@ Left unguided, any AI assistant — including the one that just built basic_demo
 <br>**~220 lines** of procedural code — ***hard to read, intent unclear*:**
 ![~220 lines of procedural credit-check code, for the same 5 requirements 5 declarative rules cover](images/manager/readme/credit_service.png)
 
-Same 5 requirements from the Check Credit prompt in "The Ideal" above — handed to AI with no guidance, it generated this: [procedural/credit_service.py](samples/basic_demo_logic_gov/logic/procedural/credit_service.py) — **~220 lines**. Open it and judge for yourself.
+Same 5 requirements from the Check Credit prompt in "Build it" above — handed to AI with no guidance, it generated this: [procedural/credit_service.py](samples/basic_demo_logic_gov/logic/procedural/credit_service.py) — **~220 lines**. Open it and judge for yourself.
 
 **5 declarative rules — *readable* at a glance:**
 ![5 declarative rules for check_credit — the same 5 requirements, readable in seconds](images/manager/readme/check_credit.png)
@@ -918,7 +979,7 @@ Full case: [Governance by Architecture, Not Discipline](https://apilogicserver.g
 &nbsp;
 
 <details markdown>
-<summary>&emsp;&emsp;<strong>Guided tour</strong> — the full 30-45 min build, past what "The Ideal" showed</summary>
+<summary>&emsp;&emsp;<strong>Guided tour</strong> — the full 30-45 min build, past what "Build it" showed</summary>
 
 <br>**Create basic_demo** (auto-opens with guided tour option):
 ```bash
@@ -1009,7 +1070,7 @@ Each of these builds a complete system from a single prompt or command — 💬 
 | Use Case | 💬 Say to your AI, or › run | What You'll Learn |
 |----------|---------|-------------------|
 | **[AI Rules](samples/basic_demo_ai_rules-supplier/readme.md)**<br> demo_ai_rules_supplier | 💬 paste [samples/requirements/demo_ai_rules_supplier/create_script.txt](samples/requirements/demo_ai_rules_supplier/create_script.txt) | - Use AI Rules (req pattern) to choose Optimal Supplier, per world conditions |
-| **[Multi-User Process](https://apilogicserver.github.io/Docs/Sample-Basic-Process)**<br> basic_demo_process | 💬 paste [samples/requirements/basic_demo_process/create_script.txt](samples/requirements/basic_demo_process/create_script.txt) | - Team queues: claim a task, then approve, reject or ship<br>- Two processes on one Order (approval, then fulfillment)<br>- A timer escalates approvals nobody decides in time<br>- [Walkthrough](samples/basic_demo_process/docs/requirements/order_to_cash/walkthrough.md): log in as each user |
+| **[Multi-User Process](https://apilogicserver.github.io/Docs/Sample-Basic-Process)**<br> basic_demo_process | 💬 paste [samples/requirements/basic_demo_process/create_script.md](samples/requirements/basic_demo_process/create_script.md) | - Team queues: claim a task, then approve, reject or ship<br>- Two processes on one Order (approval, then fulfillment)<br>- A timer escalates approvals nobody decides in time<br>- **Take the tour:** see [the Live Tour](#1-see-it-the-live-tour), above<br>- Or read the [Walkthrough](samples/basic_demo_process/docs/requirements/order_to_cash/walkthrough.md) |
 | **[Governed MCP Server](https://apilogicserver.github.io/Docs/Sample-Basic-Demo-MCP-Send-Email)** <br>demo_mcp_send_email | 💬 `implement reqs samples/prompts/demo_mcp_send_email` | Executable Requirements (fast path) or manual steps<br>- Bus Users compose new service to send email to overdue customers, subject to email opt-out rules<br>- Create custom API with NL<br>- Create an email service (req pattern) |
 | **[Vibe Dev Backend](https://apilogicserver.github.io/Docs/Sample-Basic-Demo-Vibe)** <br> demo_vibe | › genai-logic create --project_name=demo_vibe --db_url=sqlite:///samples/dbs/basic_demo.sqlite | - UI elements, eg, Cards, Maps, Trees... |
 | **[Requirements From Interview](https://apilogicserver.github.io/Docs/Sample-Basic-Demo-RFI/)** <br> basic_demo_rfi | 💬 paste [samples/prompts/basic_demo_rfi.prompt](samples/prompts/basic_demo_rfi.prompt) | - Most of this prompt is fully specified (AI builds those parts directly, no questions asked)<br>- And requests interview ("Also, interview me to work out this general intent: ...")... AI interviews you on that part only, confirms before building<br>- [Real transcript included](samples/reqmts_from_interview/basic_demo_rfi/docs/requirements/transacript_reconstructed.md) |
