@@ -26,7 +26,7 @@ Description: Briefing
 
     * **See the guesses** - AI flags the assumptions it made for review.<br>
     * **Read the truth** - requirements say what you asked for; rules say what the system *does*.  No ordering or chaining to untangle, and 40x more concise than code.<br>
-    * **Trust the engine** - it runs the rules on every commit, from every source - no bypass.<br>
+    * **Trust the engine** - what you read is what runs: on every commit, from every source - no bypass.<br>
     * **Prove the rules ran, and check what they mean** - generated tests run, and the traceability report shows each requirement, its rules, and the logs of them firing, so a reviewer can check them against the requirements.<br>
     * **Known enterprise architecture** - logic, security, API and messaging are set in advance by the engines and the Context Engineering (below): you evaluate it **once**, and know what you're getting - not a surprise with each system the AI builds.
 

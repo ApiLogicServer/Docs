@@ -18,6 +18,8 @@ Description: Instantly Create and Run Database Projects - GenAI, Flask, APIs, SQ
 
     And it **fits what you already use**: your methodology, standard tools, and shared artifacts, **fostering collaboration** between Business Users and Developers.
 
+    **New here?** [See it in six pictures](Sample-Basic-Process-Tour.md){:target="_blank" rel="noopener"}: from a one-page prompt to a running system. Nothing to install.
+
     **Evaluating? Three steps, about 45 minutes:**
 
     1. **Read the [Architects Brief](Tech-Architects.md){:target="_blank" rel="noopener"}** (10 min): the claim.

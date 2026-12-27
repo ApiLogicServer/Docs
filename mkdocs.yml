@@ -28,6 +28,7 @@ theme:
     - toc.follow               # "On this Page" follows the scroll
 nav:
   - " ": index.md
+  - "See It in Six Pictures": Sample-Basic-Process-Tour.md
   - "Introduction to GenAI-Logic": Introduction.md
   - Quick Start:
     - Doc-Home.md
