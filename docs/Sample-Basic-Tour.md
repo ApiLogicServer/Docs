@@ -32,7 +32,7 @@ Please load `.github/copilot-instructions.md`.
 
 &nbsp;
 
-# Product Tour (Start Here)
+# Hands-on Tutorial (Start Here)
 
 This illustrates basic [GenAI-Logic](https://www.genai-logic.com/product/key-features) operation: 
 
@@ -41,7 +41,7 @@ This illustrates basic [GenAI-Logic](https://www.genai-logic.com/product/key-fea
 3. Customizing your project using your IDE and Python<br><br>
 
 
-**🚀 Create basic_demo project** (auto-opens with guided tour option):
+**🚀 Create basic_demo project** (auto-opens, ready for the tutorial):
 ```bash
 genai-logic create --project_name=basic_demo --db_url=sqlite:///samples/dbs/basic_demo.sqlite
 ```
@@ -88,7 +88,7 @@ genai-logic create --project_name=basic_demo --db_url=sqlite:///samples/dbs/basi
 ### GenAI: New Database
 
 Alternatively, you can create a project *and a new database* from a prompt, using GenAI.
-> ***Don't*** do this if you are executing the basic Product Tour.
+> ***Don't*** do this if you are doing the Hands-on Tutorial.
 
 There are several ways to use GenAI:
 

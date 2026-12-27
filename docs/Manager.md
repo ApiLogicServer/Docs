@@ -70,7 +70,7 @@ ApiLogicServer create --project-name=sample --db-url=nw+
 The Manager now offers basic training:  
 
 1. Activate your AI Assistant
-2. Take the Tour (link provided in Manager)
+2. Do the Hands-on Tutorial (link provided in Manager)
 3. Explore the series of exercises shown below, to explore key features
 
 ![training](images/manager/Manager-Training.png)

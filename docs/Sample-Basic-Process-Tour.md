@@ -1,8 +1,8 @@
 ---
 title: See It in Six Pictures
-version: 1.00 (12/26/2026) - first version. Screenshots of the tour in samples/basic_demo_process (ui/tour/index.html)
+version: 1.13 (12/26/2026) - picture 2: how the rules engine works; picture 4: states, actions and rules. Pictures retaken for the final Live Demo wording. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
 source: docs/Sample-Basic-Process-Tour.md
-Maintenance: if the tour's wording or the Admin App's look changes, retake images/basic_demo_process/tour-*.jpg (window 1200 x 852, fresh data)
+Maintenance: if the demo's wording or the Admin App's look changes, retake images/basic_demo_process/tour-*.jpg (page area 1200 x 852, fresh data)
 ---
 <style>
   .md-typeset h1, .md-content__button { display: none; }
@@ -10,9 +10,9 @@ Maintenance: if the tour's wording or the Admin App's look changes, retake image
 
 !!! pied-piper ":bulb: TL;DR - One prompt, one running system, in six pictures"
 
-    GenAI-Logic turns requirements into working database systems. Here is one, in six pictures: it prices orders, checks credit, and moves work between teams.
+    GenAI-Logic turns requirements into working database systems. Here is one, in six pictures: it prices orders, checks credit, moves work between teams, and tells another system when an order ships.
 
-    This is the **Live Tour**, for when you can't run it yet.
+    This is the **Live Demo**, for when you can't run it yet.
 
     In each picture: the **running app** on the left, a **map** at the top right, and the **guide** below it.
 
@@ -22,12 +22,13 @@ Maintenance: if the tour's wording or the Admin App's look changes, retake image
 
 ## 1. It starts with a prompt
 
-![The one-page prompt: credit, approval and fulfillment requirements, tagged Transactions or Process](images/basic_demo_process/tour-1-prompt.jpg)
+![The one-page prompt: credit, approval, fulfillment and integration requirements, tagged Transactions, Process or Integration](images/basic_demo_process/tour-1-prompt.jpg)
 
-This page is everything the AI was given. It asks for two kinds of logic:
+This page of **Executable Requirements** is everything the AI was given. It asks for three kinds of logic:
 
 - **Transactions:** what must be true, such as prices, totals and the credit limit.
 - **Process:** who does what next, such as approvals, team queues and deadlines.
+- **Integration:** telling other systems, such as the shipping company.
 
 &nbsp;
 
@@ -37,7 +38,15 @@ This page is everything the AI was given. It asks for two kinds of logic:
 
 Sam, in sales, orders 10 Gadgets for Alice. Sam enters only a product and a quantity. The rules work out the price, the amount, the Order total, and Alice's new balance.
 
-**Five requirements, five rules.** Nobody wrote code to call them, or to put them in order.
+**Think of a spreadsheet:** change one cell, and everything that depends on it updates. Rules do that for transactions, across tables.
+
+**Five requirements, five rules.** How it works:
+
+- **AI** translates the requirements into rules, not code.
+- **At startup,** the rules engine finds the rules, and works out what depends on what. Nobody puts them in order.
+- **At each ORM commit,** it runs just the rules that the change affects. Nobody calls them.
+
+Architects: this is [not a RETE engine](FAQ-RETE.md). It's built for transactions.
 
 &nbsp;
 
@@ -45,9 +54,11 @@ Sam, in sales, orders 10 Gadgets for Alice. Sam enters only a product and a quan
 
 ![A table of changes to the Order, with the totals and balances after each one](images/basic_demo_process/tour-3-changes.jpg)
 
-Now edit the Order, change its product, delete an Item, or move it to another customer. **Which rules do we add? None.**
+Now edit the Order, change its product, delete an Item, or move it to another customer. **Which rules do we add? None.** In code, each change is another case to write and test. Here, the same five rules govern every path, automatically and consistently.
 
 See the shaded row, **Move the Order to Bob**: Alice's balance goes down *and* Bob's goes up. Nobody had to think of that case. In one test, we observed AI-written code miss it.
+
+These were **real transactions**, sent through the MCP-enabled API that was created automatically. AI agents can use it too, under the same rules.
 
 &nbsp;
 
@@ -55,7 +66,13 @@ See the shaded row, **Move the Order to Bob**: Alice's balance goes down *and* B
 
 ![Order 12 is Awaiting Approval, and its marker is on Approval on the workflow map](images/basic_demo_process/tour-4-submit.jpg)
 
-Sam presses **Submit**. The Order is over 1,000, so the rules send it to Approval, and create a task for the sales managers. The orange marker shows where the Order is now.
+Each process you define gives you three things:
+
+- **States:** a column, here **Order Status**. Its values are the boxes on the map.
+- **Actions:** buttons on the screen, such as **Submit**. They're the arrows on the map.
+- **Rules:** an action sets the new state, and puts a task in the next team's **work queue**.
+
+Here, Sam presses **Submit**. The Order is over 1,000, so the rules send it to Approval, and create a task for the sales managers, Joe and Ann. The orange marker shows where the Order is now.
 
 &nbsp;
 
@@ -65,17 +82,21 @@ Sam presses **Submit**. The Order is over 1,000, so the rules send it to Approva
 
 This list is the sales managers' **work queue**. Each row is a task, and the rules added the one for Order 12. There's no separate process engine: the queue gets the same rules, security, API and screens as everything else.
 
-Joe claims the task and approves it. The rules then put a new task in the **warehouse's** queue, where Wes ships the Order.
+**What if nobody decides?** After two days, a **timer** notices, and the rules hand the task to the sales director. Nobody presses a button.
+
+Here, Joe claims the task and approves it. The rules then put a new task in the **warehouse's** queue.
 
 &nbsp;
 
-## 6. And if nobody acts?
+## 6. It ships, and another system hears about it
 
-![Order 13 has moved to the Director on the map, and its task is assigned to sales_director](images/basic_demo_process/tour-6-timer.jpg)
+![Order 12 is Shipped on the map, with the message rule and the message it sent](images/basic_demo_process/tour-6-message.jpg)
 
-This is a different Order: Bob's, sent by a web shop through the API. **Same rules, different source.**
+Wes, in the warehouse, ships the Order. **One more rule** sends a message to the shipping company, on a Kafka topic. It carries the Order's id, and you can customize it to carry more.
 
-Both managers are away, and the two-day deadline passes. A **timer** notices, and the rules hand the task to the sales director. Nobody pressed a button.
+There's no Kafka on this machine, so the message was logged, not sent. Set one value, and it's sent.
+
+Alice's balance drops, too, because a shipped Order no longer counts. That's still rule 2, from the first five.
 
 &nbsp;
 
@@ -83,7 +104,7 @@ Both managers are away, and the two-day deadline passes. A **timer** notices, an
 
 - **You get a whole system:** database, API, Admin App, security and rules, in a standard Python project you own. Extend it in your IDE.
 - **Start from what you have:** a prompt, or your existing database.
-- **Beyond this sample:** messaging between apps, AI agents that follow the same rules, and moving logic out of legacy systems.
+- **Beyond this sample:** receiving messages from other apps, AI agents that follow the same rules, and moving logic out of legacy systems.
 
 &nbsp;
 
@@ -111,9 +132,9 @@ See for yourself:
 
 ## Now run it live
 
-Pictures can be staged. In the live tour you press the buttons, on real data, and watch the marker move.
+Pictures can be staged. In the Live Demo you press the buttons, on real data, and watch the marker move.
 
 1. [Install GenAI-Logic](Install-Express.md), or use Codespaces
-2. Follow **[First Time Here?](Manager-readme.md#1-see-it-the-live-tour)**: start the sample's server, and click **Take the tour**
+2. Follow **[First Time Here?](Manager-readme.md#1-see-it-the-live-demo)**: start the sample's server, and click **Run the Live Demo**
 
-Then have your own AI assistant build the same system, from the same prompt.
+Then explore it with your AI assistant, and have it build the same system from the same prompt.

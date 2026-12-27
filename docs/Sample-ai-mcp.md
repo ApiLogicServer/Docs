@@ -315,9 +315,9 @@ Once you’ve completed this demo, try engaging your AI assistant directly — i
 - “Where are the declarative business rules defined?”
 - “Explain how credit-limit validation works in this project.”
 - “Show me how to add a new rule for discount calculation.”
-- “Walk me through the AI Guided Tour.”
+- “Guide me through basic_demo.”
 
-*Learn* about GenAI-Logic with the *AI-Guided Tour*.  **Just ask Copilot: *guide me through***.
+*Learn* about GenAI-Logic with the *Hands-on Tutorial*.  **Just ask Copilot: *guide me through***.
 
 - note: you should first delete `logic/logic_discovery/place_order/check_credit.py`)
 

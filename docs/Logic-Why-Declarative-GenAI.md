@@ -342,7 +342,7 @@ The engine ensures execution.
 
 # Appendix 2: See it live (next steps)
 
-- **[Product Tour](Sample-Basic-Tour.md)**  
+- **[Hands-on Tutorial](Sample-Basic-Tour.md)**  
 - **[MCP Integration](Integration-MCP.md)**  
 - **[Admin App Tour](Admin-Tour.md)**  
 - **[Automatic Multi-Table API](API.md)**  

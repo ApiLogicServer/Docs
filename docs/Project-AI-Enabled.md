@@ -355,13 +355,13 @@ not used here, on purpose:
 
 ## Training
 
-For the recommended learning path (first time, guided tour, samples, building samples yourself, asking your AI), see [Training](Tech-Training.md).
+For the recommended learning path (first time, hands-on tutorial, samples, building samples yourself, asking your AI), see [Training](Tech-Training.md).
 
 The resources below are part of that path.
 
 &nbsp;
 
-### AI Guided Tour
+### Hands-on Tutorial
 
 It's been clear for quite some time that lab-based training was far superior to *death by powerpoint*.  But running labs is not simple - it usually requires in-person expertise to deal with inevitable problems.
 
@@ -370,13 +370,13 @@ AI enables us to put a "message in a bottle" - an AI tutor that can walk you thr
 * answer questions ("*how do I customize this*")
 * get you unstuck (*"ah, you forgot to start the server"*)
 
-Key aspects of the tour:
+Key aspects of the tutorial:
 
 * *Provocation-based* learning (not instruction)
 * *Hands-on* discovery (doing, not reading)
 * AI as companion *during* the lab (not before/after)
 
-The tour begins in the [manager](Manager.md), which encourages you to create the basic demo.  That creates the `basic_demo` project, which provides a special readme to start the tour:
+The tutorial begins in the [manager](Manager.md), which encourages you to create the basic demo.  That creates the `basic_demo` project, which provides a special readme to start the tutorial:
 
 ![tour](images/ui-vibe/assistant/sample-basic-tour.png)
 

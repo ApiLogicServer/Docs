@@ -26,7 +26,7 @@ Companion to Tech-Architects.md (same claims, from the developer's seat).
     2. **Easier maintenance, without doc drift:** change the requirement, and the rules, tests and documentation follow from it.
     3. **Keep your standard tools:** Python, your IDE and debugger, git, and containers.
 
-    **Try it:** [First Time Here](Manager-readme.md#first-time-here){:target="_blank" rel="noopener"} - take the Live Tour of a running system, then have your AI assistant build the same system from one page of requirements.
+    **Try it:** [First Time Here](Manager-readme.md#first-time-here){:target="_blank" rel="noopener"} - run the Live Demo of a running system, then have your AI assistant build the same system from one page of requirements.
 
 <br>
 

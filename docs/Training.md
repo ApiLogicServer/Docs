@@ -1,6 +1,6 @@
 !!! pied-piper ":bulb: TL;DR: Hands-on, with your AI as the lab partner"
 
-      Work through the five steps below: first time, guided tour, samples, build samples yourself, and ask your AI. 
+      Work through the five steps below: first time, hands-on tutorial, samples, build samples yourself, and ask your AI. 
 
       Training here is lab-based: you build and run real systems, and your AI assistant helps while you work. It answers your questions and gets you unstuck when something breaks.
 
@@ -36,20 +36,21 @@ The most common development approach is to use your AI Assistant to provide requ
 
 In the Manager readme, follow **First Time Here?**
 
-- **See it:** take the **Live Tour** of a running system. You see the prompt, the rules it became, and an Order moving from sales, to approval, to the warehouse.
-- **Build it:** your AI assistant builds the same system from the same page of requirements (about 15 minutes, mostly waiting). Short on time? Build just the credit check: five requirements, five rules.
+- **See it:** run the **Live Demo** of a running system. You see the prompt, the rules it became, and an Order moving from sales, to approval, to the warehouse.
+- **Explore it, with your AI partner:** the same system, already running. Ask anything, or have the AI guide you through the walkthrough.
+- **Make it yours:** see exactly how it was built (one page). Build your own copy (15 minutes or more, mostly waiting), or start from your own database. Short on time? Build just the credit check: five requirements, five rules.
 
 You learn **why rules rather than code**: what the AI generates, and why you can read and trust it.
 
 &nbsp;
 
-### 2. Go Deeper: the Guided Tour (30-45 min)
+### 2. Go Deeper: the Hands-on Tutorial (30-45 min)
 
-In the Manager readme, open **Go deeper > Guided tour**. Create `basic_demo`, then say to your AI assistant: *"Guide me through basic_demo"*.
+In the Manager readme, open **Go deeper > Hands-on Tutorial**. Create `basic_demo`, then say to your AI assistant: *"Guide me through basic_demo"*.
 
 The AI walks you through it step by step: the API and Admin App, rules and how they fire, security, Python customization, and debugging a rule chain.
 
-The tour is fail-safe: scripts add the code, so there are no typing errors to chase. More on how the tutor works: [AI Tutor](Tech-AI-Tutor.md){:target="_blank" rel="noopener"}.
+The tutorial is fail-safe: scripts add the code, so there are no typing errors to chase. More on how the tutor works: [AI Tutor](Tech-AI-Tutor.md){:target="_blank" rel="noopener"}.
 
 &nbsp;
 
