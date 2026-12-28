@@ -89,14 +89,7 @@ Tables in your new databases are available through swagger.
 
 An admin app is built for the tables in your new database.
 
-**The address is the file name.** Each `ui/admin/<name>.yaml` is an app, at `/admin/<name>`:
+For the `Todo` database, the file is `ui/admin/Todo_admin.yaml`, and its address is `http://localhost:5656/admin/Todo_admin`: the folder `admin`, then the file name without `.yaml`.
 
-| File in `ui/admin` | Address |
-|---|---|
-| `admin.yaml` | `http://localhost:5656/admin/admin` |
-| `Todo_admin.yaml` | `http://localhost:5656/admin/Todo_admin` |
-
-When a project has more than one app, the user menu (top right) lists them.
-
-**To add your own app,** copy `admin.yaml` to, say, `sales.yaml`, edit it, and open `/admin/sales`.
+The user menu (top right) lists all the project's apps. See [Several apps in one project](Admin-Customization.md#several-apps-in-one-project).
 

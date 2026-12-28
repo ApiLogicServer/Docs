@@ -1,6 +1,6 @@
 ---
 title: See It in Six Pictures
-version: 1.13 (12/26/2026) - picture 2: how the rules engine works; picture 4: states, actions and rules. Pictures retaken for the final Live Demo wording. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
+version: 1.14 (12/28/2026) - pictures retaken with gla 0.1.4 (field tips, Help and Cards icons) and the current message rule. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
 source: docs/Sample-Basic-Process-Tour.md
 Maintenance: if the demo's wording or the Admin App's look changes, retake images/basic_demo_process/tour-*.jpg (page area 1200 x 852, fresh data)
 ---

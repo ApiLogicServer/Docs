@@ -49,7 +49,7 @@ Here is what it adds (click an image to enlarge it):
 | Add and change rows in place. If your logic rejects a change, the row stays open with the message. | A menu item opens a filtered list, such as Orders not Shipped. See [Menu filters](#menu-filters). |
 | **Cards** | **Maps** |
 | ![Employees as cards](images/ui-admin/gla/cards.png){: style="width:320px" } | ![Customers on a map](images/ui-admin/gla/maps.png){: style="width:320px" } |
-| Offered when a resource has an attribute of type `image`. | Offered when a resource has an attribute named `Country`. Click a marker to list its rows. |
+| Offered on every list, with release 17.07.11 or later. Each card has its picture, if an attribute has type `image` or its values are web addresses of images. | Offered when a resource has an attribute named `Country`. Click a marker to list its rows. |
 
 Some `sra` features are not supported, mainly custom components named in `admin.yaml`.  See [the list](https://github.com/ApiLogicServer/genai-logic-admin#not-supported){:target="_blank" rel="noopener"}.  If you need them, use `sra`.
 
@@ -203,6 +203,37 @@ This needs the `gla` Admin App, and a project created with release 17.07.09 or l
 
 &nbsp;
 
+### Several apps in one project
+
+A project can have several Admin Apps: one for sales, one for managing users, and so on. **Each `.yaml` file in `ui/admin` is an app.**
+
+**The address has two parts after the server:** the folder, `admin`, then the file name without `.yaml`.
+
+```text
+file:                    ui/admin/Todo_admin.yaml
+address:  http://localhost:5656/admin/Todo_admin
+```
+
+| File in `ui/admin` | Address |
+|---|---|
+| `admin.yaml` (the main app) | `http://localhost:5656/admin/admin` |
+| `Todo_admin.yaml` (from `add-db`) | `http://localhost:5656/admin/Todo_admin` |
+| `authentication_admin.yaml` (from `add-auth`, SQL) | `http://localhost:5656/admin/authentication_admin` |
+
+**The main app is `admin` twice,** since its folder and its file are both named `admin`. You rarely type it: `http://localhost:5656` and `http://localhost:5656/admin` both open it.
+
+**You don't have to remember the addresses.** When a project has more than one app, the user menu (top right) lists them.
+
+**To add your own app:**
+
+1. Copy `admin.yaml` to, say, `sales.yaml`, in the same folder
+2. Edit the copy. Take care when you remove a table, since others may use it for lookups
+3. Open `http://localhost:5656/admin/sales`
+
+The menu, and the short address `/admin`, need the `gla` Admin App and a project created with release 17.07.11 or later.
+
+&nbsp;
+
 ### Edit `admin.yaml`
 
 You can also specify such customizations by editing the `admin.yaml` file below.
@@ -281,16 +312,6 @@ You can add several to a resource. The `filter` names the attributes to test:
 If you name several attributes, a row must match **all** of them.
 
 Menu filters require the `gla` Admin App (see [Choose the Admin App](#choose-the-admin-app)); `sra` ignores them.
-
-&nbsp;
-
-#### Multiple `admin.yaml` files
-
-When creating your own admin files, we recommend starting with the created one.
-
-Also, use caution in removing resources, since these may be used in joins and lookups.
-
-To run the app, the url would be something like: `localhost:5656/admin/my-app-name`.
 
 &nbsp;
 

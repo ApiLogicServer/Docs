@@ -71,7 +71,7 @@ Explore the sample project `ui/admin` directory.  You will note it contains seve
 
 * custom apps are accessed by `http://localhost:5656/admin/custom_app/`,<br/>corresponding to `ui/admin/custom_app.yaml`
 
-See [Multiple admin.yaml files](Admin-Customization.md#multiple-adminyaml-files).
+See [Several apps in one project](Admin-Customization.md#several-apps-in-one-project).
 
 !!! tip "Tip: Group-specific terminology"
 
