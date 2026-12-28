@@ -87,5 +87,16 @@ Tables in your new databases are available through swagger.
 
 ### Admin support
 
-An admin app is built for the table in your new database.  Access it via a url that prefixes the `bind-key`, such as `http://localhost:5656/admin/Todo_admin/` (note the trailing slash).
+An admin app is built for the tables in your new database.
+
+**The address is the file name.** Each `ui/admin/<name>.yaml` is an app, at `/admin/<name>`:
+
+| File in `ui/admin` | Address |
+|---|---|
+| `admin.yaml` | `http://localhost:5656/admin/admin` |
+| `Todo_admin.yaml` | `http://localhost:5656/admin/Todo_admin` |
+
+When a project has more than one app, the user menu (top right) lists them.
+
+**To add your own app,** copy `admin.yaml` to, say, `sales.yaml`, edit it, and open `/admin/sales`.
 

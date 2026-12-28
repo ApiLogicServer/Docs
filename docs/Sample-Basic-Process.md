@@ -69,7 +69,7 @@ Steps 1-2 are the pattern. Step 3 links the two processes, and steps 5-6 add the
 
 1. **Order:** sam submits a big Order (10 Gadgets, 1,500).
 
-    - How: open **Order**, press **Add**. In the new row at the top of the list, pick Customer Alice, and click the **checkmark** at the right end of the row (scroll right if you don't see it). Click the new Order to open it. On its Item tab, press **Add Item**: Gadget, 10, **checkmark**. Then press **Submit**. The new task shows on the Order's Sys Task Order Approval tab.
+    - How: open **Order**, press **Add**. In the new row at the top of the list, pick Customer Alice, and press **Save and open** at the right end of the row. The new Order opens. On its Item tab, press **Add Item**: Gadget, 10, **checkmark**. Then press **Submit**. The new task shows on the Order's Sys Task Order Approval tab.
     - **Submit is the key: two arrows leave the Order box.** The arrows are rows of **Sys Order Transition**, and they do two jobs:
         - **Route the work.** The two Submit rows differ by a condition, `needs_approval` (over 1,000). sam's 1,500 takes the first, to the Approval queue; 1,000 or less takes the second, straight to the warehouse.
         - **Check the action.** An action is allowed only if a row starts from the Order's current state. Submit starts only from Started, so an Order can't be submitted twice. Cancel (the Order's other button) starts from three states, but not from Shipped: step 9's refusal.
