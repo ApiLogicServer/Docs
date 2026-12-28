@@ -42,6 +42,14 @@ The arguments:
 
 &nbsp;
 
+### Two people at once
+
+**If two people act on the same row at the same moment, only one succeeds.** The other is told that the state has already changed. This holds for every action (Claim, Submit, Ship), whether it comes from a person, the API, a message or a timer. There's nothing to declare.
+
+Requires LogicBank 1.36.6, included in release 17.07.09.
+
+&nbsp;
+
 ### Several states on one row
 
 **Each process has its own state column,** with its own transitions. Processes coordinate through constraints that read the other column, such as "ship requires Paid". This avoids multiplying the states (5 fulfillment states times 3 payment states is 15 combinations).

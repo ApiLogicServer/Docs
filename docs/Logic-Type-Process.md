@@ -58,7 +58,7 @@ The task is a child of its subject (the Order), so the Admin App links them both
 |---|---|
 | **A task is created only by the process** (the Order reaching Awaiting Approval), never posted directly | a constraint: a new task must be inserted by a rule |
 | **Only the task's team can claim it** (sales managers, or the director once escalated) | a constraint on Claim: the user has the task's role |
-| **Only one person holds it,** and only the holder can approve, reject or release | the state rule (Claim only from Queued), and a constraint on those actions: the user is the holder |
+| **Only one person holds it,** and only the holder can approve, reject or release | the state rule (Claim only from Queued, even if [two people press it at once](Logic-Type-State.md#two-people-at-once)), and a constraint on those actions: the user is the holder |
 | **Who holds it, the team and the deadline change only by actions,** not by editing the row | a constraint: those columns change only on Claim, Release or Escalate |
 | **The decision is recorded as it was:** who, when, why, and the amount approved | formulas set on the decision, and Reject needs a comment (`Rule.required`) |
 | **Escalation happens only when the deadline passes** | a constraint on Escalate: only the timer may request it |

@@ -174,6 +174,35 @@ If a value is there that should not be, the field is still shown, so you can see
 
 &nbsp;
 
+### Help and suggestions
+
+The **?** button opens a panel beside the page, with two tabs:
+
+- **Help:** how to use this page. Press **Edit help** to change it, with bold, italic, bullets and links.
+- **Suggestions:** what should change. Anyone signed in can add one. A reviewer responds, and accepts or declines it.
+
+They are saved in your project, one file per table, so they are in git with the rest of your source:
+
+```text
+ui/admin/help/Order.md
+ui/admin/suggestions/Order.yaml
+```
+
+You can also write these files yourself. The formats, with examples, are in your project's `ui/admin/help/readme.md`.
+
+**To act on suggestions,** ask your AI assistant: "implement the accepted suggestions for Order".
+
+**Editing is for development.** In production, help is shown but cannot be changed, and suggestions are hidden. The settings are in `config/default.env`:
+
+- `APILOGICPROJECT_ADMIN_EDIT` turns editing on.
+- `APILOGICPROJECT_ADMIN_EDIT_ROLE` is the role that edits help and decides on suggestions (default `sa`). With security off, anyone can.
+
+Commit the files. On a shared server, edits you have not committed are lost at the next deploy. The panel shows how many there are.
+
+This needs the `gla` Admin App, and a project created with release 17.07.09 or later.
+
+&nbsp;
+
 ### Edit `admin.yaml`
 
 You can also specify such customizations by editing the `admin.yaml` file below.
@@ -254,33 +283,6 @@ If you name several attributes, a row must match **all** of them.
 Menu filters require the `gla` Admin App (see [Choose the Admin App](#choose-the-admin-app)); `sra` ignores them.
 
 &nbsp;
-
-#### Help and suggestions
-
-The **?** button opens a panel beside the page, with two tabs:
-
-- **Help:** how to use this page. Press **Edit help** to change it, with bold, italic, bullets and links.
-- **Suggestions:** what should change. Anyone signed in can add one. A reviewer responds, and accepts or declines it.
-
-They are saved in your project, one file per table, so they are in git with the rest of your source:
-
-```text
-ui/admin/help/Order.md
-ui/admin/suggestions/Order.yaml
-```
-
-You can also write these files yourself. The formats, with examples, are in your project's `ui/admin/help/readme.md`.
-
-**To act on suggestions,** ask your AI assistant: "implement the accepted suggestions for Order".
-
-**Editing is for development.** In production, help is shown but cannot be changed, and suggestions are hidden. The settings are in `config/default.env`:
-
-- `APILOGICPROJECT_ADMIN_EDIT` turns editing on.
-- `APILOGICPROJECT_ADMIN_EDIT_ROLE` is the role that edits help and decides on suggestions (default `sa`). With security off, anyone can.
-
-Commit the files. On a shared server, edits you have not committed are lost at the next deploy. The panel shows how many there are.
-
-This needs the `gla` Admin App, and a project created with release 17.07.09 or later.
 
 #### Multiple `admin.yaml` files
 
