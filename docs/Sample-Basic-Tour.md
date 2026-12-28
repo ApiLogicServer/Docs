@@ -162,9 +162,13 @@ The app above is suitable for collaborative iteration to nail down the requireme
 
 For more custom apps, you get complete control by generating app source code, which you can then customize in your IDE, e.g. using Vibe Natural Language:
 
-```bash
-# create react source (requires OpenAI key)
-genai-logic genai-add-app --vibe
+```text title="Ask your AI assistant to generate the app"
+Create a new react app named react-app from ui/admin/admin.yaml.
+```
+
+Then, run it:
+
+```bash title="Run the generated app"
 cd ui/react-app
 npm install
 npm start

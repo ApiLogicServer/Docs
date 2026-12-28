@@ -70,7 +70,7 @@ Steps 1-2 are the pattern. Step 3 links the two processes, and steps 5-6 add the
 1. **Order:** sam submits a big Order (10 Gadgets, 1,500).
 
     - How: open **Order**, press **Add**. In the new row at the top of the list, pick Customer Alice, and click the **checkmark** at the right end of the row (scroll right if you don't see it). Click the new Order to open it. On its Item tab, press **Add Item**: Gadget, 10, **checkmark**. Then press **Submit**. The new task shows on the Order's Sys Task Order Approval tab.
-    - **Submit is the key: two arrows leave the Order box.** The arrows are rows of **Sys Order Status Transition**, and they do two jobs:
+    - **Submit is the key: two arrows leave the Order box.** The arrows are rows of **Sys Order Transition**, and they do two jobs:
         - **Route the work.** The two Submit rows differ by a condition, `needs_approval` (over 1,000). sam's 1,500 takes the first, to the Approval queue; 1,000 or less takes the second, straight to the warehouse.
         - **Check the action.** An action is allowed only if a row starts from the Order's current state. Submit starts only from Started, so an Order can't be submitted twice. Cancel (the Order's other button) starts from three states, but not from Shipped: step 9's refusal.
 
@@ -162,7 +162,7 @@ Order Fulfillment
 4. An Order not yet shipped can be cancelled.
 ```
 
-**The rest is the AI's,** and it lists its choices in `docs/requirements/ad-libs.md` for review. For example: a team member claims a task before acting on it, only the holder can act, and cancelling an Order withdraws its open tasks.
+**The rest is the AI's,** and it lists its choices in `docs/requirements/ad-libs.md` for review. For example: a team member claims a task before acting on it, only the holder can act, and cancelling an Order withdraws its open tasks. It also adds [controls you didn't ask for](Logic-Type-Process.md#controls-you-didnt-ask-for), such as locking an Order once it is submitted.
 
 **Two processes on one Order.** Approval and fulfillment each have their own queue and their own task states. They coordinate through the Order: the warehouse gets an Order only once it is ready to ship.
 
@@ -175,17 +175,21 @@ Order Fulfillment
 **The approval task:** `logic/logic_discovery/order_to_cash/order_approval.py`. An excerpt:
 
 ```python
-Rule.row_event(on_class=models.Order, calling=_create_approval_task,
-               when_condition=lambda row: row.order_status == 'Awaiting Approval', name="to_approval_queue")
+Rule.row_event(on_class=models.Order, calling=_request_approval,
+               when_condition=lambda row: row.order_status == 'Awaiting Approval', name="request_approval")
 Rule.state(column=models.SysTaskOrderApproval.task_status, action="task_action",
-           transitions=models.SysOrderApprovalTransition)
+           transitions=models.SysApprovalTaskTransition)
 Rule.constraint(validate=models.SysTaskOrderApproval,
                 when_condition=lambda row: row.task_action in ('approve', 'reject', 'release'),
                 as_condition=lambda row, logic_row: logic_row.old_row.claimed_by == Security.current_user_name(),
-                error_msg="Task {row.id}: only the person who claimed it can act on it", name="act_by_holder")
+                error_msg="Task {row.id}: only the person who claimed it can {row.task_action} it", name="act_by_holder")
+Rule.constraint(validate=models.SysTaskOrderApproval,
+                when_condition=lambda row: row.task_action == 'claim',
+                as_condition=lambda row: Security.current_user_name() not in (row.created_by, row.order.created_by),
+                error_msg="Task {row.id}: you cannot approve your own request", name="not_own_request")
 Rule.required(on=models.SysTaskOrderApproval, columns=[models.SysTaskOrderApproval.decision_comment],
               when=lambda row: row.task_action == 'reject',
-              error_msg="Reject requires a reason: enter the Decision Comment first", name="reject_needs_reason")
+              error_msg="Reject requires a reason (decision_comment)", name="reject_needs_reason")
 ```
 
 **The escalation:** `timers/order_to_cash/approval_escalation.py`.
@@ -196,7 +200,7 @@ DeadlineTimer(name="approval_escalation", every="1h",
               table=Task, deadline="respond_by",
               condition=lambda q: q.filter(Task.task_status.in_(['Queued', 'Claimed']), Task.escalated_on == None),
               action="escalate", action_attribute="task_action",
-              description="Approvals not decided by their Respond By date: escalate to the sales director")
+              description="An approval task not decided by its Respond By goes to the sales director, with 2 more days")
 ```
 
 **The warehouse task and the Order's states:** `logic/logic_discovery/order_to_cash/order_fulfillment.py`. A decision on a task requests the Order's own action (approve, reject, ship), so **the Order's rules check it on every path**: the Admin App, the API or an agent.

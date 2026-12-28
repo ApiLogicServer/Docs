@@ -103,6 +103,77 @@ You can also set it in a project's `config/default.env`.  If you set more than o
 
 &nbsp;
 
+### Automatic, from your rules
+
+The Admin App reads your rules, and adjusts its fields to match. You do not set any of this up:
+
+| Automatic | Example |
+|---|---|
+| [Field tips](#field-tips) | `Balance` shows the rule that derives it |
+| [Read-only fields](#read-only-fields) | You cannot type in `Balance` |
+| [Fields hidden while adding](#fields-hidden-while-adding) | A new Order does not ask for its total, or its Id |
+| [Fields shown by type](#fields-shown-by-type) | `Dues` is shown only for Hourly employees |
+
+These come from the running rules, so they are always current. Your `admin.yaml` file is not changed.
+
+This needs a project created with release 17.07.09 or later.
+
+&nbsp;
+
+#### Field tips
+
+Each derived column has a tip that shows its rule. For example, on `Balance`:
+
+> derived as sum(Order.AmountTotal where ShippedDate is None)
+
+&nbsp;
+
+#### Read-only fields
+
+The engine ignores a change to a sum, a count or a formula, so the app shows it as text. Some stay open, because the user's value may be meant:
+
+- A formula that reads its own column, such as `row.language or 'en'`
+- A formula with a `when_condition`
+- A copy, once the row is added
+
+&nbsp;
+
+#### Fields hidden while adding
+
+While you add a row, the app hides what you do not need to enter:
+
+- **Read-only fields,** as above
+- **Copies,** since the rule replaces whatever you enter
+- **Keys that the database generates.** If you supply such a key yourself, set `show_when: ''` on it
+
+&nbsp;
+
+#### Fields shown by type
+
+A field that is for one type only is shown only for that type, when a constraint says so. For example, with this rule, `Dues` is shown only for Hourly employees:
+
+```python
+Rule.constraint(validate=Employee,
+                as_condition=lambda row: row.EmployeeType == 'Hourly' or row.Dues is None,
+                error_msg="Only Hourly employees have Dues")
+```
+
+You state it once, and it is both enforced and shown.
+
+If a value is there that should not be, the field is still shown, so you can see it and clear it. For more on types, see [Entity Subtypes](Sample-Types.md).
+
+&nbsp;
+
+#### Override or turn off
+
+**To override a field,** set `info` (the tip), `readonly` or `show_when` for it in `admin.yaml`. Your setting wins. Use `info: ''` for no tip.
+
+**To see what the app gets,** open `http://localhost:5656/ui/admin/admin.yaml` while the server is running. The added lines end with `# from the rules`.
+
+**To turn all of this off,** set `APILOGICPROJECT_ADMIN_RULE_NOTES = false` in `config/default.env`. Consider this if your rules' conditions are confidential: the tips are visible without signing in, as is the rest of `admin.yaml`.
+
+&nbsp;
+
 ### Edit `admin.yaml`
 
 You can also specify such customizations by editing the `admin.yaml` file below.
@@ -123,6 +194,8 @@ The rebuild commands do not override your customizations.  They do recreate `adm
 &nbsp;
 
 #### show_when
+
+Much of this is now automatic: see [Fields shown by type](#fields-shown-by-type) and [Fields hidden while adding](#fields-hidden-while-adding). Use `show_when` for what your rules do not say.
 
 You can provide an expression that determines when a field (and its caption) are hidden.  For example, you might show the `Dues` only when the `EmployeeType` is _Hourly_, by declaring this in your `admin.yaml`:
 
@@ -181,6 +254,33 @@ If you name several attributes, a row must match **all** of them.
 Menu filters require the `gla` Admin App (see [Choose the Admin App](#choose-the-admin-app)); `sra` ignores them.
 
 &nbsp;
+
+#### Help and suggestions
+
+The **?** button opens a panel beside the page, with two tabs:
+
+- **Help:** how to use this page. Press **Edit help** to change it, with bold, italic, bullets and links.
+- **Suggestions:** what should change. Anyone signed in can add one. A reviewer responds, and accepts or declines it.
+
+They are saved in your project, one file per table, so they are in git with the rest of your source:
+
+```text
+ui/admin/help/Order.md
+ui/admin/suggestions/Order.yaml
+```
+
+You can also write these files yourself. The formats, with examples, are in your project's `ui/admin/help/readme.md`.
+
+**To act on suggestions,** ask your AI assistant: "implement the accepted suggestions for Order".
+
+**Editing is for development.** In production, help is shown but cannot be changed, and suggestions are hidden. The settings are in `config/default.env`:
+
+- `APILOGICPROJECT_ADMIN_EDIT` turns editing on.
+- `APILOGICPROJECT_ADMIN_EDIT_ROLE` is the role that edits help and decides on suggestions (default `sa`). With security off, anyone can.
+
+Commit the files. On a shared server, edits you have not committed are lost at the next deploy. The panel shows how many there are.
+
+This needs the `gla` Admin App, and a project created with release 17.07.09 or later.
 
 #### Multiple `admin.yaml` files
 

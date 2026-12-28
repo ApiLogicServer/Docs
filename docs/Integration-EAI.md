@@ -1,7 +1,8 @@
 ---
 title: Integration EAI
 do_process_code_block_titles: True
-version: 1.5  11/20/2026 - key files match the current sample; failures keep their reason (error_text); live test steps use the debug service; new Production section (consumer offsets, consumer groups)
+version: 1.6  12/27/2026 - Deferred send: messages are saved with the data, sent after the commit, and retried
+         1.5  11/20/2026 - key files match the current sample; failures keep their reason (error_text); live test steps use the debug service; new Production section (consumer offsets, consumer groups)
 ---
 
 <style>
@@ -119,7 +120,8 @@ def send_order_to_kafka(row: models.Order, old_row: models.Order, logic_row: Log
     if row.date_shipped is not None and row.date_shipped != old_row.date_shipped:
         kafka_producer.publish_kafka_message(
             topic="order_shipping",
-            logic_row=logic_row)
+            logic_row=logic_row,
+            deferred=True)
         # → publishes: {"id": 42}
 
 Rule.after_flush_row_event(on_class=models.Order, calling=send_order_to_kafka)
@@ -217,13 +219,38 @@ def send_order_to_kafka(row: models.Order, old_row: models.Order, logic_row: Log
         kafka_producer.publish_kafka_message(
             topic="order_shipping",
             logic_row=logic_row,
-            mapper=order_shipping)
+            mapper=order_shipping,
+            deferred=True)
 
 Rule.after_flush_row_event(on_class=models.Order, calling=send_order_to_kafka)
 ```
 
 !!! note
 Publish mapper files are named after the topic (`order_shipping.py`) and live in `integration/kafka/kafka_publish_discovery/`, symmetric to `kafka_subscribe_discovery/` for subscribe.  `publish_kafka_message` with no `mapper` sends key-only.  The `EaiPublishMapper` engine handles dot-notation joins (`Customer.name`), child collection traversal, type serialization, and None-safe access.
+
+&nbsp;
+
+## Deferred Send — No Lost Messages
+
+**A message is saved with your data, then sent right after the commit.** That's `deferred=True` in the examples above. The AI uses it by default; you don't have to ask.
+
+| If... | Then... |
+|---|---|
+| **Kafka is down** | The message waits, and is sent when Kafka is back |
+| **The transaction fails** | No message is sent |
+| **The receiver reads the Order at once** | It sees the committed data |
+
+**How it works:**
+
+1. The rule saves the message in the `sys_outbox` table, in the same transaction as the Order.
+2. After the commit, the message is sent, and marked Sent.
+3. A [timer](Logic-Type-Timer.md) (`outbox_retry`) runs every minute, and sends any that are still waiting.
+
+Messages about the same row go in order. To see what's waiting, and why, open **SysOutbox** in the Admin App.
+
+**A message can arrive twice,** for example if the server stops just after sending. So receivers must accept a duplicate.
+
+**To send immediately instead,** say so in your requirements. The message then goes out before the commit, and isn't retried.
 
 &nbsp;
 

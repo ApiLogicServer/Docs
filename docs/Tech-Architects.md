@@ -248,6 +248,19 @@ The rules engine ([LogicBank](https://github.com/valhuber/LogicBank){:target="_b
 
 &nbsp;
 
+### Why the Admin App isn't AI-generated {data-toc-label="Why the Admin App isn't AI"}
+
+**AI where judgment is needed, engines where the answer is already known.**  Turning requirements into rules takes judgment, so AI does it.  The screens for a database follow from its tables and relationships, so an engine does it:
+
+* **Seconds, not a long wait:** the [Admin App](Admin-Tour.md){:target="_blank" rel="noopener"} is ready when the project is created, and uses no AI tokens.  AI writes a UI file by file, and you wait again for each round of changes.
+* **The same result every time:** there are no guesses to find, and no UI code to review.
+* **Easy to change:** the project holds a short description of the screens (`admin.yaml`), not generated code.
+* **The screens follow your rules:** field tips, read-only fields, and fields shown by type are [derived from the rules](Admin-Customization.md#automatic-from-your-rules){:target="_blank" rel="noopener"}, so they can't drift from them.
+
+When you need a custom UI, use AI for that: see [Vibe tools](Admin-Vibe.md){:target="_blank" rel="noopener"}.
+
+&nbsp;
+
 ### Stack and interoperability
 
 Stack: Python, Flask, SQLAlchemy. Works with MySQL, Postgres, SQL Server, Oracle, SQLite. Nothing proprietary, nothing to unlearn.[^1]

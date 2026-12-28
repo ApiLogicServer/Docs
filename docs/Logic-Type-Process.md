@@ -72,6 +72,19 @@ The task is a child of its subject (the Order), so the Admin App links them both
 
 &nbsp;
 
+### Controls you didn't ask for
+
+Requirements for an approval rarely say what happens if the Order changes afterwards, or if people approve their own requests. So these are built in:
+
+- **An Order is locked once it's submitted:** its Items and customer can't change
+- **You can't approve your own request**
+- **The record can't be rewritten:** who asked, who decided, when and why
+- **Only an admin changes the controls:** limits, settings and the process itself
+
+Each is a rule, so it holds on every path. Each is also listed in `ad-libs.md` as an assumption. To change one, say so in your requirements, for example "managers may approve their own Orders under 500".
+
+&nbsp;
+
 ### Working the queue
 
 **Approvers work from the task list,** filtered by status (the team queue) or by their own name (my work). Email is optional, for people who approve only occasionally. The task links to its subject, so no URL is needed.

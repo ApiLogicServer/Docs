@@ -23,10 +23,7 @@
       |             | **Cascade Add** to default foreign keys    | Add Line Items for *this* order | 
       | Customize | Use GenAI Vibe tools and/or your IDE   | Add new pages, controls, etc | 
 
-      > See status, at end. Prefer a ChatGPT-API-driven CLI generator instead? See the
-      > [Appendix: CLI Generator](#appendix-cli-generator-fallback) below — a fallback for
-      > environments with no AI assistant session available.
-
+      > See [Status](#appendix-status), at end.
 
 <br>
 
@@ -79,8 +76,9 @@ npm install
 npm start
 ```
 
-This is fast — a 6-table schema generates in a few minutes, not "6 min for northwind" via a
-remote API — because there's no per-resource network round-trip to a hosted model.
+**Expect this to take a while:** AI writes the screens table by table, and you wait again for each
+round of changes. So get the columns, types and relationships right in the Admin App first, where a
+change takes seconds.
 
 <br>
 
@@ -173,31 +171,3 @@ ApiLogicServer create --project_name=basic_demo --db_url=basic_demo
 3. Open the created app, and run it (F5) to explore the Automatic Admin App and the API
 4. Execute the Generation procedure as described above
 5. Proceed with the readme to explore business logic, MCP, customization, and integration
-
-<br>
-
-## Appendix: CLI Generator (fallback)
-
-Before AI assistants could generate apps directly inside your IDE session, this project
-shipped a CLI command that drove the same generation via the OpenAI API — one call per
-resource file, to stay under token limits for a single-shot completion. It still works, and
-is the right choice if your environment has no AI assistant session available (e.g. a
-walled-garden Codespaces setup with only a fixed tool, or a CI/scripted pipeline).
-
-Pre-reqs:
-
-1. An OpenAI API Key ([click here](WebGenAI-CLI.md#configuration){:target="_blank" rel="noopener"})
-2. Node
-
-```bash title="Create and Run React app (CLI, OpenAI-driven)"
-genai-logic genai-add-app --vibe --app-name=my-app-name
-cd ui/my-app-name
-npm install
-npm start
-```
-
-This can take a while (e.g., 6 min for northwind sample) — each resource file is a separate
-network round-trip to a hosted model. Produces the same output shape as direct AI-assistant
-generation above.
-
-
