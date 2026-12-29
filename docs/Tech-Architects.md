@@ -162,6 +162,19 @@ Requirements come from your own compliance specs, or AI can read the regulations
 
 ## Governance - Review... and *Proof*
 
+**What we mean by governance**
+
+You may be thinking of approvals, forms and procedures: people checking that the rules were followed.
+
+We mean something different: **it's built into the system.**
+
+* **Enforced:** the rules run on every transaction, whatever sent it.  Nobody has to remember to call them.
+* **Evidence:** a generated report shows each requirement, its rules, and the tests that ran them.
+
+You still approve.  But now you're approving five rules you can read, not 220 lines of code you can't.
+
+The [rules engine](#business-logic-rules-not-code) does the enforcing.  The rest of this section is about the **evidence**.
+
 Reading the rules isn't enough, and AI output doesn't verify itself.  Before anyone can approve deployment, they need evidence that the system does what it set out to do.
 
 That evidence is generated, **closing the loop** to show each requirement is tested, with verified rule execution:

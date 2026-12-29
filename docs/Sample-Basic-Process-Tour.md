@@ -1,6 +1,6 @@
 ---
 title: See It in Six Pictures
-version: 1.14 (12/28/2026) - pictures retaken with gla 0.1.4 (field tips, Help and Cards icons) and the current message rule. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
+version: 1.15 (12/28/2026) - pictures retaken for the demo's new wording; comparison table uses read, trust, maintain. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
 source: docs/Sample-Basic-Process-Tour.md
 Maintenance: if the demo's wording or the Admin App's look changes, retake images/basic_demo_process/tour-*.jpg (page area 1200 x 852, fresh data)
 ---
@@ -40,7 +40,9 @@ Sam, in sales, orders 10 Gadgets for Alice. Sam enters only a product and a quan
 
 **Think of a spreadsheet:** change one cell, and everything that depends on it updates. Rules do that for transactions, across tables.
 
-**Five requirements, five rules.** How it works:
+**Five requirements, five rules: that's all the code.** AI alone wrote about 220 lines, and *you* unravel the order and dependencies.
+
+How it works:
 
 - **AI** translates the requirements into rules, not code.
 - **At startup,** the rules engine finds the rules, and works out what depends on what. Nobody puts them in order.
@@ -52,7 +54,7 @@ Architects: this is [not a RETE engine](FAQ-RETE.md). It's built for transaction
 
 ## 3. The same rules cover every change
 
-![A table of changes to the Order, with the totals and balances after each one](images/basic_demo_process/tour-3-changes.jpg)
+![A table of changes to the Order, with the totals and balances after each one, and the two that AI-written code missed](images/basic_demo_process/tour-3-changes.jpg)
 
 Now edit the Order, change its product, delete an Item, or move it to another customer. **Which rules do we add? None.** In code, each change is another case to write and test. Here, the same five rules govern every path, automatically and consistently.
 
@@ -114,14 +116,13 @@ AI alone writes **code**. Here, AI writes **rules**, and a **rules engine** guar
 
 | For the five credit requirements | AI alone | AI + rules |
 |---|---|---|
-| **What you review** | About 220 lines of code | Five rules |
-| **How you check it** | Trace what runs when, and what depends on what | Read them: what you read is what runs |
-| **Order and dependencies** | Tangled into the code | Handled by the engine |
-| **A new kind of change**, such as moving an Order | Another case to think of, write and test | Already covered |
+| **Read** | About 220 lines of **tangled** code: you unravel the order and dependencies | Five rules: the engine handles the order and dependencies |
+| **Trust** | It missed two kinds of change, and the tests missed them too | What you read is what runs, on every change |
+| **Maintain** | Every new path is more code to write, check and untangle | Already covered |
 
 **Suppose AI alone gets it all right. How would you know?** The requirements are too little to review, because AI fills the gaps with guesses you don't see. The code is too much. **The rules are just right.**
 
-It's not just theory. In one test, we observed AI-written code miss two kinds of change: a new product on an Item, and an Order moved to another customer. Both were found only by asking about them.
+The two kinds of change it missed, in the one test we ran: a new product on an Item, and an Order moved to another customer. Both were found only by asking about them.
 
 See for yourself:
 
