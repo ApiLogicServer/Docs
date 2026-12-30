@@ -20,7 +20,9 @@ Description: Briefing
     * the *generated code* is too much, and too tangled - what runs when, and what depends on what, is buried in it.  **Hard to read and trust.**<br>:material-alert-outline: How can you govern what you can't read?
     * and you still need to prove it does what you asked - **testing is the new bottleneck**.<br>:material-alert-outline: How can you govern what you can't prove?
 
-    <br>**The answer: [Executable Requirements](#executable-requirements)** - requirements (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** for multi-table derivations and constraints, and actions like sending messages or email,<br>inside a **known enterprise architecture** (logic, security, API, messaging).  So you can adopt AI **prudently**:
+    <br>**How can an enterprise trust probabilistic AI?**  Have it write **rules you can read**, not a sea of code you can't check.  Then a **deterministic engine** runs them, every time.
+
+    **The answer: [Executable Requirements](#executable-requirements)** - requirements (from interviews, regulations, legacy code, etc.) become<br> **spreadsheet-like rules (not code)** for multi-table derivations and constraints, and actions like sending messages or email,<br>inside a **known enterprise architecture** (logic, security, API, messaging).  So you can adopt AI **prudently**:
 
     ![GenAI-Logic](images/architecture/tech-brief/genai-logic.png){: style="width:165px; clear:right" align=right }
 
@@ -81,7 +83,7 @@ Rules are spreadsheet-like expressions - a proven approach[^proven] - you can:
 
 AI creates rules at design time - runtime execution is **deterministic**.  Their readability facilitates *"human in the loop"* review to verify proper AI rule creation.[^models]  More on [how AI is used: authoring, not runtime](Project-AI-Enabled.md#how-ai-is-used-authoring-not-runtime){:target="_blank" rel="noopener"} (including context vs. prompt engineering, and why not RAG).
 
-**Probabilistic rules are an *"opt-in"*** (e.g. choose the [optimal supplier](Sample-ai-rules.md){:target="_blank" rel="noopener"}, subject to world conditions).  These rules operate at runtime.  The values are always subjected to the deterministic constraints.
+**AI at runtime is an *"opt-in"*** (e.g. choose the [optimal supplier](Sample-ai-rules.md){:target="_blank" rel="noopener"}, subject to world conditions).  **AI proposes, rules decide:** the same deterministic rules check its choice before anything is saved.
 
 <br>
 
