@@ -81,7 +81,7 @@ Review the AI's work either way, as you would any engineer's.
 
 About 3 minutes, and nothing to build. In one window: a live system, a map of the work, and a guide.
 
-1. Press **F5**, and enter the project's folder: `samples/basic_demo_process`
+1. Press **F5**, then **Enter**. It suggests the project's folder: `samples/basic_demo_process`
 2. On the page that opens, click **Run the Live Demo**
 
 <!-- CODESPACES-ONLY-START
