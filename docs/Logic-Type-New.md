@@ -123,7 +123,7 @@ A rule type pays off when every project can use it.  Either:
 
 * **Package it** (a pip package your projects install), or
 
-* **Ship it in your organization's project template**, so every new project has it: see [Extensible Scaffold](Project-Existing-DB.md#extensible-scaffold-context-engineering){:target="_blank" rel="noopener"}.  Add a training file describing it to the same template (or the Manager's `system/project_context_engineering/`), so the AI Assistant uses your rule when a requirement calls for it.
+* **Ship it in your organization's project template**, so every new project has it: see [Extensible Scaffold](Project-Existing-DB.md#extensible-scaffold-context-engineering){:target="_blank" rel="noopener"}.  Add a context file describing it to the same template (or the Manager's `system/project_context_engineering/`), so the AI Assistant uses your rule when a requirement calls for it.
 
 &nbsp;
 

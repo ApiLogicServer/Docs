@@ -127,7 +127,7 @@ This is a sophisticated system, requiring a multi-year efforts using traditional
 
 The project creation process starts with the prompt above; Copilot processes it as follows:
 
-1. Invokes AI, which, under the guidance of Context Engineering (see `docs/training`), computes the data model and builds a sqlite database:
+1. Invokes AI, which, under the guidance of Context Engineering (see `docs/context`), computes the data model and builds a sqlite database:
 
     ![allo-dept-gl-db](images/allocation/allo-dept-gl/allo_dept_gl_db.png)
 

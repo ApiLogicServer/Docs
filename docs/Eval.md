@@ -215,7 +215,7 @@ Traditional pitches force you through a predetermined flow. With AI evaluation, 
 <summary>When you bootstrapped your AI with those URLs, you gave it thousands of lines of training materials</summary>
 
 - **`copilot-instructions.md`** - The bootstrap/entry point for architecture understanding
-- **`docs/training/` folder** - Additional materials (LogicBank API reference, testing guide, architecture deep-dives)
+- **`docs/context/` folder** - Additional materials (LogicBank API reference, testing guide, architecture deep-dives)
 
 Here's what makes them credible - and why your AI will recognize genuine technical understanding vs. marketing claims.
 

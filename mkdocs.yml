@@ -71,16 +71,16 @@ nav:
       - "Agile Tutorial": Tutorial-Agile.md
       - "AI - ChatGPT, Agile": Tutorial-AI.md
       - "Sample Systems": Data-Model-Examples.md
-  - 1. Create/Manage Projects:
-    - "Fitting Your Workflow": WorkFlow.md
-    - "Manager": Manager.md
-    - "Executable Reqmts": Exec-Reqmts.md
-    - "Create - New DB (use AI)": Project-Create-Copilot.md
-    - "Create - Existing DB": Project-Existing-DB.md
+  - 1. Build and Manage Projects:
+    - "Building from Requirements": Build-From-Requirements.md
     - "AI-Enabled Projects": Project-AI-Enabled.md
-    - "Model Driven": Tech-DSL.md
-    - "Project Web Studio": Genai-logic-web-studio.md
-    - "Create with Gen/AI on Web": WebGenAI-create.md
+    - "Executable Requirements": Exec-Reqmts.md
+    - "From an Existing Database": Project-Existing-DB.md
+    - "Manager": Manager.md
+    - "Codespaces (no install)": Genai-logic-web-studio.md
+    - Design Goals:
+      - "Your Words, Your IDE": Design-Goals.md
+      - "Model Driven": Tech-DSL.md
     - Managing your Project:
       - "Project Structure": Project-Structure.md
       - "Customize Using Your IDE": IDE-Customize.md
@@ -89,6 +89,7 @@ nav:
       - "Builders": Project-Builders.md
       - "Project Governance Report ⚗️": IDE-Health-Check.md
       - "Rebuild": Project-Rebuild.md
+      - "Rebuild Test Data": IDE-Rebuild-Test-Data.md
   - 2. Apps:
     - Automatic Admin App:
       - "Automatic Admin App": Admin-Tour.md
@@ -209,14 +210,6 @@ nav:
     - "What is GenAI-Logic": Architecture-What-Is-GenAI.md
     - "Project Operation": Architecture-Project-Operation.md
     - "Declarative Automation": Architecture-Declarative-Automation.md
-  - WebGenAI:
-    - "WebGenAI Website": WebGenAI.md
-    - "WebGenAI Installation": WebGenAI-install.md      
-    - "WebGenAI Verification": WebGenAI-verify.md      
-    - "GenAI CLI": WebGenAI-CLI.md      
-    - "Import / Merge WebGenai": IDE-Import-WebGenAI.md
-    - "Rebuild Test Data": IDE-Rebuild-Test-Data.md
-    - "Sample": Sample-Genai.md
   - Internals:
     - "Internal Dev Procedures": Architecture-Internals.md
     - "Admin App Architecture": Architecture-admin-app-reuse.md

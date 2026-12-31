@@ -152,7 +152,7 @@ def step_impl(context, name, balance, limit):
    context.customer_map[customer_name] = {'id': customer_id}
    ```
 
-5. **Use unique test data** (see Rule #0 in `docs/training/testing.md`):
+5. **Use unique test data** (see Rule #0 in `docs/context/testing.md`):
    ```python
    unique_name = f"TestCustomer {int(time.time() * 1000)}"
    ```
@@ -237,7 +237,7 @@ unique_name = f"Bob {int(time.time() * 1000)}"
 response = requests.post(f'/api/Customer/', json={...})
 ```
 
-See `docs/training/testing.md` for comprehensive testing patterns and common pitfalls.
+See `docs/context/testing.md` for comprehensive testing patterns and common pitfalls.
 
 ### Optimistic Locking Considerations
 
@@ -285,7 +285,7 @@ Use `python check_step_order.py` to verify correct ordering.
 
 **Solution:** Use timestamps in test data names: `f"Customer {int(time.time() * 1000)}"`
 
-See Rule #0 in `docs/training/testing.md` for comprehensive guidance.
+See Rule #0 in `docs/context/testing.md` for comprehensive guidance.
 
 &nbsp;&nbsp;
 
@@ -296,7 +296,7 @@ See Rule #0 in `docs/training/testing.md` for comprehensive guidance.
 - **Phase 1 (CRUD):** Test individual operations (POST, PATCH, DELETE) for granular rule testing
 - **Phase 2 (Custom APIs):** Test complete business transactions using custom API endpoints
 
-See `docs/training/testing.md` for the complete decision tree.
+See `docs/context/testing.md` for the complete decision tree.
 
 ### Custom API Testing
 
@@ -324,7 +324,7 @@ When testing custom business APIs (e.g., OrderB2B), remember to include both `"m
 
 ## Additional Resources
 
-- **Complete Testing Guide:** `docs/training/testing.md` (1755 lines of AI training material)
+- **Complete Testing Guide:** `docs/context/testing.md` (1755 lines of AI training material)
 - **Behave Official Docs:** [behave.readthedocs.io](https://behave.readthedocs.io/en/stable/tutorial.html)
 - **BDD Introduction:** [Introducing BDD](http://dannorth.net/introducing-bdd/)
 - **API Logic Server Docs:** [apilogicserver.github.io/Docs](https://apilogicserver.github.io/Docs/)

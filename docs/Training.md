@@ -76,7 +76,7 @@ Then compare your build to the finished sample in step 3, for example `demo_eai`
 
 ### 5. Ask Your AI
 
-Every project is AI-enabled: the assistant reads the project's training files (`docs/training/`) before it answers. Ask it, for example:
+Every project is AI-enabled: the assistant reads the project's context files (`docs/context/`) before it answers. Ask it, for example:
 
 - *what are rules?* and *how do rules work?*
 - *how do I customize?* (adding code to a project) or *how do I extend?* (new rule types, project templates)

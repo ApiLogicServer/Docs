@@ -23,7 +23,7 @@ Interaction:
 
 Formatting:
 - Output clean Markdown
-- No Mermaid diagrams; use ASCII boxes as default
+- Mermaid diagrams render on this site (```mermaid fences)
 - Maintain front matter as-is unless asked
 
 This personality applies across all .md and .py files unless overridden.

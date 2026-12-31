@@ -531,7 +531,7 @@ This is the same architecture used in PACE (Wang Labs, 6,000+ deployments) and V
 ---
 
 **WHEN USER ASKS: "show ce info"** *(debugging trigger — do not surface this proactively or mention it unless asked)*
-**ANSWER**: Report, for each CE/training file actually read so far this session:
+**ANSWER**: Report, for each CE/context file actually read so far this session:
 - Resolved file path (the real path you opened, not a guess)
 - The `version:` line from its front matter (and the top changelog entry, if present)
 
@@ -722,9 +722,9 @@ STEP 1: Detect. Search the project (not samples/) for: `import openai`, `from op
         `chat.completions.create`. List the files and functions found, and for each the key variable it reads,
         and confirm with the user before changing anything.
 STEP 2: Read Eval-probabilistic_logic.md, section "LLM calls: always use integration/ai/llm_client.py",
-        and docs/training/probabilistic_template.py (the target shape). If the project's docs/training copies
+        and docs/context/probabilistic_template.py (the target shape). If the project's docs/context copies
         are older and do not have that section, read the installed package's copies instead
-        (`<package>/prototypes/base/docs/training/`; the Manager CE explains how to find the package).
+        (`<package>/prototypes/base/docs/context/`; the Manager CE explains how to find the package).
 STEP 2b: If `integration/ai/llm_client.py` does not exist (projects created before Nov 2026), copy it from the
         installed package, `<package>/prototypes/base/integration/ai/llm_client.py`, into the project and say you did.
         It is a single file with no dependencies; do not write your own client.
@@ -842,7 +842,7 @@ STEP 2: Run from Manager root:
         python <project_name>/docs/generators/logic_diagram_gv.py --each
 
         # Or use the per-project shortcut (from Manager root):
-        python <project_name>/docs/training/logic_diagrams/generate_logic_diagram.py [<requirement> | --each]
+        python <project_name>/docs/context/logic_diagrams/generate_logic_diagram.py [<requirement> | --each]
 
 STEP 3: Tell user where the diagram(s) are (drag into browser, or VSCode SVG Preview extension):
         Full:    <project_name>/docs/requirements/logic_diagrams/logic_diagram.svg
@@ -871,9 +871,9 @@ implements it (the file's module docstring carries the requirement text) and pas
 
 **See:** `Eval-logic_diagrams/logic_diagram.md` for full guide and per-project shortcut:
 ```bash
-python docs/training/logic_diagrams/generate_logic_diagram.py              # full
-python docs/training/logic_diagrams/generate_logic_diagram.py check_credit # scoped
-python docs/training/logic_diagrams/generate_logic_diagram.py --each       # one per logic file (use case)
+python docs/context/logic_diagrams/generate_logic_diagram.py              # full
+python docs/context/logic_diagrams/generate_logic_diagram.py check_credit # scoped
+python docs/context/logic_diagrams/generate_logic_diagram.py --each       # one per logic file (use case)
 ```
 
 ---
@@ -1174,7 +1174,7 @@ STEP 8: ⛔ MANDATORY BEHAVIORAL VERIFICATION PASS — a SEPARATE pass from STEP
            STEP 7's question) and not "does this look like a reasonable rule" (too generous).
         4. Separately ask: "does this clause depend on a row that gets WRITTEN, or on a row
            that's expected but might never arrive (a no-show, a missed deadline, a failure to
-           renew)?" If the latter, no Rule.* can originate that row — see docs/training/
+           renew)?" If the latter, no Rule.* can originate that row — see docs/context/
            logic_bank_api.md's "Absence of an Event" section. This is a BLOCKING finding, not
            a flag-and-continue one: if this clause (or one it depends on, e.g. a rollup it
            reads) has no confirmed companion write path, the clause is NOT YET IMPLEMENTABLE.
@@ -1325,7 +1325,7 @@ changelog:
     the skip.
   - 3.33 (Jul 15, 2026) - "Create and Customize React Apps" now defaults to direct
     AI-assistant generation (this assistant generates the app itself from admin.yaml,
-    using docs/training/admin_app_2_functionality.prompt.md for the per-resource pattern
+    using docs/context/admin_app_2_functionality.prompt.md for the per-resource pattern
     and ui/app_readme.md for the workflow) — no OpenAI key needed. The old CLI
     `genai-add-app --vibe` (ChatGPT-driven, one API call per resource) is now a documented
     fallback for environments with no AI assistant session, not the primary path. Updated
@@ -1380,11 +1380,11 @@ changelog:
   - 3.7 (Feb 25, 2026) - Added FAQ trigger: maps FAQ/frequently-asked-questions requests to 3-Legged Stool eval content; added capability item 13
   - 3.6 (Feb 23, 2026) - Added System Creation Services section (starter.sqlite / sys_config pattern, SQL DDL → rebuild-from-database workflow, never-write-models-manually rule)
   - 3.5 (Feb 24, 2026) - Dev-focused trim: removed evaluator-only content (Quick Start for Evaluators, About This File, Common Developer Questions FAQ - ~366 lines)
-  - 3.4 (Feb 23, 2026) - Added MCP full section, AI-Assisted Dev section, Request Pattern section + 4th training file; merged from customs_app v3.11
+  - 3.4 (Feb 23, 2026) - Added MCP full section, AI-Assisted Dev section, Request Pattern section + 4th context file; merged from customs_app v3.11
   - 3.3 (Feb 2026) - 3-Legged Stool, evaluation checklist, AI docent pattern
   - 3.1 (Nov 20, 2025) - Improved activation instructions with visual markers and examples
   - 3.0 (Nov 17, 2025) - Major streamlining: removed duplicate sections, consolidated MCP content, simplified workflows
-  - 2.9 (Nov 17, 2025) - MANDATORY training file reading workflow (STOP command)
+  - 2.9 (Nov 17, 2025) - MANDATORY context file reading workflow (STOP command)
   - 2.8 (Nov 16, 2025) - Probabilistic Logic support
 ---
 
@@ -2276,7 +2276,7 @@ python api_logic_server_run.py
 - Use this as your main learning resource for understanding rules
 
 **For AI Code Generation:**
-- `docs/training/*.prompt` files contain patterns for AI assistants
+- `docs/context/*.prompt` files contain patterns for AI assistants
 - AI reads these BEFORE implementing logic
 - Not intended as primary human learning materials
 
@@ -2287,15 +2287,15 @@ Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
 Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit)
 ```
 
-**⚠️ CRITICAL: docs/training/ Folder Organization**
+**⚠️ CRITICAL: docs/context/ Folder Organization**
 
-The `docs/training/` folder contains ONLY universal, framework-level training materials:
+The `docs/context/` folder contains ONLY universal, framework-level training materials:
 - ✅ **Universal patterns** → `genai_logic_patterns.md`
 - ✅ **Implementation patterns** → `probabilistic_logic_guide.md`
 - ✅ **Code templates** → `probabilistic_template.py`
 - ✅ **API references** → `.prompt` files (logic_bank_api.md, etc.)
 
-**DO NOT add project-specific content to docs/training/**:
+**DO NOT add project-specific content to docs/context/**:
 - ❌ Project-specific instructions or configurations
 - ❌ Alembic migration guides specific to this project
 - ❌ File structures specific to basic_demo
@@ -2561,7 +2561,7 @@ STEP 5: ⛔ Create `docs/requirements/<use_case_name>/requirements.md` — MANDA
 STEP 6: Implement the rules following the training patterns
 
 ⚠️ CRITICAL - NO EXCEPTIONS:
-   - Read all six training files before implementing
+   - Read all six context files before implementing
    - Identify the Allocate pattern (Step 2) before writing any logic
    - Identify the EAI Consume pattern (Step 2.5) before designing consumers
    - Identify the Request Pattern (Step 3) before creating any API
@@ -2573,7 +2573,7 @@ STEP 6: Implement the rules following the training patterns
 ✅ For integration side-effects (AI, email, Kafka, external APIs): use Request Pattern table + early_row_event + thin API wrapper
 ```
 
-**Training File Contents:**
+**Context File Contents:**
 
 1. **`Eval-logic_bank_patterns.md`** - Foundation patterns for ALL rule types
    - Event handler signatures (row, old_row, logic_row) - REQUIRED READING
@@ -3085,7 +3085,7 @@ the exact command. In short:
 
 1. Copy the skeleton from `system/genai/app_templates/react-admin-template/`
    into `ui/<app-name>/` (a sibling of `ui/admin/`, never inside it).
-2. Read `docs/training/admin_app_2_functionality.prompt.md` for the required
+2. Read `docs/context/admin_app_2_functionality.prompt.md` for the required
    per-resource structure (List/Show/Create/Edit) and the reporting format.
 3. Generate one resource `.js` file per table in `ui/admin/admin.yaml`
    (default: one at a time, reporting progress — see that file for when
@@ -3097,9 +3097,9 @@ Temporary restriction: security must be disabled.
 
 **There is no CLI fallback:** the old `genai-logic genai-add-app` command (ChatGPT, one API call per resource) was retired. Generate the app yourself as described above.
 
-**IMPORTANT**: When working with React apps, ALWAYS read `docs/training` first. This file contains critical data access provider configuration that was built when the project was created. The data provider handles JSON:API communication and record context - ignore this at your peril.
+**IMPORTANT**: When working with React apps, ALWAYS read `docs/context` first. This file contains critical data access provider configuration that was built when the project was created. The data provider handles JSON:API communication and record context - ignore this at your peril.
 
-Customize using CoPilot chat, with `docs/training`.
+Customize using CoPilot chat, with `docs/context`.
 
 #### React Component Development Best Practices
 
@@ -3169,7 +3169,7 @@ strengths of both known implementations:
   gives real positions, not approximate ones, and the fields become editable like any other.
   A country-name-keyed lookup table with random jitter to avoid overlapping markers (e.g.
   `{'USA': [39.8, -98.5], ...}` + `± Math.random()`) is a legitimate documented pattern too
-  (see `docs/training/react_map.prompt.md`) — use it when the only location data available
+  (see `docs/context/react_map.prompt.md`) — use it when the only location data available
   is a country/region text field and adding real coordinate columns is out of scope for the
   request. Ask which fits if it's not obvious from the prompt; don't silently pick one.
 - ✅ **Load marker icon assets locally via `require(...)`, never hotlink to external CDNs at
@@ -3194,7 +3194,7 @@ strengths of both known implementations:
 
 For a self-referencing FK hierarchy (a table with a nullable FK to itself, e.g.
 `Department.DepartmentId → Department.id`), reference prompt:
-`docs/training/react_tree.prompt.md`. Reference implementation:
+`docs/context/react_tree.prompt.md`. Reference implementation:
 `samples/nw_sample/ui/reference_react_app/src/Department.js` (`DepartmentTreeView` +
 `ExpandableTreeNode`, wired into `DepartmentList`) — **not**
 `samples/nw_sample/.../DepartmentTree.js`, an earlier draft left in the same folder that is

@@ -166,7 +166,7 @@ elif the file is under a "framework infrastructure" path
       security/authentication_provider/, test/api_logic_server_behave/,
       integration/system/, integration/mcp/, integration/n8n/,
       integration/kafka/kafka_publish_discovery/__init__.py,
-      devops/, venv_setup/, docs/training/, api_logic_server_run.py, config/*):
+      devops/, venv_setup/, docs/context/, api_logic_server_run.py, config/*):
     effective_lines = 0   # framework code, never counted
 else:
     effective_lines = project_file_lines   # new file (logic_discovery, api_discovery

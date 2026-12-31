@@ -155,7 +155,7 @@ Customization changes a system; extensibility changes how systems get built.
 
 * **Your organization's project template:** projects are created from a [system-supplied prototype](https://github.com/ApiLogicServer/ApiLogicServer-src/tree/main/api_logic_server_cli/prototypes/base){:target="_blank" rel="noopener"}.  `genai-logic create --from_git=<git url or directory>` overlays your own files on it.  Name it once in the Manager's `system/config/default_from_git.txt`, and every project gets it.  See [Extensible Scaffold](Project-Existing-DB.md#extensible-scaffold-context-engineering){:target="_blank" rel="noopener"}.
 
-* **Your training files:** files in the Manager's `system/project_context_engineering/` are copied into every new project's `docs/training/`, extending what the AI Assistant is taught.  See [Extend Context Engineering](Project-AI-Enabled.md#extend-context-engineering){:target="_blank" rel="noopener"}.
+* **Your context files:** files in the Manager's `system/project_context_engineering/` are copied into every new project's `docs/context/`, extending what the AI Assistant is taught.  See [Extend Context Engineering](Project-AI-Enabled.md#extend-context-engineering){:target="_blank" rel="noopener"}.
 
 * **Extra build steps:** `--extended_builder=your_builder.py` runs your code as part of project creation.  See [Project Builders](Project-Builders.md){:target="_blank" rel="noopener"}.
 

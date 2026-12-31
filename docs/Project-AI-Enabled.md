@@ -2,7 +2,7 @@
 
     Every project created by GenAI-Logic includes comprehensive training materials, readme's with code examples, and integration points that work seamlessly with GitHub Copilot, Claude, ChatGPT, and other AI assistants.
 
-    Projects are pre-created with `.github/copilot-instructions.md`, AI training documents (`docs/training`), and working code examples that serve as a ***"message in a bottle"*** for AI assistants — no more explaining your project structure from scratch.
+    Projects are pre-created with `.github/copilot-instructions.md`, AI training documents (`docs/context`), and working code examples that serve as a ***"message in a bottle"*** for AI assistants — no more explaining your project structure from scratch.
 
     **Where AI helps most:**
 
@@ -218,7 +218,7 @@ Please load `.github/copilot-instructions.md`
 Your project includes comprehensive training materials that serve as a "message in a bottle" for AI assistants:
 
 1. **`.github/copilot-instructions.md`** - this is the "message in a bottle" that enabled your AI Assitant to understand GenAI-Logic projects, and deliver the services above
-2. **`docs/training/`** - AI training documents with detail examples and patterns
+2. **`docs/context/`** - AI training documents with detail examples and patterns
 3. **`readme.md`** - Project overview with quick start instructions
 4. **Code examples** - real working examples in the `readme's` throughout the project
 
@@ -256,24 +256,24 @@ Given AI understanding of your project per Context Engineering, it can also prov
 
 Not sure what's possible? Ask *"what can you help me with?"* — Context Engineering answers with a concrete, numbered menu (add logic, customize the API, build custom UIs, add security, write tests) instead of a black-box guess.
 
-Ask *"how do I customize or extend this?"* to learn the difference between **customization** (adding code to a project) and **extensibility** (extending the automation itself: new rule types, your organization's project template, your own training files), and to be walked through the one you pick.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, and for a summary of where each kind of customization goes in a project, [Customization Points](IDE-Customize.md#customization-points){:target="_blank" rel="noopener"}.
+Ask *"how do I customize or extend this?"* to learn the difference between **customization** (adding code to a project) and **extensibility** (extending the automation itself: new rule types, your organization's project template, your own context files), and to be walked through the one you pick.  See [Customize and Extend](Project-Structure.md#customize-and-extend){:target="_blank" rel="noopener"}, and for a summary of where each kind of customization goes in a project, [Customization Points](IDE-Customize.md#customization-points){:target="_blank" rel="noopener"}.
 
 <br>
 
 #### Extend Context Engineering
 
-Project Context Engineering is used to direct AI to create rules not code, as well as a (large) number of generation directives (EAI, test creation, etc.).  It is stored in your project at `docs/training/`.
+Project Context Engineering is used to direct AI to create rules not code, as well as a (large) number of generation directives (EAI, test creation, etc.).  It is stored in your project at `docs/context/`.
 
 It is created by the base scaffold, and can be extended by overlays in the manager or github using `genai-logic create --from-git=<url>` on project creation.  For more information, see [project creation](Project-Existing-DB.md/#extensible-scaffold-context-engineering){:target="_blank" rel="noopener"}.
 
-Manager overlays are placed in the manager root at (`system/project_context_engineering/`), and are copied over every newly created project's `docs/training/`.  Use these for training file additions or overrides, applied on top of default scaffold and any `--from_git` overlay. 
+Manager overlays are placed in the manager root at (`system/project_context_engineering/`), and are copied over every newly created project's `docs/context/`.  Use these for context file additions or overrides, applied on top of default scaffold and any `--from_git` overlay. 
 
 ![ext-pce](images/manager/Project-CE.png)
 
-**Example: your own logic patterns.** The AI recognizes [logic patterns](Logic.md#logic-patterns-name-them-in-your-requirements){:target="_blank" rel="noopener"} in requirements, even when a requirement doesn't name them, from the table in each project's `docs/training/logic_patterns.md`. To teach it a pattern from your domain:
+**Example: your own logic patterns.** The AI recognizes [logic patterns](Logic.md#logic-patterns-name-them-in-your-requirements){:target="_blank" rel="noopener"} in requirements, even when a requirement doesn't name them, from the table in each project's `docs/context/logic_patterns.md`. To teach it a pattern from your domain:
 
 1. Create `system/project_context_engineering/logic_patterns_<your name>.md` in the Manager, for example `logic_patterns_acme.md`.
-2. Add a table with the same columns as [`logic_patterns.md`](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/base/docs/training/logic_patterns.md){:target="_blank" rel="noopener"}: the pattern, how a requirement says it, what else sounds like it, the construct to use, and where it is explained.
+2. Add a table with the same columns as [`logic_patterns.md`](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/base/docs/context/logic_patterns.md){:target="_blank" rel="noopener"}: the pattern, how a requirement says it, what else sounds like it, the construct to use, and where it is explained.
 
 Your rows are added to the standard ones, and a row with the same pattern name replaces the standard row. Because you add a file rather than replacing `logic_patterns.md`, your projects still get new standard patterns as they are added.
 
@@ -328,7 +328,7 @@ no separate governance layer for AI.
 |---|---|---|
 | **When** | Design time | Runtime, in a few narrow places |
 | **Who uses it** | Your IDE coding assistant | The running system |
-| **What it is** | The project's `.github/copilot-instructions.md` and `docs/training/`: how to build rules, tests, integrations | Prompts in code: AI rules, the MCP client (natural language to API calls), WebGenAI |
+| **What it is** | The project's `.github/copilot-instructions.md` and `docs/context/`: how to build rules, tests, integrations | Prompts in code: AI rules, the MCP client (natural language to API calls), WebGenAI |
 | **Why it is safe** | Versioned with the project; the assistant's output is rules a person reviews | The LLM's answer is checked by rules before anything commits |
 
 CE is the main use of AI here: it steers a general-purpose coding assistant to produce rules, not procedural code, and
@@ -348,7 +348,7 @@ not used here, on purpose:
   Sections load by trigger (for example, "create tests" loads the testing guide), so the cost stays bounded.
 * **The project's own context is its code.** The assistant reads `models.py`, the logic files and the requirements
   directly. There is no index to build, and none to go stale.
-* **It is versioned with the project.** The guidance a project was built with ships in its `docs/training/`, so what
+* **It is versioned with the project.** The guidance a project was built with ships in its `docs/context/`, so what
   the AI followed can be read, changed and reviewed like any other source file.
 
 &nbsp;

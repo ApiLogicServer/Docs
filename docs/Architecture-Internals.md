@@ -128,8 +128,8 @@ genai-logic/                              # user manager (pip install + genai-lo
 
 - Manager-level `copilot-instructions.md` - How to CREATE projects
 - Project-level `copilot-instructions.md` - How to EXTEND/CUSTOMIZE projects
-- `docs/training/logic_bank_api.prompt` - LogicBank API reference (in each project)
-- `docs/training/testing.md` - Behave testing guide (1755 lines, in each project)
+- `docs/context/logic_bank_api.prompt` - LogicBank API reference (in each project)
+- `docs/context/testing.md` - Behave testing guide (1755 lines, in each project)
 
 **For End Users:**
 

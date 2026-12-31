@@ -119,7 +119,7 @@ When adding new training materials:
 1. **Choose the right file:**
    - Universal patterns → `genai_logic_patterns.md`
    - Implementation patterns → `probabilistic_logic_guide.md`
-   - Project-specific → Keep outside `docs/training/` folder
+   - Project-specific → Keep outside `docs/context/` folder
 
 2. **Keep separation clear:**
    - Don't mix framework patterns with project specifics

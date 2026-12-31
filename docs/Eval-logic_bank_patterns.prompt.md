@@ -18,8 +18,8 @@ This document contains general patterns for working with LogicBank rules.
 These patterns apply to ALL rule types (deterministic and probabilistic).
 
 For specific rule APIs, see:
-- `docs/training/logic_bank_api.prompt` - Deterministic rules (sum, count, formula, constraint, etc.)
-- `docs/training/logic_bank_api_probabilistic.prompt` - Probabilistic rules (AI value computation)
+- `docs/context/logic_bank_api.prompt` - Deterministic rules (sum, count, formula, constraint, etc.)
+- `docs/context/logic_bank_api_probabilistic.prompt` - Probabilistic rules (AI value computation)
 
 ---
 
@@ -192,7 +192,7 @@ COMMON USE CASES:
 PATTERN 4: Rule API Syntax Reference
 =============================================================================
 
-Always consult docs/training/logic_bank_api.prompt for complete API details.
+Always consult docs/context/logic_bank_api.prompt for complete API details.
 
 COMMON PARAMETERS BY RULE TYPE:
 
@@ -437,8 +437,8 @@ SUMMARY: Quick Reference
 7. **Testing**: logic_row.log(), check old_row, use is_inserted/updated/deleted
 
 For rule-specific APIs and examples:
-- Deterministic rules → docs/training/logic_bank_api.prompt
-- Probabilistic rules → docs/training/logic_bank_api_probabilistic.prompt
+- Deterministic rules → docs/context/logic_bank_api.prompt
+- Probabilistic rules → docs/context/logic_bank_api_probabilistic.prompt
 
 ---
 

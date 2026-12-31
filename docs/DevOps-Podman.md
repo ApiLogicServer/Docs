@@ -155,7 +155,7 @@ Without these, the app runs in debug/fallback mode only (no Kafka consumer activ
 Run the project's Behave tests (the server must be running on port 5656, with Kafka enabled in `config/default.env`).
 Live sends are asynchronous, so the tests poll the blob table before asserting.
 To start from a clean state, and to see where a message ended up, follow
-"Verifying a subscribe pipeline" in the project's `docs/training/eai_subscribe.md`.
+"Verifying a subscribe pipeline" in the project's `docs/context/eai_subscribe.md`.
 
 ---
 

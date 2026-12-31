@@ -50,7 +50,7 @@ You will find coding assistants can be helpful, playful, and even empathetic:
 
 * **Your organization's project template** - `--from_git`, or once for all projects in the Manager's `system/config/default_from_git.txt`
 
-* **Your training files** - the Manager's `system/project_context_engineering/`, copied into every new project
+* **Your context files** - the Manager's `system/project_context_engineering/`, copied into every new project
 
 * **Extra build steps** - `--extended_builder` ([Project Builders](Project-Builders.md){:target="_blank" rel="noopener"})
 

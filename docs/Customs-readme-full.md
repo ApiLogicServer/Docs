@@ -298,7 +298,7 @@ So, we loaded the Context Engineering, and re-built.  Claude produced poor resul
 * data model errors (non-autonumber primary keys for `SurtaxOrder` and `SurtaxLineItem`)
 * business logic still written as procedural code rather than declarative rules
 
-This was because the CE (Context Engineering) was provided for WebGenAI, but not Copilot.  So we created `docs/training/subsystem_creation.md` with data model and rules training.
+This was because the CE (Context Engineering) was provided for WebGenAI, but not Copilot.  So we created `docs/context/subsystem_creation.md` with data model and rules training.
 
 <br>
 

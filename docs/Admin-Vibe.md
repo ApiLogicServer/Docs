@@ -65,7 +65,7 @@ Create a new react app named my-app-name from ui/admin/admin.yaml.
 Your assistant copies a deterministic skeleton (package.json, data provider, base
 components — no AI needed for this part), then generates one resource file per table in `admin.yaml`
 (List/Show/Create/Edit for each), then wires `App.js`. See `ui/app_readme.md` and
-`docs/training/admin_app_2_functionality.prompt.md` in your project for the exact pattern
+`docs/context/admin_app_2_functionality.prompt.md` in your project for the exact pattern
 and reporting format.
 
 Then:

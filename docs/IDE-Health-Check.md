@@ -346,7 +346,7 @@ up is healthier than one at 4.0 trending down. Run health checks after each
 significant release and track direction.
 
 For full governance policy, score thresholds, and manager roll-up guidance,
-see `docs/training/governance.md` in any created project.
+see `docs/context/governance.md` in any created project.
 
 &nbsp;
 
@@ -354,10 +354,10 @@ see `docs/training/governance.md` in any created project.
 
 | File | Purpose |
 |---|---|
-| `docs/training/health_check.md` | AI instructions — scoring algorithm, detection patterns, fix protocol |
-| `docs/training/governance.md` | Human policy — thresholds, red flags, portfolio view, Versata baseline |
-| `docs/training/logic_diagrams/logic_diagram.md` | Logic flow diagram guide — how to read, how to generate |
-| `docs/training/logic_diagrams/generate_logic_diagram.py` | Per-project convenience script |
+| `docs/context/health_check.md` | AI instructions — scoring algorithm, detection patterns, fix protocol |
+| `docs/context/governance.md` | Human policy — thresholds, red flags, portfolio view, Versata baseline |
+| `docs/context/logic_diagrams/logic_diagram.md` | Logic flow diagram guide — how to read, how to generate |
+| `docs/context/logic_diagrams/generate_logic_diagram.py` | Per-project convenience script |
 | `docs/generators/logic_diagram_gv.py` | Generator (in each project; run from the project root) |
 | `samples/portfolio_governance_report.md` | Cross-project health check for all Manager samples |
 | `samples/nw_sample/nw_sample_governance_report.md` | Single-project example (with rules) |

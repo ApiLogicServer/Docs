@@ -17,7 +17,7 @@ hide:
 
     * **[An Admin App](Admin-Tour.md){:target="_blank" rel="noopener"} -** multi-page, multi-table, with automatic joins
 
-    The `genai-logic genai` CLI command creates a customizable / executable API Logic Project **and a new database**, from an NL prompt.  For more information, see [WebGenAI CLI](WebGenAI-CLI){:target="_blank" rel="noopener"}.
+    It takes seconds and needs no AI. Then add your logic: say "implement reqs" with your requirements ([Building from Requirements](Build-From-Requirements.md)), or write rules in your IDE.
 
     Customize the project in your IDE to add custom endpoints, rules and Python for logic and security.  Projects are fully configured for development (e.g. run configurations) and deployment (e.g., image creation, env variables).
 
@@ -66,19 +66,9 @@ als create --project-name=sample_ai --from-model=sample_ai.py --db-url=sqlite
 
 &nbsp;
 
-## `genai-logic genai` (new db)
+## No database yet?
 
-The key `genai-logic genai` options are:
-
-* `--using` identifies the prompt file name
-
-* `--project_name` defines the directory created for your project (optional)
-
-Discover other options with `genai-logic create --help`.
-
-Discover other commands with `genai-logic --help`.
-
-The key files that drive execution are described below.  Note they are models - instead of lengthy generated code (*what*), they are Python declarations of ***how***.
+Describe the system instead, and AI designs the database with the rest: see [Building from Requirements](Build-From-Requirements.md).
 
 &nbsp;
 
@@ -86,11 +76,11 @@ The key files that drive execution are described below.  Note they are models - 
 
 &nbsp;
 
-In addition to CLI commands, you might it simpler to use your AI Assistant (e.g., Copilot).
+Your AI assistant runs the command for you, and then builds your requirements on the project.
 
 ### CLI Shortcut (Manager)
 
-Copilot in the Manager will create run the CLI for you with commands such as:
+In the Manager, ask for example:
 
 ```bash title="Create from Copilot"
 create a project from basic_demo in samples/dbs

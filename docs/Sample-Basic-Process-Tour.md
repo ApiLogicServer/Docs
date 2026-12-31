@@ -1,6 +1,6 @@
 ---
 title: See It in Six Pictures
-version: 1.17 (12/29/2026) - picture 6 retaken: the requirement and its rules now come from the report (Requirements in detail). 1.16 - six new pictures and text, for the demo's new story: read, trust, maintain, then the organization and the evidence. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
+version: 1.18 (12/30/2026) - six pictures retaken, and two lines of text, for the demo's new wording (This prompt is all you write; Asked you, where it wasn't sure). 1.17 - picture 6 retaken: the requirement and its rules now come from the report (Requirements in detail). 1.16 - six new pictures and text, for the demo's new story: read, trust, maintain, then the organization and the evidence. Screenshots of the demo in samples/basic_demo_process (ui/tour/index.html)
 source: docs/Sample-Basic-Process-Tour.md
 Maintenance: if the demo's wording or the Admin App's look changes, retake images/basic_demo_process/tour-*.jpg (page area 1280 x 800, saved at 1200 x 750, fresh data). If Simple Browser or a browser shows old pictures, reload
 ---
@@ -20,7 +20,7 @@ Maintenance: if the demo's wording or the Admin App's look changes, retake image
 
 &nbsp;
 
-## 1. This page is all you write
+## 1. This prompt is all you write
 
 ![The one-page prompt: credit, approval, fulfillment and integration requirements, tagged Transactions, Process or Integration](images/basic_demo_process/tour-1-prompt.jpg)
 
@@ -80,7 +80,7 @@ From that one sentence, AI:
 
 - Added the **missing column**: there was no carbon-neutral field before
 - Changed the **rules**, and ran the 62 tests
-- Asked what only the business knows: **which products?**
+- **Asked**, where it wasn't sure
 
 It took under 2 minutes, with Claude Sonnet 5.5. **So business users can prototype.**
 

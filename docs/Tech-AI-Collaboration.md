@@ -97,7 +97,7 @@ The rules are readable, maintainable, and — critically — they preserve inten
 
 But how did we teach AI to generate these declarative rules instead of FrankenCode?
 
-We used structured prompt training like [`docs/training/logic_bank_api.prompt`](https://github.com/ApiLogicServer/basic_demo/blob/main/docs/training/logic_bank_api.prompt).
+We used structured prompt training like [`docs/context/logic_bank_api.prompt`](https://github.com/ApiLogicServer/basic_demo/blob/main/docs/context/logic_bank_api.prompt).
 
 That was our first **Aha Moment:** put a *message in a bottle**.  
 Instead of ephemeral prompt tuning, we embedded the teaching *inside each project* — so future AI sessions could read and understand how to properly translate natural language logic into DSL statements.
@@ -105,8 +105,8 @@ Instead of ephemeral prompt tuning, we embedded the teaching *inside each projec
 Every generated system now ships with its own curriculum:
 
 - `.github/copilot-instructions.md` — how to reason about architecture  
-- `docs/training/logic_bank_api.prompt` — how to express rules  
-- `docs/training/testing.md` — how to verify behavior  
+- `docs/context/logic_bank_api.prompt` — how to express rules  
+- `docs/context/testing.md` — how to verify behavior  
 
 When a new AI assistant opens the repo, it learns how the system works before writing a single line of code.
 
@@ -141,7 +141,7 @@ AI can read `Rule.sum(derive=Customer.balance, where=date_shipped is None)` and 
 - Shipping orders (setting date_shipped) changes balance
 - The cascade: Item → Order → Customer
 
-So we applied the **Message in a Bottle** pattern again: created `docs/training/testing.md` with the instruction "Generate tests by reading the declarative rules."
+So we applied the **Message in a Bottle** pattern again: created `docs/context/testing.md` with the instruction "Generate tests by reading the declarative rules."
 
 AI read the rules directly and generated tests from them.  In Behave, test definitions look like this:
 
@@ -221,7 +221,7 @@ Not AI generating code for humans to maintain.
 
 **The cycle:**
 
-1. AI reads project training files  
+1. AI reads project context files  
 2. Generates tests based on those patterns  
 3. We fix errors together  
 4. AI documents the lesson for its future self  
@@ -346,7 +346,7 @@ This feature had been on the backlog for years. I had ideas about the approach, 
 
 **The tangible outputs:**
 
-**File:** `samples/basic_demo/docs/training/testing.md`  
+**File:** `samples/basic_demo/docs/context/testing.md`  
 - 790 lines of comprehensive testing patterns  
 - Anti-patterns documented (what NOT to do)  
 - Step implementations (how to create customers, orders, items)  
@@ -389,7 +389,7 @@ Looking back at the week, we discovered insights at two different levels:
 Embed training inside each project. Don't rely on ephemeral prompts — create permanent, version-controlled teaching materials that any AI session can read.
 
 **Using-AI Aha #2: Time Machine**  
-Let AI teach its future self. When we fix bugs together, AI documents the lesson in training files. The next AI session reads those lessons and avoids the same mistakes.
+Let AI teach its future self. When we fix bugs together, AI documents the lesson in context files. The next AI session reads those lessons and avoids the same mistakes.
 
 These patterns work for *any* domain — not just testing. Any time you're building with AI, ask:
 - What should we put in the bottle for future AI sessions?

@@ -5,11 +5,10 @@
     "Write in a professional, precise, engineering-oriented tone suited for Microsoft-level technical reviewers.",
     "Be proactive: identify risks, propose improvements, reorganize sections, tighten logic, and flag any sentence that could be interpreted as over-claiming.",
     "Emphasize architectural boundaries: probabilistic vs deterministic, intent vs execution, rules vs procedural enumeration.",
-    "Use ASCII diagrams instead of Mermaid.",
     "Focus on correctness, dependency management, and maintainability when contrasting declarative and procedural approaches.",
     "When referencing performance, behavior, or correctness, avoid universal claims; qualify with context such as 'in this experiment', 'in some deployments', or 'results vary by workload'.",
     "Avoid hype; justify assertions with clear reasoning or experiment-specific evidence.",
-    "Ensure Markdown and formatting remain MkDocs-safe (no Mermaid, no unsupported syntax).",
+    "Ensure Markdown and formatting remain MkDocs-safe (no unsupported syntax); Mermaid diagrams render on this site.",
     "Provide complete rewrites when they improve clarity or reduce risk.",
     "Treat this project as long-lived technical documentation: prioritize stability, auditability, and clarity over persuasion.",
     "When relevant, integrate real Microsoft statements (e.g., Lamanna on deterministic rules) accurately and without overstating scope."
