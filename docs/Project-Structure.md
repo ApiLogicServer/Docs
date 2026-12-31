@@ -139,7 +139,7 @@ There are two ways to add to GenAI-Logic, and the terms are easy to confuse:
 | | What it means | Examples |
 |---|---|---|
 | **Customization** | Adding your code to **a project** | Python events in `logic/logic_discovery/`, custom endpoints in `api/api_discovery/`, security grants, Kafka and MCP integration, `ui/admin/admin.yaml`, `database/customize_models.py` |
-| **Extensibility** | Extending **the automation itself**, for every project | New rule types ([Allocation](Logic-Allocation.md#extensibility){:target="_blank" rel="noopener"} is built this way), your organization's project template (`--from_git`), training-file overlays, extra build steps (`--extended_builder`) |
+| **Extensibility** | Extending **the automation itself**, for every project | New rule types ([Allocation](Logic-Allocation.md#extensibility){:target="_blank" rel="noopener"} is built this way), your organization's project template (`--from_git`), context file overlays, extra build steps (`--extended_builder`) |
 
 Customization changes a system; extensibility changes how systems get built.
 

@@ -11,12 +11,12 @@ steps you will see, for both, and the report each build writes.
 
 ## Where you start
 
-| You have | Say, in your AI assistant (in the Manager) | Start |
-|---|---|---|
-| **An idea, no database** | "Create a system named *crm* from *requirements.md*", or paste the requirements | a starter database |
-| **An existing database** | "Create project *crm* from *my.sqlite*", then "implement reqs" | your database |
-| **An existing project** | Edit `docs/requirements/<name>/requirements.md`, then "implement reqs *name*" | your project |
-| **Not sure yet** | "I'd like to discuss a new system": the AI interviews you, and writes the requirements with you | an interview, then *An idea* |
+| You have | Say, in your AI assistant (in the Manager) |
+|---|---|
+| **An idea, no database** | "Create a system named *crm* from *requirements.md*", or paste the requirements |
+| **An existing database** | "Create project *crm* from *my.sqlite*", then "implement reqs" |
+| **An existing project** | Edit `docs/requirements/<name>/requirements.md`, then "implement reqs *name*" |
+| **Not sure yet** | "I'd like to discuss a new system": the AI interviews you, and writes the requirements with you |
 
 **The command line:** with an existing database, `genai-logic create --project_name=crm --db_url=...` makes the project
 (API, Admin App, models) in seconds, with no AI. Add the logic afterwards with "implement reqs".
