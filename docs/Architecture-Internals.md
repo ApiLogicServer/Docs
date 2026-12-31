@@ -166,7 +166,7 @@ The result is the structure shown in [The Dev Environment](#the-dev-environment-
     sh system/ApiLogicServer-Internal-Dev/install-ApiLogicServer-dev.sh vscode    # or: charm | x
     ```
 
-    It creates `ApiLogicServer-dev/` (and refuses to run if it exists), clones `ApiLogicServer-src`, `Docs` and `LogicBank` into `org_git/`, copies the Admin App build (sra) from the user manager's venv, and seeds `container-volumes/`. With `vscode`, it also creates the src venv and opens the dev workspace, `org_git/ApiLogicServer-src/.vscode/ApiLogicServerDev.code-workspace`.
+    It creates `ApiLogicServer-dev/` (and refuses to run if it exists), clones `ApiLogicServer-src`, `Docs`, `LogicBank`, `genai-logic-admin` and `codespaces_mgr` into `org_git/`, copies the Admin App build (sra) from the user manager's venv, and seeds `container-volumes/`. With `vscode`, it also creates the src venv and opens the dev workspace, `org_git/org_git.code-workspace`: one window with the dev manager (`genai-logic`) and all the repos. The `genai-logic` folder does not exist until you run BLT (step 6), so VS Code may flag it as missing.
 
 5. **Update your `env.py`.** BLT reads its test switches from the platform file (`tests/build_and_test/env_mac.py`, `env_win.py` or `env_linux.py`), with your personal `env.py` (gitignored, same folder) layered on top. The platform defaults need no containers. Add flags to `env.py` as you activate containers: BLT checks each container a test needs before it builds, and prints the exact command for any that is missing.
 
@@ -174,7 +174,7 @@ The result is the structure shown in [The Dev Environment](#the-dev-environment-
 
     ![BLT Hold Tomato](images/architecture/blt-no-tomato.png)
 
-    It creates `ApiLogicServer-dev/build_and_test/genai-logic` (and `clean/genai-logic`). Open the dev manager in VS Code: that is where you work (see [Ongoing dev](#ongoing-dev)).
+    It creates `ApiLogicServer-dev/build_and_test/genai-logic` (and `clean/genai-logic`). Then run **Developer: Reload Window** (Cmd/Ctrl+Shift+P), and the dev manager appears as `genai-logic` in the same window: that is where you work (see [Ongoing dev](#ongoing-dev)).
 
 &nbsp;
 
@@ -232,14 +232,14 @@ Follow these procesures to introduce changes, test them, and perform releases.
 
 Most work is done in the dev manager, so you see what users see.
 
-1. Open `ApiLogicServer-dev/build_and_test/genai-logic` in VS Code, and say `dev-arch` to your AI assistant. It loads the internals context (`dev-architecture.md`), including the rule that every change lands in src.
+1. Open the dev workspace, `ApiLogicServer-dev/org_git/org_git.code-workspace`. It holds the dev manager (`genai-logic`) and all the repos, so check the path before you edit: the same file can be in both. To run a project, choose the **API Logic Server Run** entry for `genai-logic` (`codespaces_mgr` has one with the same name). Say `dev-arch` to your AI assistant. It loads the internals context (`dev-architecture.md`), including the rule that every change lands in src.
 2. Direct the AI to change CE or code **in the dev manager's venv** (`venv/lib/python3.13/site-packages/api_logic_server_cli/...`). Changes take effect at once: create or rerun a project, and test.
 3. The AI knows how to propagate each change to src: `org_git/ApiLogicServer-src` for code, CE and prototypes; `org_git/Docs` for docs and readmes. A venv change that never reaches src is lost on the next BLT.
 
     Readmes behave differently from CE and code: projects and BLT fetch them from GitHub, so a Docs edit reaches the dev manager only after a push (or when the AI runs `copy_md()` from gold src, which reads your local Docs).
-4. Run BLT to rebuild the dev manager from src and confirm the change; then commit and push.
+4. Stop any running project, then run BLT to rebuild the dev manager from src. Run **Developer: Reload Window**, confirm the change, then commit and push.
 
-The subsections below cover debugging the CLI itself, in the dev workspace (`ApiLogicServerDev.code-workspace`).
+The subsections below cover debugging the CLI itself, in the dev workspace (choose the entries for `ApiLogicServer-src`).
 
 &nbsp;
 

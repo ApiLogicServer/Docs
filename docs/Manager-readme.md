@@ -269,7 +269,7 @@ The same for every project, sample or your own. **One server runs at a time:** t
 
 | To | Do this |
 |---|---|
-| **Start** | **F5**, then type the project's folder, such as `samples/basic_demo_process`. *Doesn't ask for a folder? Use **Cmd/Ctrl+Shift+P**, "Debug: Select and Start Debugging", "API Logic Server Run"* |
+| **Start** | **F5**, then type the project's folder, such as `samples/basic_demo_process`. Easier than typing: right-click the folder, **Copy Relative Path**, press **F5**, and paste. *Doesn't ask for a folder? Use **Cmd/Ctrl+Shift+P**, "Debug: Select and Start Debugging", "API Logic Server Run"* |
 | **Open** | The browser opens by itself. If not: [localhost:5656](http://localhost:5656), or in Codespaces, the **Ports** tab, right-click port 5656, **Preview in Editor** |
 | **Stop** | The red square, or Shift+F5 |
 | **Restart** | Stop, then F5 |
