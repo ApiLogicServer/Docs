@@ -33,12 +33,13 @@ flowchart TD
   Starter --> Ask
   FromDB --> Ask
   Ask[Ask about the decisions<br>that shape it] --> Model{Data model}
-  Model -->|No database| Design[Design every table, then<br>load sample data]
+  Model -->|No database| Design[Design every table]
   Model -->|Your database| Add[Add only what the<br>requirements need]
   Design --> Derived
   Add --> Derived
   Derived[Add the derived columns<br>the rules fill] --> Rules
-  Rules[Write the rules,<br>one file per requirement] --> Check[Check the rules run]
+  Rules[Write the rules,<br>one file per requirement] --> Seed[Load sample data,<br>if no database]
+  Seed --> Check[Smoke-test the rules]
   Check --> Guesses[List the guesses]
   Guesses --> Summary[Write the summary<br>and walkthrough]
   Summary --> Offer([Offer to walk you<br>through the guesses])
@@ -50,7 +51,7 @@ What each step means:
   first the process (when a workflow starts, its states, who decides, what a rejection does), then the tables (a lookup
   or a text column, a link table, kinds of things). How much it asks is your choice: see *How much the AI asks*, below.
 - **Data model.** With no database, it designs every table: lookups, settings (rates and limits you can change without
-  code), states, work queues for approvals; then it loads sample data. With your database, it adds only what the
+  code), states, work queues for approvals. With your database, it adds only what the
   requirements need (a column, a foreign key, a state table), and keeps your data.
 - **Add the derived columns.** Sums, counts and formulas store their results in columns: a customer's balance, an
   order's total, a count of open items. A data model drawn from the requirements' nouns misses them, and a rule with
@@ -59,7 +60,10 @@ What each step means:
   rule that fills it.
 - **Write the rules.** One file per requirement, named after it, whose first lines are the requirement's own words.
   Rules, not procedural code: sums, counts, formulas, constraints, states and events.
-- **Check the rules run.** It starts the server and tries the requirements through the API.
+- **Load sample data.** With no database, it loads sample data through the rules, so totals like a balance are
+  computed, not typed in. Your own database keeps its data.
+- **Smoke-test the rules.** It starts the server and tries each requirement through the API, once. This is a quick
+  check during the build, not the test suite (see *Tests and traceability*).
 - **List the guesses.** Everything it decided that your requirements did not say, in `ad-libs.md`: 🔴 for you to review,
   🟡 for standard patterns.
 - **Write the summary and walkthrough.** The project's readme opens with what this system does. A system with a process
@@ -77,7 +81,7 @@ flowchart TD
   Ask --> Model[Data model: add only what<br>the change needs]
   Model --> Derived[Add the derived columns<br>the rules fill]
   Derived --> Rules[Write the rules:<br>change only what changed]
-  Rules --> Check[Check the rules run]
+  Rules --> Check[Smoke-test the rules]
   Check --> Guesses[List the guesses]
   Guesses --> Offer([Offer to walk you<br>through the guesses])
 ```
@@ -134,7 +138,7 @@ An excerpt, from a CRM built from one page of requirements (no database; the que
 
     **Write the rules:** 53 rules in 6 files, one per requirement.
 
-    **Check the rules run:** the server started; the approval was tried through the API by each user.
+    **Smoke-test the rules:** the server started; the approval was tried through the API by each user.
 
     **List the guesses:** 11 to review (eg when the approval starts, who gets the email), 17 standard patterns.
 
