@@ -1,0 +1,28 @@
+// Source for docs-that-lie.png (home page, "Modernization: recover the logic, don't port the code").
+// Regenerate:  dot -Tpng -Gdpi=144 docs-that-lie.dot -o docs-that-lie.png
+// Revised Dec 21 2026: the AI-recovers arrow starts at the legacy code (extraction reads the code, blind to its docs);
+// "docs that can't lie" became "docs that can't drift" (the report proves what runs, not that the requirement is right).
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=16, nodesep=0.5, ranksep=0.55, compound=true, newrank=true];
+  node  [shape=box, style=filled, fontname="Helvetica", fontsize=15, margin="0.25,0.15", penwidth=1.2];
+  edge  [fontname="Helvetica", fontsize=14, color="#555555", fontcolor="#333333", arrowsize=0.7];
+
+  subgraph cluster_before {
+    label="Before"; style=dashed; color="#c0504d"; margin=18;
+    docs [label=<<b>Docs that lie</b><br/>missing, incomplete>, fillcolor="#fdecea", color="#c0504d"];
+    code [label=<<b>Code with hidden bugs</b><br/>even where it matches the docs>, fillcolor="#fdecea", color="#c0504d"];
+    docs -> code [label="  drift apart", style=dotted, arrowhead=none];
+  }
+
+  subgraph cluster_after {
+    label="After"; style=solid; color="#4f8f4f"; margin=18;
+    req   [label=<<b>Requirements</b><br/>readable, assumptions flagged>, fillcolor="#e8f3e8", color="#4f8f4f"];
+    rules [label=<<b>Rules</b><br/>run on every path>, fillcolor="#e8f3e8", color="#4f8f4f"];
+    rtr   [label=<<b>Traceability Report</b><br/>generated from the running system>, fillcolor="#e8f3e8", color="#4f8f4f"];
+    req -> rules [label="  AI builds"];
+    rules -> rtr [label="  run and test"];
+    rtr -> req [label="  docs that can't drift", constraint=false];
+  }
+
+  code -> req [label="  AI recovers", color="#4f8f4f", fontcolor="#2e6b2e", penwidth=1.6];
+}
