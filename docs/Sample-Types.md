@@ -7,7 +7,7 @@ version: 1.1 (Sep 2026)
 
 !!! pied-piper ":bulb: TL;DR - Type-specific attributes, relationships, rules, and display"
 
-    Created by: Method 4 (System Creation Services) — a prompt describing Hourly, Commissioned, and Military employee types, sharing one table
+    Created by: "From Requirements" (System Creation Services) — a prompt describing Hourly, Commissioned, and Military employee types, sharing one table
 
     The sample below illustrates how your project creation prompts can identify types (eg, Hourly vs Salaried), with
 
@@ -179,7 +179,7 @@ Rule.constraint(validate=models.Employee,
 
 | Context | Policy |
 |---|---|
-| Method 4 (new project) | Auto-generate `show_when` for every subtype-specific column |
+| From Requirements (new project) | Auto-generate `show_when` for every subtype-specific column |
 | Existing project | Only on explicit user request (`"in the admin app, show attributes pertinent to type"`) |
 
 For an existing project the CE derives the type→column mapping at generation time by reading `database/models.py` (Enum values on the `type` column) and scanning `logic/logic_discovery/` for `row.type ==` guards. No stored state is needed.
@@ -240,9 +240,9 @@ The `or 0` guards ensure that `None` nullable columns contribute `0` rather than
 
 &nbsp;
 
-### show_when Auto-Generation (Method 4)
+### show_when Auto-Generation (From Requirements)
 
-During Method 4 project creation, after logic files are written, the CE scans:
+During "From Requirements" project creation, after logic files are written, the CE scans:
 
 - `database/models.py` — Enum or CheckConstraint values on the `type` column → discovers subtype names
 - `logic/logic_discovery/` — `row.type == '...'` guards → maps each subtype to its specific columns

@@ -35,8 +35,9 @@ flowchart TD
   Ask[Ask about the decisions<br>that shape it] --> Model{Data model}
   Model -->|No database| Design[Design every table, then<br>load sample data]
   Model -->|Your database| Add[Add only what the<br>requirements need]
-  Design --> Rules
-  Add --> Rules
+  Design --> Derived
+  Add --> Derived
+  Derived[Add the derived columns<br>the rules fill] --> Rules
   Rules[Write the rules,<br>one file per requirement] --> Check[Check the rules run]
   Check --> Guesses[List the guesses]
   Guesses --> Summary[Write the summary<br>and walkthrough]
@@ -51,6 +52,11 @@ What each step means:
 - **Data model.** With no database, it designs every table: lookups, settings (rates and limits you can change without
   code), states, work queues for approvals; then it loads sample data. With your database, it adds only what the
   requirements need (a column, a foreign key, a state table), and keeps your data.
+- **Add the derived columns.** Sums, counts and formulas store their results in columns: a customer's balance, an
+  order's total, a count of open items. A data model drawn from the requirements' nouns misses them, and a rule with
+  nowhere to store its result cannot be written. So before writing any rule, the AI reads every requirement, lists
+  each column the rules will fill, and adds the ones the tables lack. The creation report lists each column, with the
+  rule that fills it.
 - **Write the rules.** One file per requirement, named after it, whose first lines are the requirement's own words.
   Rules, not procedural code: sums, counts, formulas, constraints, states and events.
 - **Check the rules run.** It starts the server and tries the requirements through the API.
@@ -69,7 +75,8 @@ flowchart TD
   Edit([You edit a requirement]) --> Find[Find the rules the<br>requirement already has]
   Find --> Ask[Ask about the decisions<br>that shape it]
   Ask --> Model[Data model: add only what<br>the change needs]
-  Model --> Rules[Write the rules:<br>change only what changed]
+  Model --> Derived[Add the derived columns<br>the rules fill]
+  Derived --> Rules[Write the rules:<br>change only what changed]
   Rules --> Check[Check the rules run]
   Check --> Guesses[List the guesses]
   Guesses --> Offer([Offer to walk you<br>through the guesses])

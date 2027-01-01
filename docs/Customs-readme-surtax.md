@@ -50,7 +50,7 @@ version: 1.1 from docsite 12/13/2026 - TL;DR follows the sample convention (What
 
 <summary>Executable Requirements - Governance By Architecture, At Scale</summary>
 
-<br>This demo creates an entire subsystem — database, API, business logic, and Admin App — from a single natural language prompt, using Method 4 (System Creation Services).
+<br>This demo creates an entire subsystem — database, API, business logic, and Admin App — from a single natural language prompt, using "From Requirements" (System Creation Services).
 
 Unlike the Customs CLVS demo (which starts from an existing database and adds relationship/logic fixes), this project is generated **fresh, end-to-end, from the prompt alone**. The prompt is the requirement; Context Engineering ensures the result is enterprise-class — governed, auditable, and correct — not just a working demo.
 
@@ -80,7 +80,7 @@ Open the Claude Code terminal in the Manager.
 implement project demo_customs_surtax from samples/prompts/customs_cbsa.prompt.md
 ```
 
-This single instruction drives Method 4 (System Creation Services) end-to-end:
+This single instruction drives "From Requirements" (System Creation Services) end-to-end:
 
 1. Loads Context Engineering (`.github/copilot-instructions.md`)
 2. Creates the project (`genai-logic create --project_name=demo_customs_surtax ...`), generating the database, models, API, and Admin App from the prompt
