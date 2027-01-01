@@ -375,7 +375,7 @@ LLMs are also used at design time to generate the scaffolding required for proba
 
 In addition to the DSL created above, context engineering is provided to create `get_supplier_selection_from_ai()`.  This invokes the LLM to obtain the values, and audits the LLM call as described above. While straightforward, it is not small: over 200 lines of code.
 
-To make this work, the Copilot context engineering ([to see it, click here](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/base/docs/context/probabilistic_logic.prompt){:target="_blank" rel="noopener"}) also creates the audit table, including the relationships to other domain objects (e,g, `Product`).  This is a formidable task, requiring over 1,000 lines of context engineering.  This has proved to be reliable, since (per the discussion above) it is mainly a text generation exercise *without complex dependency chains*.
+To make this work, the Copilot context engineering ([to see it, click here](https://github.com/ApiLogicServer/ApiLogicServer-src/blob/main/api_logic_server_cli/prototypes/base/docs/context/probabilistic_logic.md){:target="_blank" rel="noopener"}) also creates the audit table, including the relationships to other domain objects (e,g, `Product`).  This is a formidable task, requiring over 1,000 lines of context engineering.  This has proved to be reliable, since (per the discussion above) it is mainly a text generation exercise *without complex dependency chains*.
 
 <br>
 
